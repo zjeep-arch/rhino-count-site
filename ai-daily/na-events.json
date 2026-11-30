@@ -321,6 +321,28 @@
       "venue": "场地未公布"
     },
     {
+      "city": "Raleigh",
+      "date_end": "2027-04-20",
+      "date_start": "2027-04-19",
+      "fit": {
+        "free": false,
+        "networking": true,
+        "note": "普通票 $149 起分档发售；赞助通道已开放",
+        "speak": true,
+        "sponsor": true
+      },
+      "highlights": "企业 AI 落地大会，十条技术线含 Governance, Security & Compliance；另设 Agent Hackathon（4 月 18 日）与 200 位高管闭门 Executive Summit（4 月 21 日）。",
+      "name": "All Things AI 2027",
+      "organizer": "All Things AI",
+      "scale": "80+ 议程",
+      "tags": [
+        "开发者生态",
+        "AI安全"
+      ],
+      "url": "https://events.allthingsai.org/events/all-things-ai-2027/faq",
+      "venue": "Atlantic Union Bank Convention Center"
+    },
+    {
       "city": "San Francisco",
       "date_end": "2027-04-23",
       "date_start": "2027-04-22",
@@ -467,6 +489,27 @@
       ],
       "url": "https://www.saastr.com/sponsor-saastr-ai-annual-2027-walk-out-with-85-customer-meetings-set/",
       "venue": "San Mateo County Event Center"
+    },
+    {
+      "city": "Cambridge",
+      "date_end": "2027-05-13",
+      "date_start": "2027-05-11",
+      "fit": {
+        "free": false,
+        "networking": true,
+        "note": "早鸟价 $2,895 至 2027-01-15；线上票 $945",
+        "speak": true,
+        "sponsor": true
+      },
+      "highlights": "MIT Technology Review 旗舰 AI 商业大会，2027 主题 \"The Reality Test\"；议程含 AI 治理与安全、Agentic Web 等，现场席位有限并设线上直播票。",
+      "name": "EmTech AI 2027",
+      "organizer": "MIT Technology Review",
+      "scale": "",
+      "tags": [
+        "头部科技大会"
+      ],
+      "url": "https://event.technologyreview.com/emtech-ai-2027/join-us",
+      "venue": "MIT Media Lab"
     },
     {
       "city": "Marco Island",
@@ -933,8 +976,50 @@
       ],
       "url": "https://aiconference.com/the-ai-conference-2027/",
       "venue": "Moscone West"
+    },
+    {
+      "city": "Burlingame",
+      "date_end": "2027-10-28",
+      "date_start": "2027-10-26",
+      "fit": {
+        "free": false,
+        "networking": true,
+        "note": "票务已上线 Eventbrite；演讲征集以官网为准",
+        "speak": true,
+        "sponsor": true
+      },
+      "highlights": "ODSC 西海岸站，数据科学与 AI 实战大会；议程含 OpenAI Agentic Vision 等，湾区数据/AI 团队集中。",
+      "name": "ODSC AI West 2027",
+      "organizer": "ODSC",
+      "scale": "",
+      "tags": [
+        "开发者生态"
+      ],
+      "url": "https://www.eventbrite.com/e/odsc-ai-west-2027-conference-open-data-science-conference-tickets-2005146265457?aff=ebdssbdestsearch",
+      "venue": "Hyatt Regency San Francisco Airport"
+    },
+    {
+      "city": "San Francisco",
+      "date_end": "2027-11-19",
+      "date_start": "2027-11-16",
+      "fit": {
+        "free": false,
+        "networking": true,
+        "note": "档期已官宣；注册与议程待公布，可官网订阅提醒",
+        "speak": true,
+        "sponsor": true
+      },
+      "highlights": "微软旗舰大会，Azure、Copilot、Agent 与安全主线；2026 届 11 月 17–20 日旧金山，2027 档期已官宣 11 月 16–19 日重返旧金山。",
+      "name": "Microsoft Ignite 2027",
+      "organizer": "Microsoft",
+      "scale": "",
+      "tags": [
+        "头部科技大会"
+      ],
+      "url": "https://ignite.microsoft.com/en-US/home?wt.mc_ID=Ignite2025_marx_corp_bl_oo_bl_Security_Generic",
+      "venue": "场地待公布"
     }
   ],
   "update_cycle": "weekly",
-  "updated_at": "2026-11-23"
+  "updated_at": "2026-11-30"
 }
