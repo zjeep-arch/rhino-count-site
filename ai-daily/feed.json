@@ -1,6 +1,13 @@
 {
-  "updated": "2026-12-01T10:00:00+08:00",
+  "updated": "2026-12-02T10:00:00+08:00",
   "articles": [
+    {
+      "title": "AI大模型及安全动态日报 | 2026年12月02日（星期三）",
+      "date": "2026年12月02日（星期三）",
+      "slug": "2026-12-02",
+      "url": "ai-daily/2026-12-02-ai-daily.html",
+      "excerpt": "亚马逊发布首个开放权重模型 Ergo；Google 与 Anthropic 的 AI 各自发现 18 年 UEFI 漏洞；Mint Security 携 3500 万美元出场；英国 AISI 称 GPT-6 Astra 通关最难网络靶场。"
+    },
     {
       "title": "AI大模型及安全动态日报 | 2026年12月01日（星期二）",
       "date": "2026年12月01日（星期二）",
