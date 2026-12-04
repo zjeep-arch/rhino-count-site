@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 没有破解密码，它把密码的保质期改短了 | 犀牛伯爵</title>
+<meta name="description" content="12月2日，美国国家安全局要求国家安全系统立即加速换密码，八家科技巨头联名背书。AI 没有破解密码，它把密码的保质期改短了。今天收走的密文，明天可能就被解开，换锁的账单已经开出来了。">
+<meta name="keywords" content="AI 破解密码, 后量子密码, 先收后解, 比特币, NSA">
+</head>
+<body style="margin:0;padding:0;background:#ffffff;font-family:-apple-system,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;color:#1a1a1a;">
+<section style="max-width:680px;margin:0 auto;padding:36px 22px 60px 22px;">
+
+<p style="font-size:12px;letter-spacing:0.28em;color:#999999;text-align:center;line-height:1.6;margin:0 0 18px 0;">N°182 · 犀牛伯爵 · 深观察</p>
+
+<h1 style="font-size:28px;line-height:1.5;text-align:center;color:#1a1a1a;margin:0 0 14px 0;font-weight:bold;">AI 没有破解密码，它把密码的保质期改短了</h1>
+
+<p style="font-size:13px;color:#999999;text-align:center;line-height:1.8;margin:0 0 6px 0;">2026年12月4日 · 约3200字 · 信源，NSA 通报 PP-26-4956、ONCD/NSA/CISA 联合声明、Anthropic 格密码论文、Matthew Prince X 原帖、Morningstar/道琼斯、英国 NCSC、九位比特币开发者联合声明</p>
+<p style="font-size:14px;color:#666666;text-align:center;line-height:1.8;margin:0;">撰文｜犀牛伯爵</p>
+
+<p style="text-align:center;color:#dddddd;line-height:1.6;margin:26px 0;font-size:14px;letter-spacing:0.5em;">···</p>
+
+<section style="background:#fdf6f6;border:1px solid #ececec;border-left:3px solid #8b2635;padding:20px 22px;margin:0 0 8px 0;">
+<p style="margin:0 0 12px 0;line-height:1.6;"><span style="display:inline-block;background:#8b2635;color:#ffffff;font-size:12px;padding:3px 14px;border-radius:20px;line-height:1.6;">核心判断</span></p>
+<p style="font-size:15px;line-height:1.9;color:#333333;margin:0;">密码没被破解，但保质期变短了。</p>
+</section>
+
+<p style="font-size:16px;line-height:1.9;color:#333333;margin:24px 0 16px 0;text-align:justify;"><span style="float:left;font-family:宋体,SimSun,serif;font-size:54px;line-height:1;color:#8b2635;padding:6px 10px 0 0;font-weight:bold;">1</span>2 月 2 日深夜，Cloudflare CEO Matthew Prince 在 X 上转了八家公司的联合声明。他又补了一句自己的话。他说，别忽视这件事，别低估它，我们确实被简报了某件事，确实是大事，但还不能把全部细节告诉你们。有人在下面问，到底哪些东西受影响。他的回答只有一句，默认所有用 RSA 或椭圆曲线加密的东西都受影响。</p>
+
+<p style="font-size:16px;line-height:1.9;color:#333333;margin:0 0 16px 0;text-align:justify;"><span style="color:#8b2635;font-weight:700;">AI 把密码的保质期改短了，收走密文的人不用等量子计算机，只用等时间。</span></p>
+
+<h2 style="font-size:20px;line-height:1.6;color:#1a1a1a;margin:40px 0 16px 0;padding-left:12px;border-left:4px solid #8b2635;">一、密码是怎么设定的，先分清两样东西</h2>
+
+<p style="font-size:16px;line-height:1.9;color:#333333;margin:24px 0 16px 0;text-align:justify;">先分清两样东西。<span style="color:#8b2635;font-weight:700;">你每天输入的密码，和保护它的数学，不是同一样东西。</span>混在一起，这篇科普就全错了。</p>
+
+<p style="font-size:16px;line-height:1.9;color:#333333;margin:0 0 16px 0;text-align:justify;">你输入的密码，作用是证明你就是你。8 位数字、指纹、人脸，服务器存的不是密码本身，是一串算出来的哈希值。每次登录，服务器把你输入的东西再算一遍，比对哈希值，对上了就放行。密码泄露，换一个就行，成本是你自己记新密码。</p>
+
+<p style="font-size:16px;line-height:1.9;color:#333333;margin:0 0 16px 0;text-align:justify;">保护它的数学，是另一套东西。RSA、椭圆曲线、格密码，是两台机器之间商量秘密的数学。公钥是一把公开的锁，谁都能拿去锁东西，私钥是只有你有的钥匙，只有它能开锁。RSA 的安全，建立在大数分解很难上，1977 年，三位 MIT 研究者提出了它。椭圆曲线的安全，建立在离散对数很难上。格密码的安全，建立在高维格子里找最短向量很难上。这三套数学，保护着网银、支付和你每天打开的网站。</p>
+
+<table style="width:100%;border-collapse:collapse;margin:24px 0 8px 0;">
+<tr>
+<td colspan="3" style="font-size:12px;color:#999999;line-height:1.8;padding:0 0 8px 0;">对照</td>
+</tr>
+<tr>
+<td style="font-size:13px;color:#999999;line-height:1.8;padding:10px 8px 10px 0;border-bottom:2px solid #1a1a1a;white-space:nowrap;"></td>
+<td style="font-size:14px;line-height:1.8;padding:10px 8px;border-bottom:2px solid #1a1a1a;">你输入的密码</td>
+<td style="font-size:14px;line-height:1.8;padding:10px 8px;border-bottom:2px solid #1a1a1a;color:#8b2635;font-weight:700;">保护它的数学</td>
+</tr>
+<tr>
+<td style="font-size:13px;color:#999999;line-height:1.8;padding:10px 8px 10px 0;border-bottom:1px solid #e5e5e5;white-space:nowrap;">是什么</td>
+<td style="font-size:14px;line-height:1.8;padding:10px 8px;border-bottom:1px solid #e5e5e5;">证明你就是你</td>
+<td style="font-size:14px;line-height:1.8;padding:10px 8px;border-bottom:1px solid #e5e5e5;">两台机器之间商量秘密的数学</td>
+</tr>
+<tr>
+<td style="font-size:13px;color:#999999;line-height:1.8;padding:10px 8px 10px 0;border-bottom:1px solid #e5e5e5;white-space:nowrap;">你设的是什么</td>
+<td style="font-size:14px;line-height:1.8;padding:10px 8px;border-bottom:1px solid #e5e5e5;">8 位数字、指纹、人脸</td>
+<td style="font-size:14px;line-height:1.8;padding:10px 8px;border-bottom:1px solid #e5e5e5;">RSA、椭圆曲线、格密码</td>
+</tr>
+<tr>
+<td style="font-size:13px;color:#999999;line-height:1.8;padding:10px 8px 10px 0;border-bottom:2px solid #1a1a1a;white-space:nowrap;">出事了怎么办</td>
+<td style="font-size:14px;line-height:1.8;padding:10px 8px;border-bottom:2px solid #1a1a1a;">换一个就行</td>
+<td style="font-size:14px;line-height:1.8;padding:10px 8px;border-bottom:2px solid #1a1a1a;">迁移要以年计</td>
+</tr>
+</table>
+
+<p style="font-size:16px;line-height:1.9;color:#333333;margin:24px 0 16px 0;text-align:justify;">1994 年，数学家 Peter Shor 发表了一个算法，理论上，量子计算机能破解 RSA。从那天起，"密码会被量子计算机破解"这个担忧已经存在了 32 年，但一直是未来的事。2024 年，美国国家标准与技术研究院发布了首批后量子密码标准。ML-KEM 管密钥交换，ML-DSA 管数字签名。美国国家安全局给国家安全系统定下 2030 年完成迁移的期限。换密码这件事，本来排在 2030 年。</p>
+
+<h2 style="font-size:20px;line-height:1.6;color:#1a1a1a;margin:40px 0 16px 0;padding-left:12px;border-left:4px solid #8b2635;">二、AI 破解密码，解的不是你的密码</h2>
+
+<p style="font-size:16px;line-height:1.9;color:#333333;margin:24px 0 16px 0;text-align:justify;">11 月 30 日，Anthropic 发布了四篇格密码论文，主论文 283 页，附带用 Lean 4 写的形式化证明。Anthropic 说，这些结果是内部一个未发布的 Claude 模型发现的。11 月 16 日，这些结果已经先分享给密码学家小组 CIRG。论文发现了一种量子算法，在渐近意义上，比此前的方法更快地解出 ML-KEM 与 ML-DSA 背后的部分格问题。</p>
+
+<p style="font-size:16px;line-height:1.9;color:#333333;margin:0 0 16px 0;text-align:justify;">但论文自己写明了，这套算法是"galactic"的，对部署的参数集不实用。CIRG 的 21 位密码学家评估后说，攻击代价过高，需要 2 的 1000 次方次量子操作。换算一下，2 的 1000 次方约等于 10 的 301 次方。可观测宇宙的原子总数约 10 的 80 次方，前者比后者多出 200 多个数量级。Anthropic 自己也测试过，能不能把这套方法变成对已部署标准的实际攻击。结论是不能。Anthropic 还称，ML-KEM 与 ML-DSA 是目前最强的两种公钥算法。</p>
+
+<p style="font-size:16px;line-height:1.9;color:#333333;margin:0 0 16px 0;text-align:justify;">政府那份没公开的发现，是另一回事。Prince 自己说，Cloudflare 被简报的内容，和 Anthropic 的格密码论文是两回事。NSA 的通报没有点名任何算法，也没有点名任何公司。Digital Free Press 指出，论文针对后量子算法，通报针对在用的经典密码，可能是两回事。两件事被同一周的新闻绑在一起，不等于它们是同一件事。</p>
+
+<p style="font-size:16px;line-height:1.9;color:#333333;margin:0 0 16px 0;text-align:justify;"><span style="color:#8b2635;font-weight:700;">AI 解密码，不是暴力破解你的密码。</span>Claude 模型做的，是数学研究，找到了更快的数学路。今年 7 月，AI 辅助的密码分析已经攻破过 HAWK 签名候选方案和一轮缩减版 AES，现在又交出了格密码的结果。AI 的本事是解数学题。解出来的数学，有一天可能变成解密码的工具。</p>
+
+<section style="background:#fdf6f6;border:1px solid #ececec;border-left:3px solid #8b2635;padding:20px 22px;margin:24px 0 16px 0;">
+<p style="font-size:17px;line-height:1.9;color:#1a1a1a;margin:0;">"Assume anything that uses RSA or Elliptic Curve cryptography."</p>
+<p style="font-size:13px;line-height:1.8;color:#999999;margin:12px 0 0 0;">Matthew Prince，Cloudflare CEO，X，2026 年 12 月 2 日</p>
+</section>
+
+<p style="font-size:16px;line-height:1.9;color:#333333;margin:0 0 16px 0;text-align:justify;">NSA 通报原文警告，对手正在"先收后解"，今天收走密文，等以后能解了再解。这才是"立即"的真正原因。不是今天有人解开了密码，是今天收走的东西以后可能解开。迁移要以年计，收已经在发生了。</p>
+
+<h2 style="font-size:20px;line-height:1.6;color:#1a1a1a;margin:40px 0 16px 0;padding-left:12px;border-left:4px solid #8b2635;">三、官方一边喊立即，一边说别慌</h2>
+
+<p style="font-size:16px;line-height:1.9;color:#333333;margin:24px 0 16px 0;text-align:justify;">12 月 2 日，NSA 发布通报《立即行动，推动后量子迁移》，编号 PP-26-4956。通报给国家安全系统的运营方列了六步立即行动。先清点全网哪里用了公钥加密，再把 TLS 升到 1.3，建后量子证书机构。换证书，重签固件，升级软件。把换不了的系统隔离起来。</p>
+
+<p style="font-size:16px;line-height:1.9;color:#333333;margin:0 0 16px 0;text-align:justify;">同一天，同一组机构发了一份联合声明，署名是白宫国家网络主任办公室、NSA、美国网络安全与基础设施安全局。声明说，前沿 AI 公司向政府通报了"影响在用密码体系"的发现。同时说，这些进展"目前没有直接、广泛的威胁"。<span style="color:#8b2635;font-weight:700;">一边喊立即，一边说别慌，两句话出自同一天、同一组机构。</span></p>
+
+<p style="font-size:16px;line-height:1.9;color:#333333;margin:0 0 16px 0;text-align:justify;">八家公司当天联名背书。名单是亚马逊、Anthropic、苹果、Cloudflare、谷歌、微软、OpenAI、甲骨文。八家公司敦促各组织尽快迁移到 NIST 的后量子标准。Cloudflare 第一版帖子还列了 SpaceX，10 分钟后改了，只剩八家。英国国家网络安全中心 12 月 1 日说，研究不威胁已部署的后量子标准。迁移建议不变。最高优先级动作在 2031 年 1 月 1 日前完成。Sophos 说，声称某一算法已被破解，或大规模利用正在发生或迫在眉睫，超出了公开证据。</p>
+
+<p style="font-size:16px;line-height:1.9;color:#333333;margin:0 0 16px 0;text-align:justify;">发现内容不公开，公众只能从措辞和动作里读信号。NSA 说"立即加速"，八家公司联名。Cloudflare 把全面后量子目标从 2029 年提前到 2027 年。截至 12 月 1 日，它网络上 73% 的人类流量已经走了后量子加密。没说的部分，才是新闻。</p>
+
+<h2 style="font-size:20px;line-height:1.6;color:#1a1a1a;margin:40px 0 16px 0;padding-left:12px;border-left:4px solid #8b2635;">四、未来会怎样，时间表已经写好了</h2>
+
+<p style="font-size:16px;line-height:1.9;color:#333333;margin:24px 0 16px 0;text-align:justify;">时间表不是预言，是已经写好的计划。2027 年 1 月 1 日起，新的国家安全系统采购必须支持抗量子密码，只剩约 30 天。NSA 给的迁移完成期限是 2030 年。英国的表是 2028 年摸清家底，2031 年完成最高优先级，2035 年全部迁完。Cloudflare 把自己的目标定在 2027 年。</p>
+
+<p style="font-size:16px;line-height:1.9;color:#333333;margin:0 0 16px 0;text-align:justify;">比特币也在动。12 月 3 日，9 位比特币开发者承诺 2027 年 1 月底前拿出抗量子签名草案。牵头的是 Pieter Wuille 和 Matt Corallo。他们写明，不知道有任何具体攻击，也没有非公开信息，但觉得现在就该行动。草案要解决三件事，一种抗量子签名方案，把它接进比特币脚本，再加至少一种新的输出类型。截至 2026 年 3 月 1 日，超过 34% 的比特币已经在链上暴露了公钥。</p>
+
+<p style="font-size:16px;line-height:1.9;color:#333333;margin:0 0 16px 0;text-align:justify;">谷歌量子 AI 在 2026 年 3 月估计过，破解一把 256 位椭圆曲线密钥，不到 50 万个物理量子比特，几分钟就够了。这个数字是估计，不是倒计时。CIRG 说，Anthropic 那套攻击需要 2 的 1000 次方次量子操作。<span style="color:#8b2635;font-weight:700;">两边对照着看，未来不是某一天密码突然失效，是保质期一点一点缩短，时间表一点一点提前。</span></p>
+
+<h2 style="font-size:20px;line-height:1.6;color:#1a1a1a;margin:40px 0 16px 0;padding-left:12px;border-left:4px solid #8b2635;">五、换锁的账单，谁来付</h2>
+
+<p style="font-size:16px;line-height:1.9;color:#333333;margin:24px 0 16px 0;text-align:justify;">12 月 3 日，钱已经投了票。Cloudflare 涨 16%，Palo Alto 涨 15%，双双冲击历史新高。CrowdStrike 涨约 13%。网络安全板块单日合计市值增加超 1000 亿美元。比特币跌近 9%，到 54,419 美元，加密货币 24 小时蒸发约 2000 亿美元。12 月 4 日，中国网络安全股跟涨。四家公司当天都没有发布财报，涨的是预期，不是收入。</p>
+
+<p style="font-size:16px;line-height:1.9;color:#333333;margin:0 0 16px 0;text-align:justify;">机会在迁移，不在破解。每一家银行、每一个网站、每一次支付，都要换锁。Cloudflare 和 Palo Alto 已经表态帮客户升级。IBM 涨 7.4%，花旗分析师称这是"令人信服的预算获取机会"。<span style="color:#8b2635;font-weight:700;">换锁是一门生意，银行、网站、每个人都要出钱，区别只是谁先出。</span></p>
+
+<p style="font-size:16px;line-height:1.9;color:#333333;margin:0 0 16px 0;text-align:justify;">对 AI 安全来说，这是一个新的机会。AI 既能攻击密码，也能守护密码。Anthropic 的发现本身就是 AI 做密码分析的证据。同一套本事，用来评估、测试、迁移，就是防御工具。AI 安全围栏这条线，多了一个投资者已经用钱投票的注脚。但机会要说准，机会在迁移服务、评估工具、标准落地。谁把"破解"当卖点，谁就在卖恐慌。</p>
+
+<p style="font-size:16px;line-height:1.9;color:#333333;margin:24px 0 16px 0;text-align:justify;">Prince 在凌晨两点左右又补了一句。我们不是注定完蛋，研究者们一直很负责，在任何技术被公开之前我们还有时间，但这不再是演习。</p>
+
+<p style="border-top:1px solid #e5e5e5;margin:40px 0 0 0;padding:20px 0 0 0;font-size:13px;line-height:1.9;color:#999999;">数据来源，NSA 通报 PP-26-4956（2026 年 12 月 2 日），ONCD/NSA/CISA 联合声明（2026 年 12 月 2 日），Anthropic 格密码论文（2026 年 11 月 30 日）与 CIRG 评估，Matthew Prince X 原帖（2026 年 12 月 2 日），路透、Morningstar/道琼斯（2026 年 12 月 3 日），英国 NCSC（2026 年 12 月 1 日），九位比特币开发者联合声明（2026 年 12 月 3 日），BIP-361。引用请注明出处，犀牛伯爵 rhinocount.cn。本文不构成投资建议。</p>
+
+<p style="font-size:13px;line-height:1.9;color:#999999;margin:12px 0 0 0;">如需引用，请注明出处，犀牛伯爵 rhinocount.cn</p>
+
+</section>
+</body>
+</html>
