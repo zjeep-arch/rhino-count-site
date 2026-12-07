@@ -1,48 +1,6 @@
 {
   "events": [
     {
-      "city": "Las Vegas",
-      "date_end": "2026-12-04",
-      "date_start": "2026-11-30",
-      "fit": {
-        "free": false,
-        "networking": true,
-        "note": "旗舰必跟；展台+演讲双通道，提前锁展位",
-        "speak": true,
-        "sponsor": true
-      },
-      "highlights": "全球最大云大会；原 re:Inforce 并入，12 月 3 日为安全主题日；AI 治理与 Bedrock 生态是数美对接 AWS 伙伴体系的关键窗口。",
-      "name": "AWS re:Invent 2026",
-      "organizer": "AWS",
-      "scale": "6万+ 参会 / 2200+ 议程",
-      "tags": [
-        "头部科技大会"
-      ],
-      "url": "https://aws.amazon.com/events/reinvent/",
-      "venue": "The Venetian 及 Strip 沿线场馆"
-    },
-    {
-      "city": "New York",
-      "date_end": "2026-12-03",
-      "date_start": "2026-12-02",
-      "fit": {
-        "free": false,
-        "networking": true,
-        "note": "东海岸数据团队场",
-        "speak": true,
-        "sponsor": true
-      },
-      "highlights": "ODSC 东海岸站，数据科学与 AI 实战；纽约金融/企业数据团队浓度高。",
-      "name": "ODSC AI NYC 2026",
-      "organizer": "ODSC",
-      "scale": "",
-      "tags": [
-        "开发者生态"
-      ],
-      "url": "https://summit.ai",
-      "venue": ""
-    },
-    {
       "city": "New York",
       "date_end": "2026-12-10",
       "date_start": "2026-12-09",
@@ -130,6 +88,27 @@
     },
     {
       "city": "San Francisco",
+      "date_end": "2027-02-24",
+      "date_start": "2027-02-24",
+      "fit": {
+        "free": false,
+        "networking": true,
+        "note": "与次日 AgenticCon 联票；主旨与圆桌含 Agent 安全议题",
+        "speak": true,
+        "sponsor": true
+      },
+      "highlights": "平台工程年度首场 Live Day（与次日 AgenticCon 联票，一次注册覆盖两天）；约 300 位平台负责人与架构师，议程含 Agent 沙箱安全、Agent 蔓延治理与 Token 成本等 AI 平台议题，Kelsey Hightower 主旨演讲。",
+      "name": "PlatformCon San Francisco 2027",
+      "organizer": "Platform Engineering (PlatformCon)",
+      "scale": "300+ 平台负责人",
+      "tags": [
+        "开发者生态"
+      ],
+      "url": "https://sanfrancisco.platformcon.com/",
+      "venue": "Convene, 100 Stockton"
+    },
+    {
+      "city": "San Francisco",
       "date_end": "2027-02-25",
       "date_start": "2027-02-25",
       "fit": {
@@ -146,7 +125,7 @@
       "tags": [
         "AI安全"
       ],
-      "url": "https://weaveintelligence.io/blog/announcing-agenticcon-san-francisco",
+      "url": "https://agenticcon.com",
       "venue": "Convene 100 Stockton"
     },
     {
@@ -577,6 +556,28 @@
     },
     {
       "city": "New York",
+      "date_end": "2027-06-04",
+      "date_start": "2027-06-03",
+      "fit": {
+        "free": false,
+        "networking": true,
+        "note": "一票通 4 个同场峰会；CISO Summit 议程已公布",
+        "speak": true,
+        "sponsor": true
+      },
+      "highlights": "4 个峰会同场联票（Generative AI Summit / CISO Summit / Chief AI Officer Summit 等）；CISO 分会场议程含 Agentic Governance Frameworks、AI 基础设施新攻击面等，纽约金融与企业安全买家集中。",
+      "name": "AIAI New York 2027",
+      "organizer": "AI Accelerator Institute",
+      "scale": "500+ 工程师与高管",
+      "tags": [
+        "AI安全",
+        "开发者生态"
+      ],
+      "url": "https://world.aiacceleratorinstitute.com/location/cisonewyork/agenda1",
+      "venue": "Convene 360 Madison Avenue"
+    },
+    {
+      "city": "New York",
       "date_end": "2027-06-13",
       "date_start": "2027-06-07",
       "fit": {
@@ -616,6 +617,27 @@
       ],
       "url": "https://www.snowflake.com/en/events/summit/call-for-papers/",
       "venue": "Moscone Center"
+    },
+    {
+      "city": "San Francisco",
+      "date_end": "2027-06-10",
+      "date_start": "2027-06-09",
+      "fit": {
+        "free": false,
+        "networking": true,
+        "note": "官网已官宣档期与城市；议程与注册待开放",
+        "speak": true,
+        "sponsor": true
+      },
+      "highlights": "微软旗舰开发者大会，2027 年重返旧金山（6 月 9–10 日，官网已官宣）；Copilot / Agent / Azure AI 为主线，开发者与企业技术负责人聚集。",
+      "name": "Microsoft Build 2027",
+      "organizer": "Microsoft",
+      "scale": "",
+      "tags": [
+        "开发者生态"
+      ],
+      "url": "https://build.microsoft.com/en-US/home",
+      "venue": "场地待公布"
     },
     {
       "city": "New York",
@@ -999,6 +1021,27 @@
       "venue": "Hyatt Regency San Francisco Airport"
     },
     {
+      "city": "New York",
+      "date_end": "2027-11-11",
+      "date_start": "2027-11-11",
+      "fit": {
+        "free": true,
+        "networking": true,
+        "note": "单日专场；从业者票免费（审核制），演讲/赞助通道以官网为准",
+        "speak": true,
+        "sponsor": true
+      },
+      "highlights": "东海岸最大 AI 安全与数据保护专场（单日，与西海岸场同系列）；500+ 安全、数据与隐私负责人同场，AI Security & Governance 与 Data Protection 双轨；从业者票免费（审核制）。",
+      "name": "East Coast AI + Data Security World 2027",
+      "organizer": "Clutch Events (AI + Data Security World)",
+      "scale": "500+ 安全/数据/隐私负责人",
+      "tags": [
+        "AI安全"
+      ],
+      "url": "https://www.aidatasecurityworld.com/new-york/attend",
+      "venue": "New York Marriott Marquis"
+    },
+    {
       "city": "San Francisco",
       "date_end": "2027-11-19",
       "date_start": "2027-11-16",
@@ -1021,5 +1064,5 @@
     }
   ],
   "update_cycle": "weekly",
-  "updated_at": "2026-11-30"
+  "updated_at": "2026-12-07"
 }
