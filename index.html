@@ -5966,6 +5966,8 @@
 <link rel="stylesheet" href="mobile-experience.css?v=20261028b">
 <link rel="stylesheet" href="site-interactions.css?v=20261028e">
   <link rel="stylesheet" href="homepage-grid.css?v=20261029a">
+  <link rel="stylesheet" href="count.css?v=20261213">
+  <script defer src="rhino.js?v=20261213"></script>
 </head>
 <body>
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true" style="transform: scaleX(0);"></div>
@@ -5988,6 +5990,7 @@
         <a href="#notes">SIGNALS</a>
         <a href="#picks">PICKS</a>
         <a href="#builds">BUILDS</a>
+        <a href="#daily">DAILY</a>
       </nav>
       <div class="nav-actions">
         <a class="btn ghost" id="headerCta" href="https://www.xiaohongshu.com/user/profile/60572004000000000101ce41" target="_blank" rel="noopener">小红书 →</a>
@@ -6001,13 +6004,33 @@
       <a href="#notes">SIGNALS</a>
       <a href="#picks">PICKS</a>
       <a href="#builds">BUILDS</a>
+        <a href="#daily">DAILY</a>
       <a href="https://www.xiaohongshu.com/user/profile/60572004000000000101ce41" target="_blank" rel="noopener">小红书 →</a>
     </div>
   </header>
 
   <main id="top" class="render-target ready">
     <section class="hero in-view" id="hero-section">
-<div class="container editorial-hero"><div class="editorial-intro"><p class="editorial-eyebrow">RHINO COUNT / 犀牛伯爵</p><h1>在 AI 的噪音里，<br><span>寻找真正重要的变化。</span></h1><p class="editorial-deck">AI 大厂从业者，内容与产品的实践者。<br>记录模型、Agent 与商业的变化，也把判断做成可以体验的作品。</p><div class="editorial-actions"><a class="btn" href="#notes">阅读我的观察 <span aria-hidden="true">↗</span></a><a class="editorial-textlink" href="#builds">探索作品 <span aria-hidden="true">↗</span></a></div><div class="editorial-credentials"><span>北京大学 · 本科</span><span>Content × Product × Marketing</span></div></div><figure class="editorial-portrait"><img src="assets/hero-portrait.jpg" alt="犀牛伯爵的数字形象" width="720" height="405" fetchpriority="high"><video class="editorial-motion" autoplay muted loop playsinline webkit-playsinline preload="auto" poster="assets/hero-portrait.jpg" aria-hidden="true"><source src="assets/hero-rhino-scene.mp4" type="video/mp4"></video><figcaption><span>观察 / 思考 / 创作</span><a href="#profile">我的八个侧面 ↗</a></figcaption></figure></div><div class="container editorial-index"><a href="#notes"><span>01 / SIGNALS</span>独立观察</a><a href="#builds"><span>02 / BUILDS</span>交互作品</a><a href="#picks"><span>03 / PICKS</span>阅读书签</a><a href="#contact"><span>04 / CONTACT</span>建立联系</a></div>
+<div class="container rc-spread">
+      <div class="rc-intro">
+        <p class="rc-kicker">RHINO COUNT <i></i> AI &amp; BUSINESS</p>
+        <h1>在 AI 的噪音里，<br><em>寻找真正重要的变化。</em></h1>
+        <p class="rc-deck">AI 大厂从业者，内容与产品的实践者。<br>记录模型、Agent 与商业的变化，也把判断做成可以体验的作品。</p>
+        <div class="rc-actions"><a href="#notes">阅读我的观察 <span>↗</span></a><a href="#builds">探索作品 <span>↗</span></a></div>
+        <a class="rc-bio" href="#profile"><img src="assets/hero-portrait.jpg" width="37" height="37" alt="">北京大学 · 本科 <i></i> Content × Product × Marketing</a>
+      </div>
+      <figure class="rc-stage" aria-label="犀牛伯爵数字形象">
+        <div class="rc-sculpture">
+          <div class="rc-dial" aria-hidden="true"><div></div></div>
+          <img class="rc-poster" src="assets/jade.webp" width="1078" height="800" fetchpriority="high" alt="青玉切面与金色双角构成的犀牛雕塑">
+          <canvas hidden role="slider" tabindex="0" aria-label="旋转犀牛，拖动或用方向键调整，Home 复位" aria-valuemin="0" aria-valuemax="359" aria-valuenow="0"></canvas>
+          <div class="rc-turn" hidden><button data-turn="-1" aria-label="向左转动犀牛">‹</button><button data-turn="0" title="恢复初始角度" aria-label="恢复犀牛初始角度">拖动旋转 · 360°</button><button data-turn="1" aria-label="向右转动犀牛">›</button></div>
+        </div>
+        <div class="rc-avatar" hidden><video muted loop playsinline preload="none" poster="assets/hero-portrait.jpg" aria-label="犀牛伯爵的数字分身"><source src="assets/hero-rhino-scene.mp4" type="video/mp4"></video><a href="#profile">我的八个侧面 ↗</a></div>
+        <button class="rc-mode" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9a9 9 0 0 1 16-3l2 3m0-6v6h-6M21 15a9 9 0 0 1-16 3l-2-3m6 0H3v6"/></svg><span>查看数字分身</span></button>
+      </figure>
+    </div>
+    <nav class="container rc-index" aria-label="内容索引"><a href="#notes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 13h4l3-9 5 16 3-10 2 3h3"/></svg><span><small>01 / SIGNALS</small>独立观察</span><b aria-hidden="true">↗</b></a><a href="#builds"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5M12 12v10"/></svg><span><small>02 / BUILDS</small>交互作品</span><b aria-hidden="true">↗</b></a><a href="#picks"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18l-7-5-7 5z"/></svg><span><small>03 / PICKS</small>阅读书签</span><b aria-hidden="true">↗</b></a><a href="#contact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v13H9l-6 4zM7 9h10M7 13h6"/></svg><span><small>04 / CONTACT</small>建立联系</span><b aria-hidden="true">↗</b></a></nav>
 </section>
     <section id="profile" class="gc">
 <div class="pf-stage" aria-label="Profile · 犀牛伯爵的八个侧面">
@@ -6087,7 +6110,7 @@
           </div></div><button type="button" class="coverflow-control coverflow-previous" aria-label="上一张观察软盘"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" fill="currentColor" viewBox="0 0 256 256" aria-hidden="true"><path d="M222,128a6,6,0,0,1-6,6H54.49l61.75,61.76a6,6,0,1,1-8.48,8.48l-72-72a6,6,0,0,1,0-8.48l72-72a6,6,0,0,1,8.48,8.48L54.49,122H216A6,6,0,0,1,222,128Z"></path></svg></button><button type="button" class="coverflow-control coverflow-next" aria-label="下一张观察软盘"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" fill="currentColor" viewBox="0 0 256 256" aria-hidden="true"><path d="M220.24,132.24l-72,72a6,6,0,0,1-8.48-8.48L201.51,134H40a6,6,0,0,1,0-12H201.51L139.76,60.24a6,6,0,0,1,8.48-8.48l72,72A6,6,0,0,1,220.24,132.24Z"></path></svg></button><div class="coverflow-status"><span class="sr-only" aria-live="polite" aria-atomic="true">当前观察 <!-- -->1<!-- --> / <!-- -->8<!-- -->：<!-- -->为什么是犀牛伯爵</span><span>01<!-- --> /<!-- --> <!-- -->08</span><div aria-label="当前项目：为什么是犀牛伯爵"><button type="button" aria-label="查看 为什么是犀牛伯爵" aria-current="true"></button><button type="button" aria-label="查看 马斯克说，以后的钱要按瓦特算" aria-current="false"></button><button type="button" aria-label="查看 智元的机器人，已经在武汉夜市上班了" aria-current="false"></button><button type="button" aria-label="查看 黄仁勋说，AI 卡在了水管工手里" aria-current="false"></button><button type="button" aria-label="查看 AI 一周挖出藏了 14 年的漏洞" aria-current="false"></button><button type="button" aria-label="查看 万科还在水里，保利已经上岸了" aria-current="false"></button><button type="button" aria-label="查看 27 亿美元的技术只卖 2,000 万" aria-current="false"></button><button type="button" aria-label="查看 DeepSeek 出了个&quot;小更新&quot;" aria-current="false"></button></div></div></div>
 </div>
 
-<div id="signals-reading"><div class="container editorial-reading"><div class="reading-heading"><div><span class="label">SIGNALS · 观察</span><h2>从一篇文章开始。</h2></div><a class="editorial-textlink" href="notes/">全部观察 ↗</a></div><div class="reading-grid"><a class="reading-card" href="notes/why-rhino-count.html"><span class="reading-meta">START HERE · 关于这个名字</span><h3>为什么是犀牛伯爵</h3><p>名字来自两部作品：恋爱的犀牛教我不计成败地热爱，基督山伯爵教我不动声色地等待。2022年底ChatGPT像一头灰犀牛从地平线走来，Count就是把它的轨迹从噪音里算出来——然后与各位同行者一起远征。</p><span class="reading-link">阅读全文 ↗</span></a><a class="reading-card" href="notes/2026-10-27-musk-neocloud-guppy.html"><span class="reading-meta">观察 / N° 143</span><h3 title="马斯克警告，200 多家 AI 云公司要“小鱼式死亡”">马斯克警告，200 多家 AI 云公司要“小鱼式死亡”</h3><p>马斯克 10 月 25 日发帖称，债市几乎完全关闭了对数据中心之外无实质收入公司的融资，200 多家 neocloud 将面临小鱼级别的死亡与整合。SpaceX 同日拿到 400 亿美元 GPU 债，Gartner 预测 2030 年前 80% 以上的 neocloud 停止独立运营。判断：AI 股下跌和债市关门是同一件事的两个表征，前者是估值修正，后者是生存问题。</p><span class="reading-link">阅读全文 ↗</span></a><a class="reading-card" href="notes/2026-10-25-musk-watt-currency.html"><span class="reading-meta">观察 / N° 141</span><h3>马斯克说，以后的钱要按瓦特算</h3><p>马斯克在《The Builders》首期说，货币将按瓦特、吨位等物理量计价，只有 AI 和机器人能解美国国债。联邦债务 40.3 万亿美元，年净利息 1.05 万亿美元已超国防。判断：他的方向感是二十年失败史换来的，时间表照例打折，信用印得出钞票，印不出瓦特。</p><span class="reading-link">阅读全文 ↗</span></a></div></div></div>
+<div id="signals-reading"><div class="container editorial-reading"><div class="reading-heading"><div><span class="label">SIGNALS · 观察</span><h2>从一篇文章开始。</h2></div><a class="editorial-textlink" href="notes/">全部观察 ↗</a></div><div class="reading-grid"><a class="reading-card" href="notes/why-rhino-count.html"><span class="reading-meta">START HERE · 关于这个名字</span><h3>为什么是犀牛伯爵</h3><p>名字来自两部作品：恋爱的犀牛教我不计成败地热爱，基督山伯爵教我不动声色地等待。2022年底ChatGPT像一头灰犀牛从地平线走来，Count就是把它的轨迹从噪音里算出来——然后与各位同行者一起远征。</p><span class="reading-link">阅读全文 ↗</span></a><a class="reading-card" href="notes/2026-12-04-密码保质期.html"><span class="reading-meta">观察 / N° 182</span><h3>AI 没有破解密码，它把密码的保质期改短了</h3><p>12月2日，美国国家安全局要求国家安全系统立即加速换密码，八家科技巨头联名背书。Cloudflare 的 CEO 半夜在 X 上说，默认所有用 RSA 或椭圆曲线加密的东西都受影响。比特币一天跌近 9%，网络安全股一天涨出 1000 多亿美元市值。判断：AI 没有破解密码，它把密码的保质期改短了，今天收走的密文，明天可能就被解开。</p><span class="reading-link">阅读全文 ↗</span></a><a class="reading-card" href="notes/2026-12-01-CharacterAI拍卖.html"><span class="reading-meta">观察 / N° 179</span><h3>2100 万人的对话，法庭上只值 5 毛钱</h3><p>Character.AI 今晚 11 点开拍，2100 万美国用户的聊天记录连同网站和模型一起上拍，唯一公开出价 1000 万美元。两年前，谷歌花 27 亿美元买走了这家公司的创始人和技术，迪士尼出 2000 万美元只买授权不要数据，今晚要卖的对话底价只有 1000 万美元。判断：你跟 AI 说过的话，今天在法庭上只值 5 毛钱。</p><span class="reading-link">阅读全文 ↗</span></a></div></div></div>
 </section>
     <section id="picks">
           <div class="container">
@@ -6302,66 +6325,7 @@
         </section>
 
     <section id="daily" class="daily-desk">
-  <div class="container">
-    <header class="daily-desk-head">
-      <div>
-        <span class="daily-kicker"><i aria-hidden="true"></i> AI MORNING BRIEF · 日报</span>
-        <p>一页读完昨夜的变化，也看看接下来行业将在哪里相遇。</p>
-      </div>
-      <span class="daily-desk-index">FIELD NOTES&nbsp; / &nbsp;NORTH AMERICA</span>
-    </header>
-    <div class="daily-desk-grid">
-      <div class="daily-desk-intro">
-        <span class="daily-intro-index">THE DAILY EDITION&nbsp; · &nbsp;08:00</span>
-        <h2>给信息做减法，<br><em>给判断留时间。</em></h2>
-        <p>从模型、产品到资本与产业，把昨夜最值得关注的变化压缩成一份早间速览。少一点追逐，多一点理解。</p>
-        <a class="daily-all-link" href="ai-daily/">进入日报档案 <span aria-hidden="true">↗</span></a>
-        <div class="daily-index-note"><span>01</span><span>NEWS → CONTEXT → JUDGMENT</span><span class="daily-index-rule"></span></div>
-      </div>
-      <div class="daily-desk-sheet">
-        <div class="daily-sheet-masthead">
-          <span>RHINO COUNT&nbsp; / &nbsp;DISPATCH</span>
-          <span>VOL. 01&nbsp; — &nbsp;AI &amp; INDUSTRY</span>
-        </div>
-        <a class="daily-latest" href="ai-daily/2026-10-28-ai-daily.html">
-          <span class="daily-latest-label"><i aria-hidden="true"></i> LATEST BRIEF · 2026.10.28</span>
-          <strong>AI大模型及安全动态日报</strong>
-          <span class="daily-latest-summary">Google 发布世界模型 Genie 4、苹果办公套件迎来 AI 助手与 MCP、OpenAI 发布低价模型 Terra，以及 AI 基础设施与资本市场的新信号。</span>
-          <span class="daily-latest-cta">阅读本期 <b aria-hidden="true">↗</b></span>
-        </a>
-        <div class="daily-events">
-          <div class="daily-events-head">
-            <div><span>UP NEXT&nbsp; / &nbsp;UNITED STATES &amp; CANADA</span><h3>接下来，行业在哪里相遇</h3></div>
-            <span class="daily-event-count" data-daily-event-count aria-label="即将举行的活动数量">03</span>
-          </div>
-          <ol class="daily-event-list" aria-label="北美即将举行的 AI 与科技活动">
-            <li class="daily-event" data-end="2026-11-13">
-              <a href="https://www.nvidia.com/en-us/events/sglang-summit/" target="_blank" rel="noopener">
-                <span class="daily-event-date"><small>NOV</small><strong>12—13</strong></span>
-                <span class="daily-event-copy"><strong>SGLang Summit</strong><span>Fort Mason · San Francisco</span></span>
-                <span class="daily-event-arrow" aria-hidden="true">↗</span>
-              </a>
-            </li>
-            <li class="daily-event" data-end="2026-12-04">
-              <a href="https://aws.amazon.com/events/reinvent/" target="_blank" rel="noopener">
-                <span class="daily-event-date"><small>NOV—DEC</small><strong>30—04</strong></span>
-                <span class="daily-event-copy"><strong>AWS re:Invent</strong><span>Las Vegas · Cloud &amp; AI</span></span>
-                <span class="daily-event-arrow" aria-hidden="true">↗</span>
-              </a>
-            </li>
-            <li class="daily-event" data-end="2027-01-09">
-              <a href="https://www.ces.tech/attend/registration-notification" target="_blank" rel="noopener">
-                <span class="daily-event-date"><small>JAN 2027</small><strong>06—09</strong></span>
-                <span class="daily-event-copy"><strong>CES 2027</strong><span>Las Vegas · AI, robotics &amp; more</span></span>
-                <span class="daily-event-arrow" aria-hidden="true">↗</span>
-              </a>
-            </li>
-          </ol>
-          <p class="daily-event-footnote">日期按活动当地日历显示 · 点击查看官方信息</p>
-        </div>
-      </div>
-    </div>
-  </div>
+<div class="container"><header class="daily-desk-head"><div><span class="daily-kicker"><i aria-hidden="true"></i> AI MORNING BRIEF · 日报</span><p>一页读完昨夜的变化，也看看接下来行业将在哪里相遇。</p></div><span class="daily-desk-index">FIELD NOTES&nbsp; / &nbsp;NORTH AMERICA</span></header><div class="daily-desk-grid"><div class="daily-desk-intro"><span class="daily-intro-index">THE DAILY EDITION&nbsp; · &nbsp;08:00</span><h2><span class="daily-headline-line">给信息做减法，</span><span class="daily-headline-line daily-headline-accent">给判断留时间。</span></h2><p>从模型、产品到资本与产业，把昨夜最值得关注的变化压缩成一份早间速览。少一点追逐，多一点理解。</p><a class="daily-all-link" href="ai-daily/">进入日报档案 <span aria-hidden="true">↗</span></a><div class="daily-index-note"><span>01</span><span>NEWS → CONTEXT → JUDGMENT</span><span class="daily-index-rule"></span></div></div><div class="daily-desk-sheet"><div class="daily-sheet-masthead"><span>RHINO COUNT&nbsp; / &nbsp;DISPATCH</span><span>VOL. 01&nbsp; — &nbsp;AI &amp; INDUSTRY</span></div><div id="dailyLatestBox"><a class="daily-latest" href="ai-daily/2026-12-11-ai-daily.html"><span class="daily-cover-visual" aria-hidden="true"><span class="daily-cover-title">DAILY<br>SIGNALS</span><svg viewBox="0 0 240 150" focusable="false"><path d="M0 112 38 84 73 101 112 45 145 68 190 30 240 49"/><path d="M0 129 38 101 73 118 112 62 145 85 190 47 240 66"/><path d="M0 145 38 117 73 134 112 78 145 101 190 63 240 82"/><circle cx="190" cy="30" r="14"/><circle cx="190" cy="30" r="3"/></svg><span class="daily-cover-number">FIELD NOTE&nbsp; / &nbsp;08:00</span></span><span class="daily-latest-copy"><span class="daily-latest-label"><i aria-hidden="true"></i> LATEST · 2026年12月11日（星期五）</span><strong>AI 大模型与安全动态</strong><span class="daily-latest-summary">Visa 24 亿美元收购 BioCatch；Anthropic 上调两项灾难性风险评估；F5 自家 AI 护栏漏洞被利用进 KEV；美众议院拟对特定开源模型实施 KYC。</span><span class="daily-latest-cta">阅读本期 <b aria-hidden="true">↗</b></span></span></a></div><details class="daily-events"><summary class="daily-events-toggle"><span class="daily-events-heading"><span>UP NEXT&nbsp; / &nbsp;UNITED STATES &amp; CANADA</span><strong><span class="daily-events-closed">查看北美 AI 活动</span><span class="daily-events-open">收起活动</span></strong></span><span class="daily-event-count" data-daily-event-count aria-label="即将举行的活动数量">03</span><span class="daily-events-toggle-icon" aria-hidden="true">+</span></summary><div class="daily-events-panel"><ol class="daily-event-list" aria-label="北美即将举行的 AI 与科技活动"><li class="daily-event" data-end="2026-11-13"><a href="https://www.nvidia.com/en-us/events/sglang-summit/" target="_blank" rel="noopener"><span class="daily-event-date"><small>NOV</small><strong>12—13</strong></span><span class="daily-event-copy"><strong>SGLang Summit</strong><span>Fort Mason · San Francisco</span></span><span class="daily-event-arrow" aria-hidden="true">↗</span></a></li><li class="daily-event" data-end="2026-12-04"><a href="https://aws.amazon.com/events/reinvent/" target="_blank" rel="noopener"><span class="daily-event-date"><small>NOV—DEC</small><strong>30—04</strong></span><span class="daily-event-copy"><strong>AWS re:Invent</strong><span>Las Vegas · Cloud &amp; AI</span></span><span class="daily-event-arrow" aria-hidden="true">↗</span></a></li><li class="daily-event" data-end="2027-01-09"><a href="https://www.ces.tech/attend/registration-notification" target="_blank" rel="noopener"><span class="daily-event-date"><small>JAN 2027</small><strong>06—09</strong></span><span class="daily-event-copy"><strong>CES 2027</strong><span>Las Vegas · AI, robotics &amp; more</span></span><span class="daily-event-arrow" aria-hidden="true">↗</span></a></li></ol><p class="daily-event-footnote">日期按活动当地日历显示 · 点击查看官方信息</p></div></details></div></div></div>
 </section>
 <script>
 (function(){
@@ -6451,11 +6415,18 @@
   </script>
   <script src="data.js?v=20261107-seo-fallback"></script>
   <script src="profile-folders.js?v=20261028a"></script>
-<script src="homepage-editorial.js?v=20261028k"></script>
+<script src="homepage-editorial.js?v=20261213"></script>
   <script defer src="daily-events.js?v=20261028a"></script>
 <script defer src="homepage-motion.js?v=20261028f"></script>
 <script defer src="text-hover.js?v=20261028e"></script>
 <script defer src="pet-companion.js?v=20261028c"></script>
+<script>
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      document.getElementById('rhinoPet').classList.toggle('on-footer', entry.isIntersecting);
+    }).observe(document.getElementById('contact'));
+  }
+</script>
 <script defer src="editorial-gestures.js?v=20261028a"></script>
   <script src="builds-catalog.js?v=20260908"></script>
   <script>
@@ -6555,15 +6526,6 @@
       }
 
       document.getElementById('hero-section').innerHTML = window.RhinoEditorial.hero(D);
-
-      const portraitVideo = document.querySelector('.editorial-motion');
-      if (portraitVideo) {
-        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-        const syncMotion = () => { if (reduceMotion.matches) portraitVideo.pause(); else if (!document.hidden) portraitVideo.play().catch(() => {}); };
-        reduceMotion.addEventListener('change', syncMotion);
-        document.addEventListener('visibilitychange', () => { if (document.hidden) portraitVideo.pause(); else syncMotion(); });
-        syncMotion();
-      }
 
       const _isMobile = window.matchMedia('(max-width: 860px)').matches;
 
@@ -6885,7 +6847,7 @@
       window.addEventListener('scroll', updateScrollProgress, { passive: true });
 
       function updateActiveNav() {
-        const sectionIds = ['now', 'profile', 'notes', 'picks', 'builds', 'daily', 'manifesto', 'contact'];
+        const sectionIds = ['profile', 'now', 'notes', 'picks', 'builds', 'daily', 'manifesto', 'contact'];
         const anchors = document.querySelectorAll('#navLinks a[href^="#"]');
         const activeId = sectionIds.reduce((current, id) => {
           const el = document.getElementById(id);
