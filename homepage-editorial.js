@@ -2,29 +2,7 @@
 (function(root){
   'use strict';
   const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  function hero(d){
-    const paths=['M2 13h4l3-9 5 16 3-10 2 3h3','M3 7l9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5M12 12v10','M5 3h14v18l-7-5-7 5z','M3 4h18v13H9l-6 4zM7 9h10M7 13h6'];
-    const links=[['notes','SIGNALS','独立观察'],['builds','BUILDS','交互作品'],['picks','PICKS','阅读书签'],['contact','CONTACT','建立联系']];
-    return `<div class="container rc-spread">
-      <div class="rc-intro">
-        <p class="rc-kicker">RHINO COUNT <i></i> AI &amp; BUSINESS</p>
-        <h1>在 AI 的噪音里，<br><em>寻找真正重要的变化。</em></h1>
-        <p class="rc-deck">AI 大厂从业者，内容与产品的实践者。<br>记录模型、Agent 与商业的变化，也把判断做成可以体验的作品。</p>
-        <div class="rc-actions"><a href="#notes">阅读我的观察 <span>↗</span></a><a href="#builds">探索作品 <span>↗</span></a></div>
-        <a class="rc-bio" href="#profile"><img src="assets/hero-portrait.jpg" width="37" height="37" alt="">北京大学 · 本科 <i></i> Content × Product × Marketing</a>
-      </div>
-      <figure class="rc-stage" aria-label="犀牛伯爵数字形象">
-        <div class="rc-sculpture">
-          <div class="rc-dial" aria-hidden="true"><div></div></div>
-          <img class="rc-poster" src="assets/jade.webp" width="1078" height="800" fetchpriority="high" alt="青玉切面与金色双角构成的犀牛雕塑">
-          <canvas hidden role="slider" tabindex="0" aria-label="旋转犀牛，拖动或用方向键调整，Home 复位" aria-valuemin="0" aria-valuemax="359" aria-valuenow="0"></canvas>
-          <div class="rc-turn" hidden><button data-turn="-1" aria-label="向左转动犀牛">‹</button><button data-turn="0" title="恢复初始角度" aria-label="恢复犀牛初始角度">拖动旋转 · 360°</button><button data-turn="1" aria-label="向右转动犀牛">›</button></div>
-        </div>
-        <div class="rc-avatar" hidden><video muted loop playsinline preload="none" poster="assets/hero-portrait.jpg" aria-label="犀牛伯爵的数字分身"><source src="${esc(d.hero.motion.src)}" type="video/mp4"></video><a href="#profile">我的八个侧面 ↗</a></div>
-        <button class="rc-mode" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9a9 9 0 0 1 16-3l2 3m0-6v6h-6M21 15a9 9 0 0 1-16 3l-2-3m6 0H3v6"/></svg><span>查看数字分身</span></button>
-      </figure>
-    </div>
-    <nav class="container rc-index" aria-label="内容索引">${links.map(([id,en,zh],i)=>`<a href="#${id}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${paths[i]}"/></svg><span><small>0${i+1} / ${en}</small>${zh}</span><b aria-hidden="true">↗</b></a>`).join('')}</nav>`;}
+  function hero(d){return `<div class="container editorial-hero"><div class="editorial-intro"><p class="editorial-eyebrow">RHINO COUNT / 犀牛伯爵</p><h1>在 AI 的噪音里，<br><span>寻找真正重要的变化。</span></h1><p class="editorial-deck">AI 大厂从业者，内容与产品的实践者。<br>记录模型、Agent 与商业的变化，也把判断做成可以体验的作品。</p><div class="editorial-actions"><a class="btn" href="#notes">阅读我的观察 <span aria-hidden="true">↗</span></a><a class="editorial-textlink" href="#builds">探索作品 <span aria-hidden="true">↗</span></a></div><div class="editorial-credentials"><span>北京大学 · 本科</span><span>Content × Product × Marketing</span></div></div><figure class="editorial-portrait"><img src="assets/hero-portrait.jpg" alt="犀牛伯爵的数字形象" width="720" height="405" fetchpriority="high"><video class="editorial-motion" autoplay muted loop playsinline preload="auto" poster="assets/hero-portrait.jpg" aria-hidden="true"><source src="assets/hero-rhino-scene.mp4" type="video/mp4"></video><figcaption><span>观察 / 思考 / 创作</span><a href="#profile">我的八个侧面 ↗</a></figcaption></figure></div><div class="container editorial-index"><a href="#notes"><span>01 / SIGNALS</span>独立观察</a><a href="#builds"><span>02 / BUILDS</span>交互作品</a><a href="#picks"><span>03 / PICKS</span>阅读书签</a><a href="#contact"><span>04 / CONTACT</span>建立联系</a></div>`;}
   function daily(d){
     const x=d.daily;
     const latest=x.latest&&x.latest[0];
