@@ -1,28 +1,6 @@
 {
   "events": [
     {
-      "city": "New York",
-      "date_end": "2026-12-10",
-      "date_start": "2026-12-09",
-      "fit": {
-        "free": false,
-        "networking": true,
-        "note": "企业买家浓度高；$49 expo 票可先派人侦察",
-        "speak": true,
-        "sponsor": true
-      },
-      "highlights": "东海岸历史最久的商用 AI 大会（第 11 届），企业买家（CIO / CAIO）为主；expo 通票早鸟 $49，拓客性价比高，议程含 Responsible AI。",
-      "name": "The AI Summit New York 2026",
-      "organizer": "Informa",
-      "scale": "7500+ 参会 / 200+ 展商 / 350+ 演讲人",
-      "tags": [
-        "头部科技大会",
-        "AI安全"
-      ],
-      "url": "https://newyork.theaisummit.com/",
-      "venue": "Javits Center"
-    },
-    {
       "city": "Jersey City",
       "date_end": "2026-12-16",
       "date_start": "2026-12-15",
@@ -64,6 +42,27 @@
       ],
       "url": "https://www.ces.tech/",
       "venue": "Las Vegas Convention Center 等"
+    },
+    {
+      "city": "Las Vegas",
+      "date_end": "2027-01-28",
+      "date_start": "2027-01-27",
+      "fit": {
+        "free": true,
+        "networking": true,
+        "note": "前 500 个品牌可申请免费 Brand Pass；Creator Pass 申请建议 2027-01-14 前提交",
+        "speak": true,
+        "sponsor": true
+      },
+      "highlights": "品牌主导的创作者经济 B2B 大会西海岸站，与 Affiliate Summit West 同期；品牌、创作者与平台方集中，内容安全与营销素材审核场景触点多。",
+      "name": "Creator Economy Live West 2027",
+      "organizer": "Creator Economy Live",
+      "scale": "500+ 品牌 / 150+ 创作者",
+      "tags": [
+        "创作者经济"
+      ],
+      "url": "https://www.creatoreconomylive.com/west/attend/attendee-faqs",
+      "venue": "Caesars Forum"
     },
     {
       "city": "Santa Clara",
@@ -215,6 +214,28 @@
       "venue": "Palace Hotel"
     },
     {
+      "city": "San Francisco",
+      "date_end": "2027-03-25",
+      "date_start": "2027-03-24",
+      "fit": {
+        "free": false,
+        "networking": true,
+        "note": "早鸟 $999 已于 12 月 7 日截止，现价 $1,199；赞助条款待核实",
+        "speak": true,
+        "sponsor": true
+      },
+      "highlights": "LangChain 旗下 Agent 工程大会，面向生产环境部署 Agent 的工程与 AI 负责人；议程含 Agent 治理、评测与可观测性，与大模型安全围栏场景直接相关。",
+      "name": "Interrupt 2027 (LangChain)",
+      "organizer": "LangChain",
+      "scale": "1200+ 参会 / 40+ 议程 / 20+ 工作坊",
+      "tags": [
+        "开发者生态",
+        "AI安全"
+      ],
+      "url": "https://interrupt.langchain.com/",
+      "venue": "Fort Mason"
+    },
+    {
       "city": "Las Vegas",
       "date_end": "2027-04-01",
       "date_start": "2027-03-29",
@@ -264,11 +285,11 @@
       "fit": {
         "free": false,
         "networking": true,
-        "note": "注册 12 月开放，可官网订阅提醒",
+        "note": "注册已开放；2027-01-28 前票价 $1,099",
         "speak": true,
         "sponsor": true
       },
-      "highlights": "谷歌云旗舰大会；Agentic AI 与 AI 平台安全是主线，Mandiant 威胁情报联动；报名未开，可官网订阅提醒。",
+      "highlights": "谷歌云旗舰大会；Agentic AI 与 AI 平台安全是主线，Mandiant 威胁情报联动；注册已开放。",
       "name": "Google Cloud Next 2027",
       "organizer": "Google Cloud",
       "scale": "",
@@ -277,27 +298,6 @@
       ],
       "url": "https://www.googlecloudevents.com/next-vegas",
       "venue": "Mandalay Bay Convention Center"
-    },
-    {
-      "city": "San Francisco",
-      "date_end": "2027-04-20",
-      "date_start": "2027-04-19",
-      "fit": {
-        "free": false,
-        "networking": true,
-        "note": "企业 AI/数据/安全负责人聚集",
-        "speak": true,
-        "sponsor": true
-      },
-      "highlights": "Linux Foundation 主办的机密计算峰会，聚焦安全 AI 部署；前届有展区（Microsoft、Intel、VMware、Arm 等参展），AI Trust & Safety 高贴合。",
-      "name": "Confidential Computing Summit 2027",
-      "organizer": "Linux Foundation",
-      "scale": "",
-      "tags": [
-        "AI安全"
-      ],
-      "url": "https://events.linuxfoundation.org/confidential-computing-summit/",
-      "venue": "场地未公布"
     },
     {
       "city": "Raleigh",
@@ -320,6 +320,27 @@
       ],
       "url": "https://events.allthingsai.org/events/all-things-ai-2027/faq",
       "venue": "Atlantic Union Bank Convention Center"
+    },
+    {
+      "city": "San Francisco",
+      "date_end": "2027-04-20",
+      "date_start": "2027-04-19",
+      "fit": {
+        "free": false,
+        "networking": true,
+        "note": "企业 AI/数据/安全负责人聚集",
+        "speak": true,
+        "sponsor": true
+      },
+      "highlights": "Linux Foundation 主办的机密计算峰会，聚焦安全 AI 部署；前届有展区（Microsoft、Intel、VMware、Arm 等参展），AI Trust & Safety 高贴合。",
+      "name": "Confidential Computing Summit 2027",
+      "organizer": "Linux Foundation",
+      "scale": "",
+      "tags": [
+        "AI安全"
+      ],
+      "url": "https://events.linuxfoundation.org/confidential-computing-summit/",
+      "venue": "场地未公布"
     },
     {
       "city": "San Francisco",
@@ -407,27 +428,6 @@
       "venue": "Bellagio"
     },
     {
-      "city": "Boston",
-      "date_end": "2027-05-12",
-      "date_start": "2027-05-10",
-      "fit": {
-        "free": false,
-        "networking": true,
-        "note": "virtual 通道可选",
-        "speak": true,
-        "sponsor": true
-      },
-      "highlights": "ODSC 东海岸站，含 AI X 高管峰会 + 展区；数据/AI 开发者与企业技术负责人聚集，设 virtual 通道。",
-      "name": "ODSC AI East 2027",
-      "organizer": "ODSC",
-      "scale": "",
-      "tags": [
-        "开发者生态"
-      ],
-      "url": "https://odsc.ai",
-      "venue": ""
-    },
-    {
       "city": "San Francisco",
       "date_end": "2027-05-14",
       "date_start": "2027-05-10",
@@ -449,25 +449,25 @@
       "venue": "The Hibernia"
     },
     {
-      "city": "San Mateo",
+      "city": "Boston",
       "date_end": "2027-05-12",
-      "date_start": "2027-05-11",
+      "date_start": "2027-05-10",
       "fit": {
         "free": false,
         "networking": true,
-        "note": "赞助套餐以\"85+ 客户会面\"为卖点；2027 预算季已启动",
+        "note": "virtual 通道可选",
         "speak": true,
         "sponsor": true
       },
-      "highlights": "AI + B2B 年度大会（2027 主题 \"Agentfest\"）；100+ workshop，设 CRO / CMO / CCO 峰会；计划 3,000+ 一对一商务撮合会面，2026 届头名赞助商实测获 957 条线索。",
-      "name": "SaaStr AI Annual 2027",
-      "organizer": "SaaStr",
-      "scale": "1万+ 参会 / 3000+ 撮合会面（2027 计划）",
+      "highlights": "ODSC 东海岸站，含 AI X 高管峰会 + 展区；数据/AI 开发者与企业技术负责人聚集，设 virtual 通道。",
+      "name": "ODSC AI East 2027",
+      "organizer": "ODSC",
+      "scale": "",
       "tags": [
-        "创业与投资"
+        "开发者生态"
       ],
-      "url": "https://www.saastr.com/sponsor-saastr-ai-annual-2027-walk-out-with-85-customer-meetings-set/",
-      "venue": "San Mateo County Event Center"
+      "url": "https://odsc.ai",
+      "venue": ""
     },
     {
       "city": "Cambridge",
@@ -489,6 +489,27 @@
       ],
       "url": "https://event.technologyreview.com/emtech-ai-2027/join-us",
       "venue": "MIT Media Lab"
+    },
+    {
+      "city": "San Mateo",
+      "date_end": "2027-05-12",
+      "date_start": "2027-05-11",
+      "fit": {
+        "free": false,
+        "networking": true,
+        "note": "赞助套餐以\"85+ 客户会面\"为卖点；2027 预算季已启动",
+        "speak": true,
+        "sponsor": true
+      },
+      "highlights": "AI + B2B 年度大会（2027 主题 \"Agentfest\"）；100+ workshop，设 CRO / CMO / CCO 峰会；计划 3,000+ 一对一商务撮合会面，2026 届头名赞助商实测获 957 条线索。",
+      "name": "SaaStr AI Annual 2027",
+      "organizer": "SaaStr",
+      "scale": "1万+ 参会 / 3000+ 撮合会面（2027 计划）",
+      "tags": [
+        "创业与投资"
+      ],
+      "url": "https://www.saastr.com/sponsor-saastr-ai-annual-2027-walk-out-with-85-customer-meetings-set/",
+      "venue": "San Mateo County Event Center"
     },
     {
       "city": "Marco Island",
@@ -638,6 +659,27 @@
       ],
       "url": "https://build.microsoft.com/en-US/home",
       "venue": "场地待公布"
+    },
+    {
+      "city": "National Harbor",
+      "date_end": "2027-06-16",
+      "date_start": "2027-06-14",
+      "fit": {
+        "free": false,
+        "networking": true,
+        "note": "注册需资格审核、名额有限；票价以官网注册页为准",
+        "speak": false,
+        "sponsor": true
+      },
+      "highlights": "Gartner 北美旗舰安全峰会，CISO 与安全/风险负责人为主；2027 议题含 AI 治理与风险管理、AI 在安全运营中的应用，买家浓度高。",
+      "name": "Gartner Security & Risk Management Summit 2027",
+      "organizer": "Gartner",
+      "scale": "",
+      "tags": [
+        "AI安全"
+      ],
+      "url": "https://www.gartner.com/en/conferences/na/security-risk-management-us",
+      "venue": "Gaylord National Resort & Convention Center"
     },
     {
       "city": "New York",
@@ -874,27 +916,6 @@
       "venue": "全城去中心化场地"
     },
     {
-      "city": "Huntsville",
-      "date_end": "2027-09-23",
-      "date_start": "2027-09-21",
-      "fit": {
-        "free": false,
-        "networking": true,
-        "note": "展区 + 撮合会面",
-        "speak": true,
-        "sponsor": true
-      },
-      "highlights": "网络安全展销大会，含展区与撮合会面；美国南方安全产业人群聚集。",
-      "name": "National Cyber Summit 2027",
-      "organizer": "",
-      "scale": "",
-      "tags": [
-        "AI安全"
-      ],
-      "url": "https://www.nationalcybersummit.com/",
-      "venue": "Von Braun Center"
-    },
-    {
       "city": "San Francisco",
       "date_end": "2027-09-23",
       "date_start": "2027-09-21",
@@ -914,6 +935,27 @@
       ],
       "url": "https://www.salesforce.com/dreamforce/",
       "venue": "Moscone Center"
+    },
+    {
+      "city": "Huntsville",
+      "date_end": "2027-09-23",
+      "date_start": "2027-09-21",
+      "fit": {
+        "free": false,
+        "networking": true,
+        "note": "展区 + 撮合会面",
+        "speak": true,
+        "sponsor": true
+      },
+      "highlights": "网络安全展销大会，含展区与撮合会面；美国南方安全产业人群聚集。",
+      "name": "National Cyber Summit 2027",
+      "organizer": "",
+      "scale": "",
+      "tags": [
+        "AI安全"
+      ],
+      "url": "https://www.nationalcybersummit.com/",
+      "venue": "Von Braun Center"
     },
     {
       "city": "Dallas",
@@ -1061,8 +1103,29 @@
       ],
       "url": "https://ignite.microsoft.com/en-US/home?wt.mc_ID=Ignite2025_marx_corp_bl_oo_bl_Security_Generic",
       "venue": "场地待公布"
+    },
+    {
+      "city": "Las Vegas",
+      "date_end": "2027-12-03",
+      "date_start": "2027-11-29",
+      "fit": {
+        "free": false,
+        "networking": true,
+        "note": "档期已官宣；注册、议程与场地待公布，可官网订阅提醒",
+        "speak": true,
+        "sponsor": true
+      },
+      "highlights": "AWS 年度旗舰大会，云与 Agentic AI 主线；AWS 官网活动页已公布 2027 年 11 月 29 日至 12 月 3 日 save-the-date，场地与注册待公布。",
+      "name": "AWS re:Invent 2027",
+      "organizer": "AWS",
+      "scale": "",
+      "tags": [
+        "头部科技大会"
+      ],
+      "url": "https://aws.amazon.com/events/",
+      "venue": "场地待公布"
     }
   ],
   "update_cycle": "weekly",
-  "updated_at": "2026-12-07"
+  "updated_at": "2026-12-14"
 }
