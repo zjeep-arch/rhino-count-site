@@ -29,7 +29,7 @@ const visit=async path=>{await wd('POST','/url',{url:url+path});await delay(450)
 const metrics=()=>run(()=>{
  const pet=document.querySelector('#rhinoPetBtn'), b=pet.getBoundingClientRect();
  const hit=document.elementFromPoint(b.x+b.width/2,b.y+b.height/2);
- return {w:innerWidth,overflow:document.documentElement.scrollWidth-innerWidth,
+ return {w:innerWidth,overflow:document.documentElement.scrollWidth-document.documentElement.clientWidth,
    pet:[b.x,b.y,b.width,b.height],visible:b.width>0&&b.left>=0&&b.right<=innerWidth&&b.top>=0&&b.bottom<=innerHeight&&pet.contains(hit)&&pet.querySelector('img').naturalWidth>0,
    plane:document.querySelectorAll('.post-plane').length,old:!!document.querySelector('#now,.tw-plane'),
    stages:document.querySelectorAll('.scene-light').length,menu:document.querySelector('#menuBtn')?.getBoundingClientRect().width};
@@ -41,10 +41,11 @@ try{
  console.log('Chrome',init.capabilities.browserVersion);
  for(const w of [1440,1024,390]){
   await wd('POST','/window/rect',{width:w,height:960,x:0,y:0});
+  if(w===390)await wd('POST','/goog/cdp/execute',{cmd:'Emulation.setDeviceMetricsOverride',params:{width:390,height:844,deviceScaleFactor:1,mobile:true}});
   await visit('/');
   const initial=await metrics();console.log('Homepage',w,JSON.stringify(initial));
   assert.equal(initial.w,w);assert.equal(initial.overflow,0);assert(initial.visible);assert.equal(initial.plane,1);assert(!initial.old);assert.equal(initial.stages,9);
-  const paint=()=>run(()=>document.querySelector('.scene-light').toDataURL().slice(-2800));
+  const paint=()=>run(()=>document.querySelector('.scene-light').toDataURL());
   const first=await paint();await delay(240);assert(first!==(await paint()),'Sky animation did not advance');
   await run(()=>document.querySelector('#tw-play').click());
   assert(await run(()=>document.querySelector('video').paused && document.body.classList.contains('tw-paused')));
