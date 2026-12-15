@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "buildCommand": "node scripts/render-editorial.mjs && node scripts/render-profile.mjs && node scripts/check-profile.mjs && node scripts/check-builds-layout.mjs",
+  "buildCommand": "node scripts/render-editorial.mjs && node scripts/render-profile.mjs && node scripts/check-profile.mjs && node scripts/check-builds-layout.mjs && node scripts/publish-search.mjs",
   "outputDirectory": ".",
   "framework": null,
   "redirects": [
@@ -37,7 +37,7 @@
     {
       "source": "/((?!articles/template|ai-daily/template|notes/template|post-to-wechat|scripts|talks/ai-7k3m).*)",
       "headers": [
-        { "key": "X-Robots-Tag", "value": "index, follow, max-image-preview:large" }
+        { "key": "X-Robots-Tag", "value": "max-image-preview:large" }
       ]
     },
     {
@@ -63,7 +63,7 @@
     {
       "source": "/(.*\\.html)",
       "headers": [
-        { "key": "Content-Type-Language", "value": "zh-CN" },
+        { "key": "Content-Language", "value": "zh-CN" },
         { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }
       ]
     },

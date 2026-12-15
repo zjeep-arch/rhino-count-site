@@ -207,7 +207,7 @@
       var pk = window.SITE_DATA && window.SITE_DATA.picks;
       var grid = document.getElementById('picksGrid');
       if (!pk || !pk.items || !pk.items.length) {
-        grid.innerHTML = '<p class="picks-empty">暂无精选内容。</p>';
+        // Keep the pre-rendered reading list when data.js is unavailable.
         return;
       }
 
