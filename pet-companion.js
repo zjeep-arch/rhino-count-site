@@ -1,5 +1,8 @@
 (() => {
   'use strict';
+  if (!document.getElementById('rhinoPet') && document.querySelector('.tw-journal,.tw-morning,.tw-shelf')) {
+    document.body.insertAdjacentHTML('beforeend','<div class="rhino-pet" id="rhinoPet" aria-live="polite"><div id="rhinoBubble" class="rhino-bubble"></div><button type="button" id="rhinoPetBtn" class="rhino-pet-btn" aria-label="唤醒卡皮" title="点我互动，拖动换位置"><img class="rhino-sapling" alt="" draggable="false"></button></div>');
+  }
   const pet = document.getElementById('rhinoPet');
   const btn = document.getElementById('rhinoPetBtn');
   const bubble = document.getElementById('rhinoBubble');
@@ -50,7 +53,7 @@
   let longPressed = false;
   let suppressClick = false;
   let userMovedPet = false;
-  let avoidFrame = 0;
+
 
   const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
   const safeInset = (name) => {
@@ -70,6 +73,8 @@
     const topMin = topEdge + 76;
     const leftMax = Math.max(leftMin, rightEdge - rect.width - Math.max(margin, safeInset('--pet-safe-right')));
     const topMax = Math.max(topMin, bottomEdge - rect.height - Math.max(margin, safeInset('--pet-safe-bottom')));
+    pet.classList.toggle('left-dock',x < window.innerWidth/2);
+    pet.classList.toggle('top-dock',y < 150);
     pet.style.left = clamp(x, leftMin, leftMax) + 'px';
     pet.style.top = clamp(y, topMin, topMax) + 'px';
     pet.style.right = 'auto';
@@ -77,10 +82,11 @@
   }
 
   function showBubble(message, duration = 2500) {
+    if(drag?.moved)return;
     window.clearTimeout(bubbleTimer);
     bubble.textContent = message;
     bubble.classList.add('show');
-    scheduleCollisionCheck();
+
     bubbleTimer = window.setTimeout(() => bubble.classList.remove('show'), duration);
   }
 
@@ -92,6 +98,7 @@
   }
 
   function spark(count = 7) {
+    if (!document.body.classList.contains('tw-home') || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const rect = btn.getBoundingClientRect();
     const colors = ['var(--accent)', 'var(--accent-2)', 'var(--gold)', 'var(--electric)'];
     for (let i = 0; i < count; i += 1) {
@@ -107,57 +114,6 @@
       window.setTimeout(() => dot.remove(), 950);
     }
   }
-
-  function scorePlacement(box, obstacles) {
-    let score = 0;
-    for (const obstacle of obstacles) {
-      const left = Math.max(box.left, obstacle.left);
-      const right = Math.min(box.right, obstacle.right);
-      const top = Math.max(box.top, obstacle.top);
-      const bottom = Math.min(box.bottom, obstacle.bottom);
-      if (right > left && bottom > top) score += (right - left) * (bottom - top);
-    }
-    return score;
-  }
-
-  function avoidReadingControls() {
-    avoidFrame = 0;
-    if (window.innerWidth > 700 || userMovedPet || drag) return;
-    const rect = pet.getBoundingClientRect();
-    const margin = 12;
-    const topMin = 76;
-    const bottomLimit = window.visualViewport ? window.visualViewport.offsetTop + window.visualViewport.height : window.innerHeight;
-    const rightLimit = window.visualViewport ? window.visualViewport.offsetLeft + window.visualViewport.width : window.innerWidth;
-    const leftLimit = window.visualViewport ? window.visualViewport.offsetLeft : 0;
-    const bottom = bottomLimit - rect.height - Math.max(margin, safeInset('--pet-safe-bottom'));
-    const right = rightLimit - rect.width - Math.max(margin, safeInset('--pet-safe-right'));
-    const left = leftLimit + Math.max(margin, safeInset('--pet-safe-left'));
-    const candidates = [
-      { left: right, top: bottom },
-      { left, top: bottom },
-      { left: right, top: topMin },
-      { left, top: topMin }
-    ].map(box => ({ ...box, right: box.left + rect.width, bottom: box.top + rect.height }));
-    const selectors = 'main p, main h1, main h2, main h3, main a.btn, main button:not(#rhinoPetBtn):not(.back-to-top), .project-card, .pick-card, .profile-cell, .contact-card';
-    const obstacles = [...document.querySelectorAll(selectors)].filter(el => {
-      const style = getComputedStyle(el);
-      if (style.display === 'none' || style.visibility === 'hidden' || Number.parseFloat(style.opacity) < .1) return false;
-      const box = el.getBoundingClientRect();
-      return box.width > 0 && box.height > 0 && box.bottom > topMin && box.top < bottomLimit;
-    }).map(el => el.getBoundingClientRect().toJSON());
-    const current = { left: rect.left, top: rect.top, right: rect.right, bottom: rect.bottom };
-    const currentScore = scorePlacement(current, obstacles);
-    if (currentScore < 900) return;
-    candidates.sort((a, b) => scorePlacement(a, obstacles) - scorePlacement(b, obstacles));
-    const best = candidates[0];
-    if (scorePlacement(best, obstacles) + 900 < currentScore) setPetPosition(best.left, best.top);
-  }
-
-  function scheduleCollisionCheck() {
-    if (avoidFrame) return;
-    avoidFrame = window.requestAnimationFrame(avoidReadingControls);
-  }
-
 
   function scheduleFidget() {
     window.setTimeout(() => {
@@ -271,17 +227,10 @@
     clickTimer = window.setTimeout(doClick, 140);
   });
 
-  window.addEventListener('resize', () => {
-    if (pet.style.left && pet.style.top) {
-      setPetPosition(Number.parseFloat(pet.style.left), Number.parseFloat(pet.style.top));
-    } else scheduleCollisionCheck();
-  }, { passive: true });
-  window.visualViewport?.addEventListener('resize', () => {
-    if (pet.style.left && pet.style.top) {
-      setPetPosition(Number.parseFloat(pet.style.left), Number.parseFloat(pet.style.top));
-    } else scheduleCollisionCheck();
-  }, { passive: true });
-  window.addEventListener('scroll', scheduleCollisionCheck, { passive: true });
-  window.addEventListener('orientationchange', scheduleCollisionCheck, { passive: true });
-  if (window.matchMedia('(max-width: 700px)').matches) scheduleCollisionCheck();
+  function keepOnScreen(){
+    if(!userMovedPet)return;
+    setPetPosition(parseFloat(pet.style.left),parseFloat(pet.style.top));
+  }
+  window.addEventListener('resize',keepOnScreen,{passive:true});
+  window.visualViewport?.addEventListener('resize',keepOnScreen,{passive:true});
 })();

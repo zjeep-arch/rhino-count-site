@@ -11,13 +11,14 @@
     <div class="tw-actions"><a href="#signals-reading">阅读我的观察 <span>↗</span></a><a href="#builds">探索作品 <span>→</span></a></div>
    </div>
    <div class="tw-window">
+    <button type="button" class="post-plane" aria-label="再飞一次纸飞机" title="再飞一次" disabled><svg viewBox="0 0 100 68" aria-hidden="true"><path d="M2 19 98 4 42 66 37 36Z" fill="#ff654b" stroke="#ffc2a0" stroke-width="1.25"/><path d="M2 19 98 4 37 36Z" fill="#ffac84"/><path d="M37 36 98 4 48 43 42 66Z" fill="#ac292f"/><path d="M48 43 98 4 64 55Z" fill="#fe8264"/></svg></button>
     <div class="tw-orbit" aria-hidden="true"><i></i></div>
     <div class="tw-film"><video muted loop playsinline preload="none" poster="assets/hero-portrait.jpg" aria-label="犀牛伯爵数字形象短片" data-src="assets/jeep-loop.mp4"></video></div>
     <svg viewBox="0 0 100 80" class="tw-stars" aria-hidden="true"><path d="M43 8Q46 37 69 39Q46 42 43 70Q40 42 17 39Q40 36 43 8M82 2Q83 16 95 17Q83 19 82 33Q81 19 69 17Q81 16 82 2"/></svg>
     <a href="#profile" class="tw-sign">你好，我是犀牛伯爵 <span>↗</span></a>
    </div>
   </div>
-  <div class="container tw-bottom"><a href="#profile">向下飞行 <span aria-hidden="true">↓</span></a><button type="button" id="tw-play" aria-pressed="false">Ⅱ　暂停动效</button></div>`;}
+  <div class="container tw-bottom"><a href="#profile">向下探索 <span aria-hidden="true">↓</span></a><button type="button" id="tw-play" aria-pressed="false">Ⅱ　暂停动效</button></div>`;}
   function daily(d){
     const x=d.daily;
     const latest=x.latest&&x.latest[0];

@@ -61,7 +61,7 @@
   /* One delegated pointer field also covers Picks after its filter re-renders. */
   if(!reduce.matches && window.matchMedia('(hover:hover) and (pointer:fine)').matches){
     let active=null;
-    const targets='.reading-card,.pick-card,.lab-card,.daily-latest,.now-item';
+    const targets='.reading-card,.pick-card,.lab-card,.daily-latest';
     const clear=el=>{if(!el)return;el.classList.remove('pointer-lit');el.style.removeProperty('--scene-dx');el.style.removeProperty('--tilt-x');el.style.removeProperty('--tilt-y');};
     document.addEventListener('pointermove',event=>{
       if(event.pointerType!=='mouse')return;
@@ -91,26 +91,6 @@
       hero.style.setProperty('--hero-x',`${event.clientX-r.left}px`);
       hero.style.setProperty('--hero-y',`${event.clientY-r.top}px`);
     },{passive:true});
-    const now=document.querySelector('#now .now-head');
-    now?.addEventListener('pointermove',event=>{
-      if(event.pointerType!=='mouse')return;
-      const r=now.getBoundingClientRect();
-      now.style.setProperty('--wave-shift',`${((event.clientX-r.left)/r.width-.5)*12}px`);
-    },{passive:true});
-  }
-
-  /* Three judgments enter in sequence once, then remain still for reading. */
-  const now=document.getElementById('now');
-  if(now && !reduce.matches && 'IntersectionObserver' in window){
-    const items=now.querySelectorAll('.now-item');
-    now.classList.add('signal-reveal-ready');
-    const signalObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{
-      if(entry.isIntersecting){entry.target.classList.add('signal-visible');signalObserver.unobserve(entry.target);}
-    }),{threshold:.35});
-    items.forEach(item=>signalObserver.observe(item));
-    reduce.addEventListener('change',event=>{
-      if(event.matches){signalObserver.disconnect();items.forEach(item=>item.classList.add('signal-visible'));now.classList.remove('signal-reveal-ready');}
-    });
   }
   document.documentElement.classList.add('motion-ready');
   reduce.addEventListener('change',e=>{if(e.matches){observer.disconnect();document.documentElement.classList.remove('motion-ready');}});
