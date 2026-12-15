@@ -155,3 +155,13 @@ body:is(.tw-journal,.tw-shelf,.tw-morning){background:#10152e;color:#fff2de;--in
 .tw-morning .signal-panel{background:#131932cc}
 .tw-morning .page-header .hero-grid{position:relative;z-index:1}
 @media(max-width:360px){#hero-section .tw-intro h1{font-size:7.9vw}.tw-actions{gap:15px}.tw-actions a{font-size:13px}#siteHeader .brand{font-size:17px}}
+/* Preserve contrast through mouse, tap, and keyboard focus states. */
+#notes .reading-card:is(:hover,:focus,:focus-visible) h3{color:#ffda94!important}
+#notes .reading-card h3::after{background:#ffb478}
+.tw-home #hero-section .tw-intro p{max-width:34em;text-wrap:pretty}
+.tw-home #hero-section .tw-intro p,.tw-home .section-head .blurb,.tw-home .now-item p{word-break:normal;text-wrap:pretty}
+html:has(.tw-home){scroll-padding-top:72px}
+.tw-home main#top>section,.tw-home #notes.jin,.tw-home #signals-reading{scroll-margin-top:0!important}
+.tw-home #notes .editorial-reading{margin-top:0;padding-top:clamp(32px,3vw,48px)}
+.tw-home #siteHeader .brand::before{display:none}
+@media(max-width:800px){html:has(.tw-home){scroll-padding-top:62px}.tw-home #hero-section .tw-intro p{max-width:30em;text-wrap:balance}}
