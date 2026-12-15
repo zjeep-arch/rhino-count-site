@@ -35,10 +35,14 @@
   ],
   "headers": [
     {
-      "source": "/((?!articles/template|ai-daily/template|notes/template|post-to-wechat|scripts).*)",
+      "source": "/((?!articles/template|ai-daily/template|notes/template|post-to-wechat|scripts|talks/ai-7k3m).*)",
       "headers": [
         { "key": "X-Robots-Tag", "value": "index, follow, max-image-preview:large" }
       ]
+    },
+    {
+      "source": "/talks/ai-7k3m.html",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive, nosnippet, noimageindex" }]
     },
     {
       "source": "/articles/template.html",
