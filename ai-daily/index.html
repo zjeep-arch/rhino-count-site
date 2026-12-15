@@ -556,7 +556,7 @@
       }
 
       function cardHTML(a, isFirst) {
-        return '<a class="article-card' + (isFirst ? ' is-featured' : '') + '" href="' + esc(articleHref(a.href)) + '">' +
+        return '<a class="article-card' + (isFirst ? ' is-featured' : '') + '" href="' + esc(articleHref(a.url || a.href)) + '">' +
           '<div class="art-meta">' +
           '<span class="cat">' + esc(a.cat || 'AI早报') + '</span>' +
           '<span class="date">' + esc(a.date || '') + '</span>' +
@@ -615,13 +615,14 @@
           try {
             var feed = JSON.parse(xhr.responseText);
             allItems = feed.articles || feed;
-            allItems.sort(function(a, b) { return (b.date || '').localeCompare(a.date || ''); });
+            if (!allItems.length) return;
+            allItems.sort(function(a, b) { return articleHref(b.url || b.href).localeCompare(articleHref(a.url || a.href)); });
             shownCount = 0;
             renderPage();
-          } catch(e) { allItems = []; renderPage(); }
-        } else { allItems = []; renderPage(); }
+          } catch(e) { loadMoreWrap.style.display = "none"; }
+        } else { loadMoreWrap.style.display = "none"; }
       };
-      xhr.onerror = function() { allItems = []; renderPage(); };
+      xhr.onerror = function() { loadMoreWrap.style.display = "none"; };
       xhr.send();
     })();
   </script>

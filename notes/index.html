@@ -226,6 +226,7 @@
       var list = document.getElementById('note-list');
       var countEl = document.getElementById('note-count');
 
+      if (!notes || !notes.length) return;
       if (countEl) countEl.textContent = '共 ' + notes.length + ' 篇观察';
 
       list.innerHTML = notes.map(function(n) {

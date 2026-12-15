@@ -5972,7 +5972,7 @@
 
   <noscript>
     <div class="container">
-      <p class="nojs">本站使用一个 JS 文件渲染内容。请开启 JavaScript 或刷新页面。</p>
+      <p class="nojs"><a href="notes/">观察笔记</a> · <a href="ai-daily/">AI 早报</a> · <a href="picks/">犀牛精选</a> · <a href="rss.xml">订阅 RSS</a></p>
     </div>
   </noscript>
 
@@ -6775,9 +6775,9 @@
             var feed = JSON.parse(xhr.responseText);
             var arts = feed.articles || [];
             if (!arts.length) return;
-            arts.sort(function (a, b) { return (b.slug || b.date || '').localeCompare(a.slug || a.date || ''); });
+            arts.sort(function (a, b) { return (b.url || b.href).split('/').pop().localeCompare((a.url || a.href).split('/').pop()); });
             var top = arts[0];
-            card.href = top.url || ('ai-daily/' + (top.href || ''));
+            card.href = 'ai-daily/' + (top.url || top.href).split('/').pop();
             label.innerHTML = '<i aria-hidden="true"></i> LATEST · ' + esc((top.date || '').slice(5));
             var dailyTitle = String(top.title || '').replace(/\s*[|｜]\s*20\d{2}年.*$/, '').trim();
             title.textContent = dailyTitle === 'AI大模型及安全动态日报' ? 'AI 大模型与安全动态' : dailyTitle;
