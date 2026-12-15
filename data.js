@@ -689,19 +689,6 @@ window.SITE_DATA = {
     ]
   },
 
-  /* ---------- NOW · 此刻判断 ---------- */
-  now: {
-    label: "NOW · 此刻",
-    headingLine1: "此刻，",
-    headingLine2: "我的三个判断。",
-    blurb: "滚过第一屏后，先知道是谁在说话。这三个判断代表我现在的视角，会不定期更新。",
-    items: [
-      { num: "01", text: "Agent 正在从聊天入口进入工作流入口。" },
-      { num: "02", text: "AI Infra 的竞争正在进入 Token Economics 阶段。" },
-      { num: "03", text: "个人创作者正在成为第一批 AI Native 公司。" }
-    ]
-  },
-
   /* ---------- 犀牛精选 Picks ---------- */
   picks: {
     label: "RHINO PICKS · 犀牛精选",
