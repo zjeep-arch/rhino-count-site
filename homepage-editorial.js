@@ -2,7 +2,22 @@
 (function(root){
   'use strict';
   const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  function hero(d){return `<div class="container editorial-hero"><div class="editorial-intro"><p class="editorial-eyebrow">RHINO COUNT / 犀牛伯爵</p><h1>在 AI 的噪音里，<br><span>寻找真正重要的变化。</span></h1><p class="editorial-deck">AI 大厂从业者，内容与产品的实践者。<br>记录模型、Agent 与商业的变化，也把判断做成可以体验的作品。</p><div class="editorial-actions"><a class="btn" href="#notes">阅读我的观察 <span aria-hidden="true">↗</span></a><a class="editorial-textlink" href="#builds">探索作品 <span aria-hidden="true">↗</span></a></div><div class="editorial-credentials"><span>北京大学 · 本科</span><span>Content × Product × Marketing</span></div></div><figure class="editorial-portrait"><img src="assets/hero-portrait.jpg" alt="犀牛伯爵的数字形象" width="720" height="405" fetchpriority="high"><video class="editorial-motion" autoplay muted loop playsinline preload="auto" poster="assets/hero-portrait.jpg" aria-hidden="true"><source src="assets/hero-rhino-scene.mp4" type="video/mp4"></video><figcaption><span>观察 / 思考 / 创作</span><a href="#profile">我的八个侧面 ↗</a></figcaption></figure></div><div class="container editorial-index"><a href="#notes"><span>01 / SIGNALS</span>独立观察</a><a href="#builds"><span>02 / BUILDS</span>交互作品</a><a href="#picks"><span>03 / PICKS</span>阅读书签</a><a href="#contact"><span>04 / CONTACT</span>建立联系</a></div>`;}
+  function hero(d){return `<div class="tw-sky" aria-hidden="true"></div><div class="tw-shade" aria-hidden="true"></div>
+  <div class="container tw-scene">
+   <div class="tw-intro">
+    <div class="tw-label"><svg viewBox="0 0 54 20" width="54" height="20" aria-hidden="true"><path d="M2 16h49M12 16a10 10 0 0 1 20 0M4 9l4 2m0-8 5 3m8-6v4m14-2-4 4m12 2-7 3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg> RHINO COUNT <i></i> 北京来信</div>
+    <h1>在 AI 的噪音里，<br><em>寻找真正重要的变化。<svg aria-hidden="true" viewBox="0 0 380 17" preserveAspectRatio="none"><path d="M3 12Q185 -3 377 8Q270 6 140 15" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></em></h1>
+    <p>AI 大厂从业者，内容与产品的实践者。<br>记录模型、Agent 与商业的变化，也把判断做成可以体验的作品。</p>
+    <div class="tw-actions"><a href="#signals-reading">阅读我的观察 <span>↗</span></a><a href="#builds">探索作品 <span>→</span></a></div>
+   </div>
+   <div class="tw-window">
+    <div class="tw-orbit" aria-hidden="true"><i></i></div>
+    <div class="tw-film"><video muted loop playsinline preload="none" poster="assets/hero-portrait.jpg" aria-label="犀牛伯爵数字形象短片" data-src="assets/jeep-loop.mp4"></video></div>
+    <svg viewBox="0 0 100 80" class="tw-stars" aria-hidden="true"><path d="M43 8Q46 37 69 39Q46 42 43 70Q40 42 17 39Q40 36 43 8M82 2Q83 16 95 17Q83 19 82 33Q81 19 69 17Q81 16 82 2"/></svg>
+    <a href="#profile" class="tw-sign">你好，我是犀牛伯爵 <span>↗</span></a>
+   </div>
+  </div>
+  <div class="container tw-bottom"><a href="#profile">向下飞行 <span aria-hidden="true">↓</span></a><button type="button" id="tw-play" aria-pressed="false">Ⅱ　暂停动效</button></div>`;}
   function daily(d){
     const x=d.daily;
     const latest=x.latest&&x.latest[0];

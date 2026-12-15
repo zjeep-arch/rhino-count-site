@@ -8,7 +8,7 @@
   <meta name="description" content="犀牛伯爵真正看完并觉得值得你花时间的内容——YouTube 视频、X 讨论、深度文章，附推荐理由。" />
   <meta name="author" content="犀牛伯爵" />
   <meta name="robots" content="index,follow" />
-  <link rel="canonical" href="https://rhinocount.cn/picks/" />
+  <link rel="canonical" href="https://rhinocount.cn/picks/">
   <meta property="og:title" content="RHINO PICKS · 犀牛精选 · 犀牛伯爵" />
   <meta property="og:description" content="犀牛伯爵真正看完并觉得值得你花时间的内容——YouTube 视频、X 讨论、深度文章，附推荐理由。" />
   <meta property="og:type" content="website" />
@@ -164,8 +164,16 @@
       .pick-card { padding: var(--s-4); }
     }
   </style>
+<link rel="alternate" type="application/rss+xml" href="https://rhinocount.cn/rss.xml" title="犀牛伯爵 RSS">
+<meta property="og:image" content="https://rhinocount.cn/og-image.jpg">
+<meta property="og:site_name" content="犀牛伯爵">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="RHINO PICKS · 犀牛精选 · 犀牛伯爵">
+<meta name="twitter:description" content="犀牛伯爵真正看完并觉得值得你花时间的内容——YouTube 视频、X 讨论、深度文章，附推荐理由。">
+<meta name="twitter:image" content="https://rhinocount.cn/og-image.jpg">
+<link rel="stylesheet" href="../twilight.css">
 </head>
-<body>
+<body class="tw-shelf">
   <div class="container">
     <header class="archive-header">
       <a class="back" href="../">← 回到首页</a>
@@ -185,9 +193,7 @@
       <button class="pick-filter" data-filter="ARTICLE" role="tab" aria-selected="false">ARTICLE</button>
     </div>
 
-    <main id="picksGrid" class="picks-grid">
-      <p class="picks-empty">加载中…</p>
-    </main>
+    <main id="picksGrid" class="picks-grid"><a class="pick-card" href="https://www.youtube.com/watch?v=Ub3GoFaUcds" target="_blank" rel="noopener"><div class="pick-top"><span class="pick-type pick-type-youtube">YOUTUBE</span><span class="pick-tag">LLM Course</span></div><h3>Stanford CME295 Transformers &amp; LLMs | Lecture 1 - Transformer</h3><div class="pick-author">Stanford Online</div><p class="pick-reason"><span class="pick-reason-label">WHY I PICKED IT · 为什么值得看</span>斯坦福官方的 Transformers 与 LLM 课程第一讲，从注意力机制讲起，体系比零散视频完整得多，适合想系统补课的人。</p><span class="pick-meta">1h 42min · YouTube ↗</span></a><a class="pick-card" href="https://www.youtube.com/watch?v=7xTGNNLPyMI" target="_blank" rel="noopener"><div class="pick-top"><span class="pick-type pick-type-youtube">YOUTUBE</span><span class="pick-tag">LLM Fundamentals</span></div><h3>Deep Dive into LLMs like ChatGPT</h3><div class="pick-author">Andrej Karpathy</div><p class="pick-reason"><span class="pick-reason-label">WHY I PICKED IT · 为什么值得看</span>如果只看一个视频理解 LLM 是什么，我依然会推荐这一期。</p><span class="pick-meta">2h 14min · YouTube ↗</span></a><a class="pick-card" href="https://x.com/karpathy" target="_blank" rel="noopener"><div class="pick-top"><span class="pick-type pick-type-x">X</span><span class="pick-tag">Agent Software</span></div><h3>Andrej Karpathy 的公开分享</h3><div class="pick-author">Andrej Karpathy</div><p class="pick-reason"><span class="pick-reason-label">WHY I PICKED IT · 为什么值得看</span>持续关注他对模型能力、软件开发与 AI 教育的解释。此链接前往个人主页。</p><span class="pick-meta">作者主页 · X ↗</span></a><a class="pick-card" href="https://www.dwarkesh.com" target="_blank" rel="noopener"><div class="pick-top"><span class="pick-type pick-type-article">ARTICLE</span><span class="pick-tag">Models Scaling</span></div><h3>Dwarkesh Podcast</h3><div class="pick-author">Dwarkesh Patel</div><p class="pick-reason"><span class="pick-reason-label">WHY I PICKED IT · 为什么值得看</span>通过长访谈理解模型、算力与社会变化。此链接前往播客主页。</p><span class="pick-meta">播客主页 · Website ↗</span></a></main>
 
     <section id="followsSection"></section>
 
@@ -257,5 +263,5 @@
       }
     })();
   </script>
-</body>
+<script defer src="../twilight.js"></script></body>
 </html>
