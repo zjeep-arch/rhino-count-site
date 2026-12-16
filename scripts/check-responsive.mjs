@@ -224,12 +224,14 @@ try{
     await run(()=>document.querySelector('#daily summary').click());
    }
    if(id==='manifesto'){
+    const initialStep=await run(()=>Number(document.querySelector('#manifesto').dataset.stepIndex||0));
+    await run(()=>document.querySelector('.manifesto-instrument').click());
+    await delay(120);
     const lens=await run(()=>{
      const el=document.querySelector('.manifesto-instrument'),r=el.getBoundingClientRect();
-     el.click();
      return [r.width,r.height,document.querySelector('.instrument-number').textContent,el.querySelectorAll('.lens-glass i').length,getComputedStyle(el.querySelector('i')).backgroundImage.includes('atelier-lenses')];
     });
-    console.log('Lens',w,lens);assert(lens[0]>140&&Math.abs(lens[0]-lens[1])<2&&lens[2]==='02'&&lens[3]===4&&lens[4]);
+    console.log('Lens',w,lens);assert(lens[0]>140&&Math.abs(lens[0]-lens[1])<2&&lens[2]==='0'+(1+(initialStep+1)%4)&&lens[3]===4&&lens[4]);
     for(const i of [3,1,2,0]){
      await run(i=>document.querySelectorAll('.manifesto-step')[i].click(),i);await delay(60);
      assert.equal(await run(()=>document.querySelector('.instrument-number').textContent),'0'+(i+1));
