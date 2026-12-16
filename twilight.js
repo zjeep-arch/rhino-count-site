@@ -138,11 +138,11 @@
   if(s.card)s.layer.style.height=getComputedStyle(s.el,'::before').height;
   const w=s.layer.clientWidth,h=s.layer.clientHeight;
   if(!w||!h)return;
-  const density=min(window.devicePixelRatio||1,1.5,1500/w,1300/h);
+  const density=s.name==='skyline'?min(max(window.devicePixelRatio||1,1.5),2.5,5120/w):min(window.devicePixelRatio||1,1.5,1500/w,1300/h);
   s.layer.width=Math.round(w*density);s.layer.height=Math.round(h*density);
   Object.assign(s,{w,h});
   s.c.setTransform(density,0,0,density,0,0);
-  if(s.name==='sky'&&paused)paint(s,elapsed);
+  if((s.name==='sky'||s.name==='skyline')&&paused)paint(s,elapsed);
  }
  const observer='IntersectionObserver' in window?new IntersectionObserver(entries=>{
   let changed=false;
@@ -497,22 +497,58 @@
     c.stroke();
    }
   }else if(name==='skyline'){
-   for(let i=0;i<64;i++){
-    const a=.45+.43*sin(t*(1.1+rand(i))+i*4.2),x=rand(500+i)*w,y=rand(180+i)*h*.55;
-    dot(x,y,.5+rand(i),i%3?'#fff7d1':'#afcaff',a);
-    if(i%7===0)glow(x,y,9,'#ffffff',.48*a);
+   // Draw the asterism in its own clear strip above the reading covers.
+   const narrow=w<=800,span=narrow?min(w*.55,302):min(w*.32,560);
+   const ox=(narrow?.495:.49)*w-span*.5+dx*10,oy=(narrow?30:h*.19)+dy*6;
+   const rise=min(span*.32,narrow?56:h*.47);
+   const stars=[[0,.36,1.8],[.16,.08,1.32],[.32,.18,1.7],[.48,.46,1.38],[.575,.95,1.53],[.855,.83,1.22],[1,.16,1.95]];
+   const nodes=stars.map(([x,y,r])=>[ox+span*x,oy+rise*y,r*(narrow?.82:1)]);
+   const distance=(x,y)=>Math.hypot(px-x,py-y);
+   const pulse=age<1.85?sin(age/1.85*PI):0;
+   const phase=age<1.85?age/1.85:fract(t/10);
+   const strength=.38+E*.22+pulse*.39;
+   for(let i=0;i<(narrow?35:90);i++){
+    const x=rand(412+i*7)*w,y=rand(77+i*4)*h*.84;
+    const r=.34+rand(i)*.62,a=.48+.33*sin(t*(.6+rand(i))+i*4.2);
+    dot(x,y,r,i%3?'#f8f5df':'#b6e6ff',a);
+    if(i%11===0)glow(x,y,4,'#c0daff',.32*a);
    }
-   if(E>.01){
-    for(let i=0;i<7;i++){
-     const X=px+(rand(i+10)-.5)*163,Y=py+(rand(i*11)-.5)*96;
-     c.beginPath();c.moveTo(px,py);c.lineTo(X,Y);c.lineWidth=.75;c.strokeStyle='#ffddaa';c.globalAlpha=.49*E;c.stroke();
-     star(X,Y,3+sin(i+t*3),E);
+   // Handle and bowl. Each segment fades to the halo before reaching its core.
+   c.lineCap='round';
+   for(let i=0;i<7;i++){
+    const [ax,ay]=nodes[i],[bx,by]=nodes[i===6?3:i+1];
+    const g=c.createLinearGradient(ax,ay,bx,by);
+    g.addColorStop(0,'#fff0bd00');g.addColorStop(.13,'#ffecbe');g.addColorStop(.6,'#d5eaff');g.addColorStop(.87,'#ffedca');g.addColorStop(1,'#ffeec100');
+    c.strokeStyle=g;c.lineWidth=narrow?.8:.94;c.globalAlpha=strength;
+    c.beginPath();c.moveTo(ax,ay);c.lineTo(bx,by);c.stroke();
+    const f=phase*7-i;
+    if(f>0&&f<1){
+     const x=ax+(bx-ax)*f,y=ay+(by-ay)*f;
+     glow(x,y,8,'#f6d18e',.52*sin(PI*f));dot(x,y,1.12,'#fff5cb',.88*sin(PI*f));
     }
    }
-   const cycle=Math.floor((t+1)/7),u=fract((t+1)/7)*5;
+   nodes.forEach(([x,y,r],i)=>{
+    const near=E*clamp(1-distance(x,y)/max(70,span*.42));
+    const light=.77+.14*sin(t*1.9+i*3)+near*.42+pulse*.3;
+    const size=r*(1+near*.49+.09*cos(t*2+i)+.23*pulse);
+    glow(x,y,size*8,i%2?'#82b9fe':'#fbc076',light*.38);
+    glow(x,y,size*3.2,'#fff4cf',light*.7);
+    c.save();c.translate(x,y);c.rotate(.24);c.beginPath();
+    for(let j=0;j<8;j++){
+     const d=size*(j%2?.56:3.55),angle=j*PI/4;
+     c.lineTo(cos(angle)*d,sin(angle)*d*1.19);
+    }
+    c.fillStyle=i%2?'#e1f5ff':'#fff0bf';c.globalAlpha=clamp(light);c.fill();c.restore();
+    dot(x,y,size*.8,'#ffffff',1);
+    if(near>.15||pulse>.05){
+     c.beginPath();c.arc(x,y,size*(4+2*pulse),0,2*PI);
+     c.lineWidth=.75;c.strokeStyle='#fff0bd';c.globalAlpha=.48*max(near,pulse);c.stroke();
+    }
+   });
+   const u=fract((t+2)/11)*8;
    if(u<1){
-    const X=w*(.52+.46*rand(cycle+8))-u*min(w*.4,370),Y=h*.035+u*min(160,h*.35);
-    beam(X,Y,120,1.65,-.42,.85*sin(u*PI));glow(X,Y,7,'#ffecd5',sin(u*PI))
+    const X=w*.84-u*min(w*.26,320),Y=9+u*min(h*.47,110);
+    beam(X,Y,88,1.1,-.36,.72*sin(u*PI));glow(X,Y,5,'#ffecd5',sin(u*PI));
    }
   }else if(name==='shelf'||name==='music'){
    for(let i=0;i<5;i++)beam(w*(.76+i*.039),-h*.58,h*2.45,(i%2?18:58),2.16-dx*.54+.09*sin(.68*t),.29+.08*sin(i+t));
@@ -532,7 +568,7 @@
   }else if(name==='morning'){
    const W=w<=820?h*1254/625:w,x=(w-W)*.61;
    const X=x+W*.612,Y=h*.14;
-   glow(X,Y,W*.05,'#fff7bd',.23+.13*sin(t*2)+.35*E);
+   glow(X,Y,min(84,W*.04),'#ffcc7b',.11+.06*sin(t*2)+.1*E);
    for(let i=0;i<10;i++){
     const f=fract(t*.19+i*.1);
     const u=x+W*(.574+f*.138),v=h*(.26-.068*sin(PI*f));
@@ -544,7 +580,7 @@
     c.save();c.translate(w*(rand(i+7)+f*.12+dx*.18),h*(.99-.37*f)+12*sin(t+i));c.rotate(2*t+i);
     c.globalAlpha=.95*sin(f*PI);c.fillStyle=i%2?'#fff0b6':'#fda152';c.beginPath();c.ellipse(0,0,2.6,5,0,0,PI*2);c.fill();c.restore();
    }
-   for(let i=0;i<5;i++)beam(w*(.7+.053*i),-h*.72,2.7*h,48+24*sin(i),2.06-dx*.52+.11*sin(t*.47),.36);
+   for(let i=0;i<2;i++)beam(w*(.83+.11*i),-h*.18,1.25*h,22+8*sin(t+i),1.98-dx*.18+.06*sin(t*.47),.085);
    glow(w*(.24+dx*.65+.16*sin(.4*t)),h*.8,320,'#fdaf56',.18);
   }else if(name==='steam'){
    const [x,y,W,H]=cover(506/335);steam(x+W*.584,y+H*.653,.9);
@@ -559,12 +595,6 @@
    for(let k=0;k<4;k++){
     const a=k*PI/2+t*.4;
     star(lampX+W*.095*cos(a),lampY+H*.084*sin(a),k===step?7:3,k===step?1:.55);
-   }
-   c.strokeStyle='#ffce8e';c.lineWidth=1.3;
-   for(let i=0;i<3;i++){
-    const a=t*.15+i*.77+step*1.57+dx*2.7+dy*1.8;
-    c.globalAlpha=.18;c.beginPath();c.arc(w*.8,h*.56,106+i*42,a,a+3.85);c.stroke();
-    dot(w*.8+(106+i*42)*cos(a),h*.56+(106+i*42)*sin(a),3,'#b96e3b',.57);
    }
   }else if(name==='sea'){
    const [x,y,W,H]=cover(1254/307,w<=800 ? .93 : .85,0);
@@ -593,7 +623,20 @@
  }
  const dial=q('.instrument-number'),work=q('#manifesto');
  if(dial&&work){
-  const number=()=>dial.textContent=String(1+Number(work.dataset.stepIndex||0)).padStart(2,'0');
+  const lens=work.querySelector('.manifesto-instrument');
+  const steps=Array.from(work.querySelectorAll('.manifesto-step'));
+  const number=()=>{
+   const i=Number(work.dataset.stepIndex||0);
+   dial.textContent=String(1+i).padStart(2,'0');
+   lens.setAttribute('aria-label','切换工作步骤，当前为'+steps[i].querySelector('span').textContent);
+  };
+  lens.addEventListener('click',()=>steps[(Number(work.dataset.stepIndex||0)+1)%steps.length].click());
+  listen(lens,'pointermove',e=>{
+   if(paused||e.pointerType!=='mouse')return;
+   const b=lens.getBoundingClientRect();
+   lens.style.setProperty('--glass-x',(e.clientX-b.left)*75/b.width+10+'%');
+   lens.style.setProperty('--glass-y',(e.clientY-b.top)*65/b.height+6+'%');
+  });
   number();new MutationObserver(number).observe(work,{attributes:true,attributeFilter:['data-step-index']});
  }
  // Short, event-driven strokes only. Never capture a gesture or replace the native pointer.
