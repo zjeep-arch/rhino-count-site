@@ -1,6 +1,6 @@
 @import url("assets/letterpress.css?v=38");
 /* 北京来信 — night ink, rice paper, vermilion folds */
-:root,html[data-theme]{--bg:#121932;--ink:#fff6e4;--ink-soft:#e9e1da;--muted:#bcc4dd;--accent:#ffd296;--rhino-accent:#ffd296;--rhino-paper:#fff6e4;--rhino-paper-edge:#e9d9bf;--rhino-paper-ink:#292644;--rhino-paper-muted:#69596a;--rhino-rust:#db6546;--rhino-rust-dark:#a83e25;--rhino-pine:#151936;--rhino-pine-soft:#222644;--tw-title:"Kaiti SC","STKaiti","KaiTi","Songti SC","Noto Serif CJK SC",serif;--tw-ease:cubic-bezier(.2,.72,.23,1);--paint:url("assets/garden-sky.webp");--room:url("assets/studio.webp");--watch:url("assets/observatory.webp");--read:url("assets/books.webp");--air:url("assets/flight.webp")}
+:root,html[data-theme]{--bg:#121932;--ink:#fff6e4;--ink-soft:#e9e1da;--muted:#bcc4dd;--accent:#ffd296;--rhino-accent:#ffd296;--rhino-paper:#fff6e4;--rhino-paper-edge:#e9d9bf;--rhino-paper-ink:#292644;--rhino-paper-muted:#69596a;--rhino-rust:#db6546;--rhino-rust-dark:#a83e25;--rhino-pine:#151936;--rhino-pine-soft:#222644;--tw-title:"Kaiti SC","STKaiti","KaiTi","Songti SC","Noto Serif CJK SC",serif;--tw-ease:cubic-bezier(.2,.72,.23,1);--paint:url("assets/letter-window.webp");--room:url("assets/studio.webp");--watch:url("assets/observatory.webp");--read:url("assets/books.webp");--air:url("assets/flight.webp")}
 body.tw-home{background:#10152e}
 body.tw-home #siteHeader{background:#101633f5;border:0;box-shadow:none;z-index:150}
 #siteHeader .nav{height:72px;min-height:0}
@@ -13,14 +13,16 @@ body.tw-home #siteHeader{background:#101633f5;border:0;box-shadow:none;z-index:1
 #siteHeader #headerCta{border:1px solid #f3ce8c80;font-size:13px;min-height:36px;padding:8px 18px}
 #siteHeader .mobile-panel{background:#141932}
 .tw-home #hero-section.hero{height:auto!important;max-height:none!important;min-height:0!important;display:block!important;isolation:isolate;overflow:hidden;position:relative;padding:0!important;background:#101633!important;border:0}
+/* The sill is at 61.5% of the painting. The figure and props share its coordinates. */
 .tw-sky,.tw-shade{position:absolute;inset:0;pointer-events:none}
-.tw-sky{background:linear-gradient(#0c1d4a 0%,#163a96 38%,#5268bf 69%,#192d52)}
-.tw-sky::before,.tw-sky::after{content:"";position:absolute;inset:0;pointer-events:none}
-.tw-sky::before{inset:var(--scene-y,0) auto auto var(--scene-x,0);width:var(--scene-w,100%);aspect-ratio:2;background:var(--paint) center/100% auto no-repeat;mask-image:radial-gradient(ellipse 36% 28% at 59% 36%,black 55%,transparent 100%)}
-.tw-sky::after{background:var(--paint) center bottom/100% 100% no-repeat;mask-image:linear-gradient(transparent 52%,#000 68%)}
-.tw-shade{background:linear-gradient(180deg,#101732b8,transparent 24%,transparent 81%,#10152e55 93%,#10152e),linear-gradient(90deg,#111735c9,#161c405e 40%,transparent 57%)}
-#hero-section .tw-scene{display:grid;grid-template-columns:minmax(0,1.36fr) minmax(0,1fr);align-items:center;position:relative;gap:3%;min-height:clamp(540px,calc(100svh - 144px),830px);padding-block:66px 90px;z-index:2}
-.tw-intro{animation:tw-land 1.15s var(--tw-ease) both;position:relative}
+.tw-sky{background:var(--paint) right top / 100% 100% no-repeat,#353453}
+@media (scripting:enabled){.tw-sky:not(.furnished) .tw-window{visibility:hidden}}
+.tw-sky.unpainted .tw-window{background:linear-gradient(130deg,#a06a44,#ffcd83);border:6px solid #633e2b;border-radius:10px;box-shadow:0 8px #452e22}
+.tw-sky.no-desk .tw-window{border-bottom:6px solid #774329}
+.tw-sky.no-desk :is(.tw-desk,.post-plane),.tw-sky.no-desk .tw-window:after{display:none}
+.tw-shade{background:linear-gradient(180deg,#15193645,transparent 25%,transparent 76%,#111630de 100%),linear-gradient(90deg,#152035d9,#23243c93 39%,transparent 59%)}
+#hero-section .tw-scene{display:grid;grid-template-columns:minmax(0,1.36fr) minmax(0,1fr);align-items:center;position:relative;gap:3%;min-height:clamp(540px,calc(100svh - 144px),min(860px,62vw));padding-block:66px 90px;z-index:2;pointer-events:none}
+.tw-intro{pointer-events:auto;animation:tw-land 1.15s var(--tw-ease) both;position:relative}
 .tw-label{display:flex;align-items:center;gap:14px;color:#ffdda3;font:600 12px/1.5 ui-monospace,monospace;letter-spacing:.18em}
 .tw-label i{width:30px;height:1px;background:currentColor;opacity:.75}
 #hero-section .tw-intro h1{position:relative;font:700 clamp(30px,4.1vw,55px)/1.33 var(--tw-title);color:#fff9e8;letter-spacing:.018em;text-align:left;margin:22px 0 32px;text-shadow:0 3px 23px #0d0a32a8;white-space:nowrap;background:none;-webkit-text-fill-color:currentColor}
@@ -33,8 +35,12 @@ body.tw-home #siteHeader{background:#101633f5;border:0;box-shadow:none;z-index:1
 .tw-actions a:first-child:hover{transform:translateY(-3px);background:#ffe6b6}
 .tw-actions a span,.tw-bottom a span{font-size:19px;line-height:1;transition:transform .35s}
 .tw-actions a:hover span{transform:translateX(5px)}
-.tw-window{position:relative;justify-self:end;width:min(86%,425px,60svh);aspect-ratio:800/648;min-width:0;animation:tw-appear .7s var(--tw-ease) both;top:clamp(32px,7vh,76px)}
-.tw-film{position:absolute;inset:0;display:block;mask-image:linear-gradient(#000 64%,#000e 74%,transparent 100%);filter:saturate(.88) drop-shadow(-4px 0 12px #fbc29936)}
+.tw-window{position:absolute;bottom:38.25%;right:6.65%;width:34.3%;height:41%;pointer-events:none}
+.tw-film{position:absolute;bottom:0;left:50%;transform:translateX(-50%);height:91%;max-height:26.5vw;width:auto;aspect-ratio:800/648;max-width:96%;display:block;pointer-events:auto;filter:sepia(.1) saturate(1.05) drop-shadow(4px 1px 4px #61351f44)}
+.tw-window .tw-desk{position:absolute;z-index:1;display:block;pointer-events:none;max-width:none;width:100%;height:auto;left:0;top:100%;transform:translateY(-62.2%);clip-path:inset(0 0 26.8%);mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+.tw-window::after{content:"";position:absolute;bottom:0;left:72.5%;width:4%;height:14%;border-radius:55%;pointer-events:none;background:linear-gradient(115deg,transparent,#fff7d5aa,transparent);filter:blur(3px);animation:tea-mist 3.4s ease-out infinite;z-index:2}
+@keyframes tea-mist{0%{opacity:0;transform:translateY(-170%) scale(.5)}35%{opacity:.62}100%{opacity:0;transform:translate(48%,-310%) scale(1.1)}}
+.tw-paused .tw-window::after,.tw-sleep .tw-window::after{animation-play-state:paused}
 .tw-film:focus-visible{outline:2px solid #ffe5a8;border-radius:14px}
 .tw-film img,.tw-film canvas{display:block;position:absolute;inset:0;width:100%;height:100%;max-width:none}
 .tw-film.playing img{visibility:hidden}
@@ -50,14 +56,16 @@ body.tw-home #siteHeader{background:#101633f5;border:0;box-shadow:none;z-index:1
 @keyframes tw-bob{50%{translate:0 6px}}
 @media(max-width:800px){
  #siteHeader .nav{height:62px}#siteHeader .brand{font-size:20px}
- #hero-section .tw-scene{grid-template-columns:1fr;gap:15px;padding:24px 22px 100px;min-height:calc(100svh - 122px);align-content:center}
- .tw-window{order:-1;width:min(60vw,36svh,370px);top:0;margin-right:2%}
- .tw-sky::after{background-size:auto 90%;background-position:24% bottom;mask-image:linear-gradient(transparent 57%,#000 73%)}
+ #hero-section .tw-scene{grid-template-columns:1fr;gap:15px;padding:calc(var(--room-height)*.827) 22px 108px;min-height:calc(100svh - 122px);align-content:center}
+ #hero-section{--room-height:min(106vw,50svh,558px)}
+ .tw-sky{height:var(--room-height);background-size:210% 100%;mask-image:linear-gradient(#000 68%,transparent 93%)}
+ .tw-window{width:72.03%;right:13.965%}
+ .tw-film{max-height:none}
+ .tw-shade{background:linear-gradient(transparent 0%,#181c36 85%),var(--paint) left 100% / 218% auto no-repeat;top:auto;height:175px;mask-image:linear-gradient(transparent,#000 64%)}
  .tw-intro{max-width:500px;justify-self:center}
  #hero-section .tw-intro h1{font-size:clamp(25px,8.15vw,42px);margin:14px 0 21px}
  #hero-section .tw-intro p{font-size:14px;line-height:1.72;max-width:30em}
  .tw-label{font-size:10px;gap:10px}.tw-label svg{width:36px}
- .tw-shade{background:linear-gradient(#101633c9 0%,transparent 14%,transparent 33%,#111434b5 55%,#10132e60 79%,#10152e 100%)}
  .tw-actions{margin-top:21px;gap:22px}.tw-actions a{font-size:14px;gap:10px}.tw-actions a:first-child{padding:12px 17px}
  #hero-section .tw-bottom{height:60px;padding-bottom:8px}
 }
@@ -153,7 +161,7 @@ html:has(.tw-home){scroll-padding-top:72px}
 .tw-journal{--scene:url("assets/scene-valley.webp")}
 .tw-shelf{--scene:url("assets/scene-record.webp")}
 .tw-morning{--scene:url("assets/scene-coast.webp")}
-#hero-section .post-plane{width:clamp(41px,3.4vw,54px);height:auto;aspect-ratio:1.45;position:absolute;z-index:4;bottom:20%;left:-1%;padding:0;cursor:pointer;outline-offset:6px;border:none;background:none;filter:drop-shadow(0 5px 6px #110e293d);transform:rotate(7deg);touch-action:manipulation}
+#hero-section .post-plane{height:auto;aspect-ratio:1.45;position:absolute;z-index:4;top:100%;left:21%;margin-top:-7.85%;margin-left:-4%;width:8%;pointer-events:auto;padding:0;cursor:pointer;outline-offset:6px;border:none;background:none;filter:drop-shadow(0 5px 6px #110e293d);transform:rotate(7deg);touch-action:manipulation}
 .post-plane svg{display:block;width:100%;height:auto;overflow:visible;transition:transform .35s}
 .post-plane:not(:disabled):hover svg{transform:translate(4px,-6px) rotate(-8deg)}
 #hero-section .post-plane:disabled{cursor:default}
@@ -188,9 +196,8 @@ html:has(.tw-home){scroll-padding-top:72px}
 .tw-home #siteHeader .nav-actions{min-width:56px}}
 @media(max-width:800px){.tw-home #rhinoPet:not([style*="left:"]){right:calc(var(--layout-gutter,24px) + 58px)}
 #rhinoPet{--cap:49px}
-#hero-section .post-plane{left:-9%;bottom:16%;width:40px}
 #contact{background-position:0 0,0 0,93% 0}
-#hero-section .tw-window{margin-bottom:6px}
+
 #notes.jin>.scene-light{height:385px}
 #notes.jin{background-size:100% 100%,auto 385px}
 #notes .editorial-reading{padding-top:45px}
