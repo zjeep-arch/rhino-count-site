@@ -165,8 +165,12 @@ try{
     const scene=await run(()=>{
      const box=document.querySelector('.pf-root').getBoundingClientRect(),room=document.querySelector('.pf-room'),r=room.getBoundingClientRect();
      const c=room.querySelector('canvas'),tall=r.height>r.width,rx=tall?99/1024:312/1536,ry=tall?1062/1536:719/1024;
-     const a=c.getContext('2d').getImageData(Math.round(c.width*rx)-3,Math.round(c.height*ry)-5,7,6).data;
-     return {clean:!document.querySelector('.pf-board,.pf-world,.pf-current,.pf-horizon'),asset:getComputedStyle(room).backgroundImage.includes(tall?'desk-tall':'desk-wide'),center:Math.abs(innerWidth/2-box.left-box.width/2),steam:a.some((p,i)=>i%4===3&&p>40&&a[i-1]>110),gap:box.left-(r.left+r.width*(tall?.14:.26)),depth:(box.bottom-r.top)/r.height};
+     const steamAt=side=>{
+      const base=rx+side*8/(tall?1024:1536);
+      const a=c.getContext('2d').getImageData(Math.round(c.width*base)-2,Math.round(c.height*ry)-4,5,5).data;
+      return a.some((p,i)=>i%4===3&&p>40&&a[i-1]>110);
+     };
+     return {clean:!document.querySelector('.pf-board,.pf-world,.pf-current,.pf-horizon'),asset:getComputedStyle(room).backgroundImage.includes(tall?'desk-tall':'desk-wide'),center:Math.abs(document.documentElement.clientWidth/2-box.left-box.width/2),steam:steamAt(-1)&&steamAt(1),gap:box.left-(r.left+r.width*(tall?.14:.26)),depth:(box.bottom-r.top)/r.height};
     });
     console.log('Profile coffee',w,scene);assert(scene.clean&&scene.asset&&scene.steam&&scene.center<2&&scene.gap>0&&scene.depth>.75&&scene.depth<.87);
     const loc=await run(()=>{const r=document.querySelector('.pf-root-front').getBoundingClientRect();return [Math.round(r.x+r.width*.5),Math.round(r.y+r.height*.5)]});
