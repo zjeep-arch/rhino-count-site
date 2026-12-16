@@ -34,6 +34,7 @@ function decorate(path,html,article=false){
  const image=meta(head,'og:image')||url('og-image.jpg');
  const date=path.match(/\/(\d{4}-\d\d-\d\d)/)?.[1];
  const tags=[];
+ if(article&&!head.includes('assets/letterpress.css'))tags.push('<link rel="stylesheet" href="../assets/letterpress.css?v=38">');
  if(!/rel=["']canonical["']/i.test(head))tags.push('<link rel="canonical" href="'+link+'">');
  if(!article&&!head.includes('application/rss+xml'))tags.push('<link rel="alternate" type="application/rss+xml" href="'+url('rss.xml')+'" title="犀牛伯爵 RSS">');
  for(const [key,value] of Object.entries({viewport:'width=device-width,initial-scale=1',description:desc,

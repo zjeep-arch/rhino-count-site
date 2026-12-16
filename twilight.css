@@ -1,5 +1,6 @@
+@import url("assets/letterpress.css?v=38");
 /* 北京来信 — night ink, rice paper, vermilion folds */
-:root,html[data-theme]{--bg:#121932;--ink:#fff6e4;--ink-soft:#e9e1da;--muted:#bcc4dd;--accent:#ffd296;--rhino-accent:#ffd296;--rhino-paper:#fff6e4;--rhino-paper-edge:#e9d9bf;--rhino-paper-ink:#292644;--rhino-paper-muted:#69596a;--rhino-rust:#db6546;--rhino-rust-dark:#a83e25;--rhino-pine:#151936;--rhino-pine-soft:#222644;--tw-title:"Kaiti SC","STKaiti","KaiTi","Songti SC","Noto Serif CJK SC",serif;--tw-ease:cubic-bezier(.2,.72,.23,1);--paint:url("assets/twilight.webp");--room:url("assets/studio.webp");--watch:url("assets/observatory.webp");--read:url("assets/books.webp");--air:url("assets/flight.webp")}
+:root,html[data-theme]{--bg:#121932;--ink:#fff6e4;--ink-soft:#e9e1da;--muted:#bcc4dd;--accent:#ffd296;--rhino-accent:#ffd296;--rhino-paper:#fff6e4;--rhino-paper-edge:#e9d9bf;--rhino-paper-ink:#292644;--rhino-paper-muted:#69596a;--rhino-rust:#db6546;--rhino-rust-dark:#a83e25;--rhino-pine:#151936;--rhino-pine-soft:#222644;--tw-title:"Kaiti SC","STKaiti","KaiTi","Songti SC","Noto Serif CJK SC",serif;--tw-ease:cubic-bezier(.2,.72,.23,1);--paint:url("assets/future-beijing.webp");--room:url("assets/studio.webp");--watch:url("assets/observatory.webp");--read:url("assets/books.webp");--air:url("assets/flight.webp")}
 body.tw-home{background:#10152e}
 body.tw-home #siteHeader{background:#101633f5;border:0;box-shadow:none;z-index:150}
 #siteHeader .nav{height:72px;min-height:0}
@@ -68,9 +69,6 @@ body.tw-home #siteHeader{background:#101633f5;border:0;box-shadow:none;z-index:1
 #profile .pf-stage{background:linear-gradient(#10152e 0%,#181a3888 27%,#1c1c3038 58%,#10152ee6),var(--room) center 54% / cover}
 #profile .pf-board{opacity:.35;filter:hue-rotate(105deg)}
 #profile .pf-horizon{opacity:.22}
-#profile .pf-root-front{background:linear-gradient(115deg,#ac392f,#de5940 44%,#f98c51);border-color:#ffac78;box-shadow:0 16px 25px #1e152a47}
-#profile .pf-root-front b,#profile .pf-root-front span,#profile .pf-instruction{color:#fff6e6}
-#profile .pf-root-back{background:#942f2d}
 #profile .pf-instruction{text-shadow:0 2px 5px #0c102d}
 #profile .pf-stage::before{content:"从我的书桌说起。";position:absolute;left:0;right:0;top:12%;font:700 clamp(27px,3.2vw,46px)/1.3 var(--tw-title);text-align:center;color:#fff3d7;text-shadow:0 1px 15px #191029;transition:.5s;pointer-events:none}
 #profile .pf-stage.is-open::before{opacity:0}
@@ -100,9 +98,6 @@ body.tw-home #siteHeader{background:#101633f5;border:0;box-shadow:none;z-index:1
 #builds{background:radial-gradient(ellipse at 10% 10%,#34305a,#161834 70%)}
 #builds .lab-card{border-radius:14px}
 #builds .lab-card:not(.lab-row){overflow:hidden;background:#222544}
-#builds .lab-card .lab-cover{background:linear-gradient(110deg,#131335bf,#23244255),var(--exhibit)}
-#builds .lab-card .lab-cover::before{opacity:.23}
-#builds .lab-hero .lab-cover::after{animation:exhibit-hover 6s ease-in-out infinite}
 #daily .daily-cover-visual{background:linear-gradient(120deg,#171933a6,#17193333),url("assets/scene-tea.webp") center/cover;border-radius:4px;color:#fff2df}
 #daily .daily-cover-visual :is(.daily-cover-title,.daily-cover-number){color:white;text-shadow:0 2px 6px #261a35}
 #daily .daily-cover-visual svg{opacity:.22}
@@ -160,10 +155,6 @@ html:has(.tw-home){scroll-padding-top:72px}
 .tw-journal{--scene:url("assets/scene-valley.webp")}
 .tw-shelf{--scene:url("assets/scene-record.webp")}
 .tw-morning{--scene:url("assets/scene-coast.webp")}
-#builds .lab-card .lab-cover[data-initial="J"]{--exhibit:radial-gradient(ellipse at 62% 28%,#ad84c7,#423772 73%,#794179)}
-#builds .lab-card .lab-cover[data-initial="Z"]{--exhibit:repeating-radial-gradient(circle at 68% 45%,transparent 0 19px,#a7aeff44 20px 21px),linear-gradient(50deg,#162941,#476595)}
-#builds .lab-card .lab-cover[data-initial="W"]{--exhibit:repeating-linear-gradient(0deg,#ffe59b19 0 1px,transparent 1px 21px),linear-gradient(15deg,#432622,#b96049)}
-#builds .lab-card .lab-cover[data-initial="D"]{--exhibit:repeating-linear-gradient(120deg,#fcd88412 0 14px,transparent 14px 30px),linear-gradient(45deg,#192f36,#407b78)}
 #hero-section .post-plane{width:clamp(64px,6vw,90px);height:auto;aspect-ratio:1.45;position:absolute;z-index:4;bottom:6%;left:-4%;padding:0;cursor:pointer;outline-offset:6px;border:none;background:none;filter:drop-shadow(0 5px 6px #110e293d);transform:rotate(7deg);touch-action:manipulation}
 .post-plane svg{display:block;width:100%;height:auto;overflow:visible;transition:transform .35s}
 .post-plane:not(:disabled):hover svg{transform:translate(4px,-6px) rotate(-8deg)}
@@ -207,3 +198,105 @@ html:has(.tw-home){scroll-padding-top:72px}
 #notes .editorial-reading{padding-top:45px}
 }
 @media(prefers-reduced-motion:reduce){#rhinoPet .rhino-sapling{animation:none!important}}
+
+/* The post route along the header and the little enamel navigation pins. */
+body.tw-home #siteHeader{
+ background:radial-gradient(ellipse at 9% 125%,#66527996,transparent 38%),radial-gradient(ellipse at 85% 130%,#28618480,transparent 38%),linear-gradient(#121831,#1b2746);
+ box-shadow:0 3px 20px #09133126,inset 0 -1px #ecca824d;
+}
+#siteHeader .nav{isolation:isolate}
+#siteHeader .nav::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:url("assets/night-route.svg") center bottom/cover no-repeat}
+#siteHeader #navLinks{border:0;box-shadow:none;gap:clamp(2px,.75vw,14px);background:transparent}
+#siteHeader #navLinks a,#siteHeader #mobilePanel a{align-items:center;gap:7px;color:#fff5dd;font:700 16px/1.4 var(--tw-title);white-space:nowrap}
+#siteHeader #navLinks a{display:inline-flex;padding:8px 10px}
+#siteHeader .nav-pin{width:23px;height:23px;flex:none;filter:drop-shadow(0 2px 1px #061329);transition:transform .44s var(--tw-ease)}
+#siteHeader :is(a:hover,a:focus-visible,a.active) .nav-pin{transform:translateY(-3px) rotate(-9deg)}
+#siteHeader #navLinks a:is(.active,:hover,:focus-visible){background:#ffdb921c;color:#ffdf94;box-shadow:inset 0 0 0 1px #ffe5b049}
+#siteHeader #headerCta{color:#582015;background:linear-gradient(#ffdf97,#f7ab67);border:1px solid #ffdc9a;box-shadow:0 2px #8a4834;font-weight:700}
+#siteHeader #mobilePanel{background:linear-gradient(140deg,#212b50,#101930)}
+#siteHeader #mobilePanel a{display:flex}
+#siteHeader #menuBtn{color:#ffda98;border-color:#fbcb8377;border-radius:13px}
+#siteHeader .tw-thread{background:linear-gradient(90deg,#e97958,#ffde93,#92ffea);height:2px}
+#siteHeader .route-star{position:absolute;left:clamp(6px,calc(100% * var(--progress,0)),100% - 7px);bottom:1px;transform:translate(-50%,50%);pointer-events:none;width:12px;height:12px;filter:drop-shadow(0 0 5px #ffe098)}
+.route-star:after{content:"";display:block;height:100%;background:#fff1b1;clip-path:polygon(50% 0,65% 34%,100% 50%,65% 66%,50% 100%,35% 66%,0 50%,35% 34%)}
+.flight-feedback{position:fixed;pointer-events:none;z-index:1200;left:0;top:0;width:180px;height:180px;contain:strict}
+@media(max-width:1150px){
+ #siteHeader #navLinks a{padding-inline:6px;font-size:15px;gap:4px}
+ #siteHeader .nav-pin{width:20px;height:20px}
+}
+@media(max-width:800px){
+ #siteHeader .nav::before{background-position:8% bottom}
+ .tw-sky{background-position:42% 50%}
+ .tw-shade{background:linear-gradient(#0c163288,#0f1637ac 32%,#12143755 62%,#10152e 100%)}
+}
+/* Four picture plates, with the existing links and editorial hierarchy. */
+#builds .lab-card[href*="jelly-baby"] .lab-cover{--plate:url("assets/future-jelly.webp")}
+#builds .lab-card[href*="ziwei"] .lab-cover{--plate:url("assets/future-ziwei.webp")}
+#builds .lab-card[href*="whiteboard-recorder"] .lab-cover{--plate:url("assets/future-board.webp")}
+#builds .lab-card[href*="duck-scare-war"] .lab-cover{--plate:url("assets/future-market.webp")}
+#builds .lab-card .lab-cover[data-initial]{background:#172442 var(--plate) 50% 50% / cover no-repeat!important;filter:none!important}
+#builds .lab-card .lab-cover:after{display:none!important;animation:none!important}
+#builds .lab-card .lab-cover:before{content:"";inset:0;position:absolute;z-index:1;pointer-events:none;background:linear-gradient(16deg,#0c102eeb,transparent 43%),linear-gradient(148deg,#14193680,transparent 21%)}
+#builds .lab-cover .lab-word{z-index:2;color:#fff7da;font-family:Georgia,serif;font-weight:bold;letter-spacing:.025em;font-style:italic;text-shadow:0 1px 6px #0d112ec9}
+#builds .lab-cover .lab-no{z-index:2;color:#fff5c9;text-shadow:0 1px 3px #131827;padding:4px 8px;background:#121932ba;border-radius:5px;border:1px solid #ffe9ad70}
+#builds .lab-card:not(.lab-row):is(:hover,:focus-visible){box-shadow:0 0 0 1px #ffe5a9bb,0 10px 30px #03062e70}
+#builds .lab-card .scene-light{z-index:1}
+#builds .lab-card.lab-row{transition:color .25s,background-color .25s}
+#builds .lab-card.lab-row:is(:hover,:focus-visible){background-color:#94e6db13}
+@media(min-width:1100px){#builds .lab-med .lab-cover{height:clamp(148px,12vw,182px)}}
+@media(max-width:700px){#builds .lab-med .lab-cover{height:clamp(128px,40vw,190px)}}
+/* Daybreak at the post office. Leave the island visible above the dispatch. */
+#daily.daily-desk{background:#f8dec4;overflow:hidden;padding:0 0 clamp(58px,8vw,110px)}
+#daily.daily-desk::before{content:"";display:block;position:absolute;inset:0;pointer-events:none;opacity:1;z-index:-2;background:url("assets/future-morning.webp") center top/100% 100% no-repeat;mask:none;transform:none}
+#daily.daily-desk::after{content:"";display:block;position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 42% 71% at 26% 49%,#fff4dfff 14%,#fff3dbeb 44%,#fff6dc99 62%,transparent 91%);opacity:1}
+#daily .daily-desk-head{padding-top:clamp(82px,10vw,170px);border:0}
+#daily .daily-desk-head p,#daily .daily-desk-intro p,#daily .daily-index-note,#daily .daily-intro-index{color:#3c3931;text-shadow:0 1px 5px #ffefd4}
+#daily .daily-kicker{background:#693725;color:#fff1c6;border-radius:5px}
+#daily .daily-desk-index{display:none}
+#daily .daily-desk-grid{align-items:start}
+#daily .daily-desk-intro{padding-inline-end:10%;min-height:0}
+#daily .daily-index-note{display:none}
+#daily .daily-desk-intro h2{font-family:var(--tw-title);line-height:1.28;color:#30273e;font-weight:700}
+#daily .daily-headline-accent{color:#9a3b23}
+#daily .daily-all-link{color:#382b27;background:#fff3cae8;border:1px solid #af7a4580;padding:10px 16px;border-radius:28px}
+#daily .daily-desk-sheet{margin-top:clamp(40px,5vw,92px);border:1px solid #885436;border-radius:15px;box-shadow:inset 0 0 0 4px #283538,inset 0 0 0 5px #dbb57791,0 12px 36px #562d2359;background:#192f35f7}
+@media(max-width:820px){
+ #daily.daily-desk{padding-bottom:55px}
+ #daily.daily-desk::before{background-size:auto 100%;background-position:61% 0}
+ #daily.daily-desk::after{background:linear-gradient(transparent 0%,transparent 13%,#ffebccad 22%,#fff3ddf5 33%,#ffedd3ee 51%,transparent 79%)}
+ #daily .daily-desk-head{padding-top:clamp(186px,42vw,280px)}
+ #daily .daily-desk-sheet{margin-top:8px}
+ #daily .daily-desk-intro{padding-right:0}
+}
+/* A celestial drafting room at blue hour. */
+#manifesto.quote-section{background:linear-gradient(90deg,#141c2c85,#0e1f2ad6 24%,#121d31a1 52%,transparent 77%),linear-gradient(0deg,#12132a86,transparent 52%),url("assets/future-studio.webp") center/100% 100%;padding-block:clamp(74px,8.8vw,154px);color:#fff7dc}
+#manifesto.quote-section:before,#manifesto.quote-section:after{display:none}
+#manifesto .manifesto-topline,#manifesto .manifesto-annotation{border-color:#f6d79d69}
+#manifesto .manifesto-container :is(.manifesto-thesis,.manifesto-step,.manifesto-ending,.manifesto-note-copy,.manifesto-bridge){color:#fff9e6;text-shadow:0 2px 8px #121421}
+#manifesto .manifesto-container :is(.manifesto-kicker,.manifesto-kicker span,.manifesto-note-index,.manifesto-step small,.manifesto-edition,.quote-attr,.manifesto-hint,.manifesto-separator,.manifesto-conjunction){color:#ffdb94;text-shadow:0 1px 6px #081329}
+#manifesto .manifesto-container .manifesto-step:is([aria-pressed=true],:hover,:focus-visible){color:#ffe296;background:#fdce6b14;border-color:#ffcc83}
+#manifesto .manifesto-step::after{background:#ffcd6c}
+#manifesto .manifesto-instrument{background:radial-gradient(circle,#234665ef,#131e38e8 62%,#b88343 63%,#23334a 65%);border:2px solid #ffdd9f;box-shadow:0 2px 14px #10142e99,inset 0 0 20px #ffda9140}
+#manifesto .manifesto-instrument :is(.instrument-label,.instrument-caption,.instrument-coordinate){color:#ffe7b8}
+#manifesto .manifesto-instrument .instrument-number{color:#ffdf97;letter-spacing:-.08em;font-size:clamp(60px,7vw,100px);font-variant-numeric:tabular-nums}
+#manifesto .manifesto-instrument .instrument-ring{border-color:#afe6dcba}
+#manifesto .manifesto-instrument .instrument-ring::before{background:#b4ffee;box-shadow:0 0 12px #79e9ff}
+@media(max-width:820px){
+ #manifesto.quote-section{background:linear-gradient(#0d1b31d9 8%,#0d1b31db 43%,#09153326 76%),url("assets/future-studio.webp") 76% 50% /cover;padding-block:62px}
+ #manifesto .manifesto-container .manifesto-step{background-color:#0a233ba6;border-color:#dbbc8288}
+}
+
+/* Keep regular text readable. Reserve the brush for short display lines. */
+:root,html[data-theme]{--tw-title:var(--letter-title);--serif:var(--letter-text);--display:var(--letter-text);--sans:Lora,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif}
+body:is(.tw-home,.tw-journal,.tw-shelf,.tw-morning){font-family:var(--sans)}
+#hero-section .tw-intro h1,#hero-section .tw-intro h1 em,#siteHeader .brand,#siteHeader #navLinks a,#siteHeader #mobilePanel a,#manifesto .manifesto-step span,#daily .daily-desk-intro h2,.tw-home .tw-sign{font-family:var(--tw-title)!important;font-synthesis:none}
+#siteHeader .brand{font-size:26px}
+#siteHeader #navLinks a,#siteHeader #mobilePanel a{font-size:18px}
+#builds .lab-cover .lab-word,.tw-home :is(.label,.tw-label,.lab-no,.lab-link,.daily-kicker,.daily-intro-index,.manifesto-kicker,.instrument-number,.daily-cover-title,.daily-sheet-masthead),.tw-home .lab-card h3,.tw-home .pick-card h3,.tw-home .reading-card h3{font-family:var(--letter-text)!important}
+:is(.tw-journal,.tw-shelf,.tw-morning) :is(h2,h3,.note-title,.pick-title){font-family:var(--letter-text)}
+#builds .lab-cover .lab-word{letter-spacing:.005em}
+#builds .lab-med .lab-word{font-size:clamp(19px,1.8vw,27px)}
+#profile .pf-root-front b,#profile .pf-front b{font-synthesis:none}
+@media(max-width:1150px){#siteHeader #navLinks a{font-size:16px}}
+@media(max-width:650px){#siteHeader .brand{font-size:21px}}
+@media(max-width:370px){#siteHeader .brand{font-size:18px}}

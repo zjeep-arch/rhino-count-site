@@ -33,16 +33,13 @@
       ${items.map((c,i)=>{
         const href=c.href;
         const tag=href?'a':'button';
-        return `<${tag} class="pf-file" ${href?`href="${esc(href)}"`:'type="button" aria-expanded="false"'} data-profile-file="${i}" style="--col:${i%4};--row:${Math.floor(i/4)};--mobile-col:${i%2};--mobile-row:${Math.floor(i/2)};--i:${i};--tone:${colors[i]};--angle:${[-3,2,-2,3,2,-3,3,-2][i]}deg" aria-label="${esc(c.k)}：${esc(c.v)}"><span class="pf-back"></span><span class="pf-paper" aria-hidden="true"><span class="pf-number">${String(i+1).padStart(2,'0')}</span><span class="pf-paper-rule"></span><span class="pf-stamp">RHINO COUNT</span></span><span class="pf-front"><b>${esc(c.k)}</b><span>${esc(c.v)}${c.k==='频道'?' ↗':''}</span></span></${tag}>`;
+        return `<${tag} class="pf-file" ${href?`href="${esc(href)}"`:'type="button" aria-expanded="false"'} data-profile-file="${i}" style="--col:${i%4};--row:${Math.floor(i/4)};--mobile-col:${i%2};--mobile-row:${Math.floor(i/2)};--i:${i};--tone:${colors[i]};--angle:${[-3,2,-2,3,2,-3,3,-2][i]}deg" aria-label="${esc(c.k)}：${esc(c.v)}"><span class="pf-paper" aria-hidden="true"><span class="pf-number">${String(i+1).padStart(2,'0')}</span></span><span class="pf-front"><b>${esc(c.k)}</b><span>${esc(c.v)}${c.k==='频道'?' ↗':''}</span></span></${tag}>`;
       }).join('')}
       </div>
       <div class="pf-root">
-        <span class="pf-root-back" aria-hidden="true"><span>profile</span></span>
-        <span class="pf-root-paper pf-root-paper-one" aria-hidden="true"><b>犀牛伯爵</b><span>THINK · BUILD · SHARE</span></span>
-        <span class="pf-root-paper pf-root-paper-two" aria-hidden="true"></span>
-        <button class="pf-root-front" type="button" aria-expanded="false" aria-controls="identity-files"><b>Profile</b><span>犀牛伯爵 · 8 个侧面</span></button>
+        <button class="pf-root-front" type="button" aria-expanded="false" aria-controls="identity-files"><b>犀牛伯爵</b><span>八张明信片</span></button>
       </div>
-      <p class="pf-instruction" aria-live="polite">点击，或向上抽开文件夹</p>
+      <p class="pf-instruction" aria-live="polite">点击或向上拖动，打开明信片匣</p>
     </div>`;
   }
   function init(data) {
@@ -57,7 +54,7 @@
     visibility.observe(scene);
     const motion = matchMedia('(prefers-reduced-motion: reduce)');
     scene.addEventListener('pointermove', e => {
-      if (motion.matches || e.pointerType !== 'mouse') return;
+      if (motion.matches || document.body.classList.contains('tw-paused') || e.pointerType !== 'mouse') return;
       const r = scene.getBoundingClientRect();
       scene.style.setProperty('--look-x', ((e.clientX-r.left)/r.width-.5)*10+'px');
       scene.style.setProperty('--look-y', ((e.clientY-r.top)/r.height-.5)*5+'px');
@@ -69,16 +66,21 @@
       master.setAttribute('aria-expanded',String(opened));
       scene.classList.toggle('is-open',opened);
       files.inert=!opened;
-      profileEl.querySelector('.pf-instruction').textContent=opened?'八个侧面，一起构成犀牛伯爵 · 点击主文件夹收起':'点击，或向上抽开文件夹';
+      master.querySelector('span').textContent=opened?'点击收起':'八张明信片';
+      if(scene.getBoundingClientRect().top < -64 || scene.getBoundingClientRect().top > innerHeight*.3){
+        scene.scrollIntoView({block:'start',behavior:motion.matches||document.body.classList.contains('tw-paused')?'instant':'smooth'});
+      }
+      profileEl.querySelector('.pf-instruction').textContent=opened?'点选明信片，或点击木匣收起':'点击或向上拖动，打开明信片匣';
       if(!opened) files.querySelectorAll('.is-extracted').forEach(el=>{el.classList.remove('is-extracted');el.setAttribute('aria-expanded','false');});
     }
     let startY=null,dragY=0,ignoreClick=false;
-    master.addEventListener('pointerdown',e=>{if(e.button!==0)return;startY=e.clientY;dragY=0;master.setPointerCapture(e.pointerId);});
+    master.addEventListener('pointerdown',e=>{if(e.button!==0)return;ignoreClick=false;startY=e.clientY;dragY=0;master.setPointerCapture(e.pointerId);});
     master.addEventListener('pointermove',e=>{if(startY===null)return;dragY=e.clientY-startY;rootFolder.style.setProperty('--pull',Math.max(-48,Math.min(30,dragY))+'px');});
     master.addEventListener('pointerup',()=>{if(startY===null)return;if(Math.abs(dragY)>20){setOpen(dragY<0);ignoreClick=true;}startY=null;rootFolder.style.removeProperty('--pull');});
     master.addEventListener('pointercancel',()=>{startY=null;rootFolder.style.removeProperty('--pull');});
-    master.addEventListener('click',()=>{if(ignoreClick){ignoreClick=false;return;}setOpen(!opened);});
-    files.querySelectorAll('button').forEach(button=>button.addEventListener('click',()=>{const selected=button.classList.toggle('is-extracted');button.setAttribute('aria-expanded',String(selected));}));
+    master.addEventListener('click',e=>{if(ignoreClick&&e.detail){ignoreClick=false;return;}setOpen(!opened);});
+    files.querySelectorAll('button').forEach(button=>button.addEventListener('click',()=>{for(const other of files.querySelectorAll('.is-extracted'))if(other!==button){other.classList.remove('is-extracted');other.setAttribute('aria-expanded','false')}
+      const selected=button.classList.toggle('is-extracted');button.setAttribute('aria-expanded',String(selected));}));
     scene.addEventListener('keydown',e=>{if(e.key==='Escape'&&opened){setOpen(false);master.focus();}});
   }
   root.RhinoProfile={profile,init};
