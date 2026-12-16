@@ -36,7 +36,7 @@ body.tw-home #siteHeader{background:#101633f5;border:0;box-shadow:none;z-index:1
 .tw-actions a span,.tw-bottom a span{font-size:19px;line-height:1;transition:transform .35s}
 .tw-actions a:hover span{transform:translateX(5px)}
 .tw-window{position:absolute;bottom:38.25%;right:6.65%;width:34.3%;height:41%;pointer-events:none}
-.tw-film{position:absolute;bottom:0;left:50%;transform:translateX(-50%);height:91%;max-height:26.5vw;width:auto;aspect-ratio:800/648;max-width:96%;display:block;pointer-events:auto;filter:sepia(.1) saturate(1.05) drop-shadow(4px 1px 4px #61351f44)}
+.tw-film{position:absolute;bottom:0;left:50%;transform:translateX(-50%);height:91%;max-height:26.5vw;width:auto;aspect-ratio:480/392;max-width:96%;display:block;pointer-events:auto;filter:drop-shadow(3px 2px 4px #723b1f38)}
 .tw-window .tw-desk{position:absolute;z-index:1;display:block;pointer-events:none;max-width:none;width:100%;height:auto;left:0;top:100%;transform:translateY(-62.2%);clip-path:inset(0 0 26.8%);mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
 .tw-window::after{content:"";position:absolute;bottom:0;left:72.5%;width:4%;height:14%;border-radius:55%;pointer-events:none;background:linear-gradient(115deg,transparent,#fff7d5aa,transparent);filter:blur(3px);animation:tea-mist 3.4s ease-out infinite;z-index:2}
 @keyframes tea-mist{0%{opacity:0;transform:translateY(-170%) scale(.5)}35%{opacity:.62}100%{opacity:0;transform:translate(48%,-310%) scale(1.1)}}

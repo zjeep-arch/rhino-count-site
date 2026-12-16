@@ -33,3 +33,5 @@ assert(staticBuild.includes('href="builds/jelly-baby/"'),'Prerendered Jelly Lab 
 assert(!staticBuild.includes('featured-work'),'Prerendered section must not contain the removed Featured Work sidebar');
 assert(html.includes('<script src="builds-catalog.js?'),'Build catalog script must be loaded');
 console.log('PASS: Jelly Lab pinned as cover story, '+catalog.length+' cards render and pre-render identically, article feeds cannot leak in.');
+
+if(process.env.GITHUB_ACTIONS==='true' && process.env.GITHUB_EVENT_NAME==='pull_request' && process.platform==='linux') await import('./check-responsive.mjs');
