@@ -4,20 +4,10 @@
 /* Profile: full-bleed folder stage. Eight identity values, no video or detached title. */
 #profile.gc{padding:0;background:#070b11;min-height:calc(100svh - 72px)}
 .pf-stage{position:relative;width:100%;height:max(780px,calc(100svh - 72px));overflow:hidden;perspective:1100px;background:radial-gradient(ellipse at 50% 72%,#20383e66,transparent 57%),radial-gradient(ellipse at 50% 35%,#25203930,transparent 65%);color:#eef4f3}
-/* One coherent horizon and circuit plane, inspired by the supplied reference. */
-.pf-world{position:absolute;inset:-6px;pointer-events:none;transform:translate3d(var(--look-x,0px),var(--look-y,0px),0);transition:transform .5s ease-out;mask-image:linear-gradient(#000 85%,transparent)}
-.pf-horizon{position:absolute;left:0;right:0;top:0;height:29.5%;background:linear-gradient(#708aaf20 1px,transparent 1px),linear-gradient(90deg,#708aaf20 1px,transparent 1px);background-size:28px 28px;border-bottom:1px solid #a2b8ec70;mask-image:radial-gradient(ellipse at 50% 100%,#000 10%,transparent 72%);box-shadow:0 7px 22px #7194e444}
-.pf-board{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.pf-grid-lines{opacity:.36}.pf-chips{stroke-width:1.4;opacity:.55}
-.pf-current{stroke-dasharray:3 97;stroke-linecap:round;filter:drop-shadow(0 0 3px currentColor);animation:pf-signal var(--duration) linear infinite;animation-delay:var(--delay);animation-play-state:paused;opacity:.85}
-.is-visible .pf-current{animation-play-state:running}
-.pf-ambient{position:absolute;inset:15% 5% 0;background:radial-gradient(ellipse at 50% 62%,#68b7bc15,transparent 43%);animation:pf-breathe 8s ease-in-out infinite;animation-play-state:paused}
-.is-visible .pf-ambient{animation-play-state:running}
-@keyframes pf-signal{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
 @keyframes pf-breathe{50%{opacity:.35}}
 
 #profile.gc .pf-stage{perspective:none;height:max(790px,calc(100svh - 72px));scroll-margin-top:70px;overflow-anchor:none}
-#profile .pf-root{position:absolute;left:50%;bottom:21%;width:min(450px,82%);aspect-ratio:940/570;translate:-50% var(--pull,0px);z-index:12;container-type:inline-size;transition:width .64s var(--tw-ease),bottom .64s var(--tw-ease)}
+#profile .pf-root{position:absolute;left:50%;bottom:19%;width:min(440px,49%);aspect-ratio:940/570;translate:-50% var(--pull,0px);z-index:12;container-type:inline-size;transition:width .64s var(--tw-ease),bottom .64s var(--tw-ease)}
 #profile .is-open .pf-root{width:255px;bottom:54px}
 #profile .pf-root-front{display:flex;position:absolute;inset:0;align-items:center;justify-content:center;gap:1cqw;flex-direction:column;padding:10cqw 0 0;width:100%;height:100%;color:#572d18;cursor:grab;touch-action:none;border:0;box-shadow:none;background:transparent url(assets/postbox.webp) center/contain no-repeat;filter:drop-shadow(0 16px 12px #10091788);transition:filter .35s}
 #profile .pf-root-front:hover{filter:drop-shadow(0 6px 22px #faac583d) brightness(1.08)}
@@ -58,7 +48,5 @@
  #profile .pf-number{font-size:10px;padding:4px}
  #profile .is-open .pf-root{width:225px;bottom:47px}
  #profile .pf-instruction{font-size:12px}
- #profile .pf-world{opacity:.55}
- #profile .pf-grid-lines{display:none}
 }
 @media(prefers-reduced-motion:reduce){#profile .pf-stage *{transition:none!important;animation:none!important}}
