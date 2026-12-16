@@ -10,6 +10,35 @@
  const fract=n=>n-Math.floor(n), rand=i=>fract(sin(i*145.153+36.46)*6289.45);
  const clamp=n=>max(0,min(n,1));
  let tick=0,last=0,elapsed=0;
+ // The short silent film packs the colour frame above its matte for iOS and desktop.
+ // Draw only new video frames. The cut-out poster stays visible if playback is unavailable.
+ const portrait=q('.tw-film canvas');
+ if(film&&portrait){
+  const output=portrait.getContext('2d');
+  const sheet=document.createElement('canvas');
+  const width=portrait.width,height=portrait.height;
+  sheet.width=width;sheet.height=height*2;
+  const source=sheet.getContext('2d',{willReadFrequently:true});
+  let pending=false;
+  function project(){
+   pending=false;
+   if(!source||!output||film.readyState<2||!inView||paused||document.hidden)return;
+   source.drawImage(film,0,0,width,2*height);
+   const rgba=source.getImageData(0,0,width,height);
+   const mask=source.getImageData(0,height,width,height).data;
+   for(let i=0;i<mask.length;i+=4)rgba.data[i+3]=mask[i];
+   output.putImageData(rgba,0,0);
+   portrait.parentNode.classList.add('playing');
+   if(!film.paused)queue();
+  }
+  function queue(){
+   if(pending)return;
+   pending=true;
+   if(film.requestVideoFrameCallback)film.requestVideoFrameCallback(project);
+   else setTimeout(project,67);
+  }
+  film.addEventListener('playing',queue);
+ }
  function playVideo(){
   if(!film)return;
   if(!inView||paused||document.hidden){film.pause();return}
@@ -59,6 +88,20 @@
   const density=min(window.devicePixelRatio||1,1.5,1500/w,1300/h);
   s.layer.width=Math.round(w*density);s.layer.height=Math.round(h*density);
   Object.assign(s,{w,h});
+  if(s.name==='sky'){
+   // Keep the lone island clear of the headline. On phones it sits beside the face.
+   const mobile=w<=800;
+   const W=mobile?min(1260,w*1.98):min(2110,max(w,1.46*h));
+   const H=W/2;
+   const x=(mobile?.234:.587)*w-.593*W;
+   const y=mobile?q('.tw-window').offsetTop+q('.tw-window').offsetHeight*.38-.36*H:h*.31-H*.36;
+   s.island=[x,y,W,H];
+   const sky=q('.tw-sky');
+   sky.style.setProperty('--scene-x',x+'px');
+   sky.style.setProperty('--scene-y',y+'px');
+   sky.style.setProperty('--scene-w',W+'px');
+   if(paused)paint(s,elapsed);
+  }
   s.c.setTransform(density,0,0,density,0,0);
  }
  const observer='IntersectionObserver' in window?new IntersectionObserver(entries=>{
@@ -142,6 +185,60 @@
    for(const s of visible)if(s.w&&s.h)paint(s,elapsed);
   }
   tick=requestAnimationFrame(draw);
+ }
+ // Follow one shallow viaduct in world space. The gradient and windows are
+ // drawn in local carriage coordinates, the bogies follow the curve independently.
+ function express(c,w,h,t){
+  const k=min(1.22,max(.57,w/1470),h/580),step=104*k;
+  const y=x=>h-76-k*(18+22*Math.cos(PI*(x/w+.12)));
+  const front=w-(w+step*4)*fract(.43+t/(w<600?12:19));
+  c.save();c.globalAlpha=1;
+  c.lineJoin='round';
+  function rail(offset,width,color){
+   c.beginPath();
+   for(let x=-4;x<w+6;x+=4)c.lineTo(x,y(x)+offset*k);
+   c.strokeStyle=color;c.lineWidth=width*k;c.stroke();
+  }
+  for(let x=58*k;x<w+30;x+=171*k){
+   c.save();c.translate(x,y(x));c.scale(k,k);
+   c.fillStyle='#141c37';
+   c.beginPath();c.moveTo(-35,7);c.quadraticCurveTo(-6,11,-6,34);
+   c.lineTo(-6,180);c.lineTo(7,180);c.lineTo(7,34);c.quadraticCurveTo(8,14,35,7);c.fill();
+   c.strokeStyle='#c58a6859';c.lineWidth=1.8;c.beginPath();c.moveTo(-33,8);c.quadraticCurveTo(-6,12,-6,34);c.lineTo(-6,110);c.stroke();
+   c.restore();
+  }
+  rail(5,10,'#17213f');rail(2,4,'#39456a');rail(0,1.3,'#ffda96');rail(6,1,'#6687a1');
+  for(let i=0;i<4;i++){
+   const X=front+step*(i+.5);
+   if(X < -step||X>w+step)continue;
+   c.save();c.translate(X,y(X));c.rotate(Math.atan2(y(X+step/2)-y(X-step/2),step));c.scale(k,k);
+   if(i===3)c.scale(-1,1);
+   const cab=i===0||i===3;
+   const body=c.createLinearGradient(0,-24,0,0);
+   ['#ffedc2','#ccc3b0','#625c70','#af9f97','#56607d','#2e3555'].forEach((color,j)=>body.addColorStop(j/5,color));
+   c.fillStyle='#101834';c.fillRect(cab?-24:-52,-15,cab?76:104,15);
+   c.beginPath();c.moveTo(51,-2);c.lineTo(cab?-44:-51,-2);
+   if(cab){c.quadraticCurveTo(-62,-4,-37,-17);c.quadraticCurveTo(-27,-24,-13,-24)}
+   else c.lineTo(-51,-24);
+   c.lineTo(51,-24);c.closePath();c.fillStyle=body;c.fill();
+   c.strokeStyle='#272748';c.lineWidth=1;c.stroke();
+   c.fillStyle='#243252';c.fillRect(cab?-20:-50,-19,cab?70:100,10);
+   c.fillStyle='#b85d47';c.fillRect(cab?-25:-51,-8,cab?76:102,2);
+   if(cab){
+    c.fillStyle='#212941';c.beginPath();c.moveTo(-43,-13);c.quadraticCurveTo(-31,-22,-18,-22);c.lineTo(-24,-14);c.fill();
+    c.fillStyle=i?'#f67253':'#fffbd0';c.shadowColor=i?'#ff6447':'#ffda7e';c.shadowBlur=9;
+    c.fillRect(-47,-9,8,2.8);c.shadowBlur=0;
+    if(!i){const beam=c.createLinearGradient(-132,0,-43,0);beam.addColorStop(0,'#ffecae00');beam.addColorStop(1,'#ffe7ac85');
+     c.fillStyle=beam;c.beginPath();c.moveTo(-46,-8);c.lineTo(-132,-19);c.lineTo(-132,0);c.lineTo(-46,-6);c.fill()}
+   }
+   for(let p=cab?-16:-46;p<42;p+=10){
+    c.fillStyle=(p+i*10)%30===4?'#f6bb71':'#ffe4a3';
+    c.fillRect(p,-18,7.6,7);c.fillStyle='#98654680';c.fillRect(p+2,-14,3,3);
+   }
+   c.fillStyle='#ffefd7';c.fillRect(cab?-14:-49,-23,cab?62:98,.8);
+   c.restore();
+  }
+  c.restore();
  }
  function paint(state,t){
   const {c,w,h,name,el}=state;
@@ -330,26 +427,22 @@
     glow(x+W*.485,y+H*.25,W*.17,'#ffa239',.18+.28*E);
    }
   }else if(name==='sky'){
-   const [x,y,W,H]=cover(2,w<=800 ? .42 : .5,w<=800 ? .5 : .62);
-   const gx=x+.604*W,gy=y+.179*H;
-   glow(gx,gy,.057*W,'#ffac51',.25+.14*sin(t*2)+.32*E);
-   star(gx,gy,4+5*E,.8);
-   for(const [u,v,len] of [[.41,.33,.12],[.515,.355,.164],[.706,.34,.16]]){
-    for(let i=0;i<17;i++){
-     const f=fract(t*.82+rand(i*5+1));
-     c.fillStyle='#cbfaff';c.globalAlpha=.66*sin(PI*f);
-     c.fillRect(x+W*(u+.021*(rand(i)-.5)+.008*f*dx),y+H*(v+len*f),1,H*.021);
+   const [x,y,W,H]=state.island;
+   glow(x+.597*W,y+.318*H,.039*W,'#ffc765',.22+.09*sin(t*1.7)+.32*E);
+   for(const [u,v,len] of [[.52,.39,.082],[.568,.408,.086],[.644,.396,.073]]){
+    for(let i=0;i<11;i++){
+     const f=fract(t*.9+rand(i*5+1));
+     c.fillStyle='#dbf1ff';c.globalAlpha=.53*sin(PI*f);
+     c.fillRect(x+W*(u+.005*(rand(i)-.5)+.003*f*dx),y+H*(v+len*f),.9,H*.012);
     }
    }
-   glow(w*(.56+dx*.48+.07*sin(t*.35)),h*.62,w*.36,'#ff9055',.17+.065*sin(.87*t));
-   for(let i=0;i<95;i++){
-    const X=x+W*rand(i),Y=y+H*(.796+.14*rand(200+i));
+   for(let i=0;i<42;i++){
+    const X=w*rand(i),Y=h*(.827+.074*rand(200+i));
     const a=Math.pow(max(0,sin(t*(.62+rand(85+i))+i*3)),3);
-    if(a>.02){glow(X,Y,5,'#ffab55',a*.6);dot(X,Y,.95,'#ffe3a0',a)}
+    if(a>.02){glow(X,Y,4,'#ffab55',a*.54);dot(X,Y,.84,'#ffe3a0',a)}
    }
-   glow(x+W*.052,y+H*.228,13,'#ff392a',.95*Math.pow(max(0,sin(t*3)),4));
-   birds(w*(.38+fract(t/24+.12)*.76),h*(.48+dy*.36+.026*sin(t*.89)),w<600 ? .62 : .88);
-   for(let i=0;i<21;i++)dot(w*rand(i*2),h*(.06+rand(i+1)*.32),rand(i)*.95+.28,'#fff5c5',.42+.38*sin(t*1.8+i));
+   for(let i=0;i<16;i++)dot(w*rand(i*2),h*(.06+rand(i+1)*.32),rand(i)*.73+.25,'#fff5c5',.43+.33*sin(t*1.5+i));
+   express(c,w,h,t);
   }else if(name==='lamp'){
    const [x,y,W,H]=cover(764/508,.5,.54);
    const X=x+W*.337,Y=y+H*.472;
@@ -452,19 +545,6 @@
    }
   }
   c.restore();
- }
- // A small enamel pin for each destination. Use the same shapes in the mobile menu.
- const pins=[
-  '<path d="M7 10V7Q7 3 12 3T17 7V10" fill="none" stroke="#ffdb94"/><rect x="2" y="7" width="20" height="15" rx="4" fill="#56b5a6"/><path d="M2 9L12 15L22 9V7H2Z" fill="#fff1bc"/><rect x="10" y="12" width="4" height="5" rx="1" fill="#c8804d"/>',
-  '<path d="M6 22L12 12L17 22" fill="none" stroke="#ffe7bb" stroke-width="2"/><g transform="rotate(-28 12 10)"><rect x="1" y="8" width="10" height="5" rx="1" fill="#ffc065"/><rect x="8" y="6" width="12" height="9" rx="1" fill="#f2976d"/><ellipse cx="20" cy="10.5" rx="2.5" ry="5.5" fill="#86efe0"/></g>',
-  '<path d="M2 5L12 7L22 5V21L12 23L2 21Z" fill="#db7147"/><path d="M3 3Q9 2 12 6Q16 2 21 3V18Q16 17 12 20Q7 17 3 18Z" fill="#ffe8b8"/><path d="M12 6V19M15 3V12L17 10L19 12V3" fill="#eb6750" stroke="#ad6437" stroke-width=".8"/>',
-  '<circle cx="12" cy="12" r="9" fill="#95d9ce"/><path d="M12 1L15 9L23 12L15 15L12 23L9 15L1 12L9 9Z" fill="#ffcf6d"/><circle cx="12" cy="12" r="3" fill="#f88a52"/>',
-  '<path d="M12 2V5M3 7L6 9M21 7L18 9" fill="none" stroke="#ffdf91" stroke-width="2"/><circle cx="12" cy="14" r="7" fill="#ffba56"/><path d="M2 17Q8 15 12 17Q17 19 22 16M5 21H19" fill="none" stroke="#b1e9e4" stroke-width="2"/>'
- ];
- for(const menu of document.querySelectorAll('#navLinks,#mobilePanel')){
-  [...menu.querySelectorAll('a')].slice(0,5).forEach((link,i)=>{
-   link.insertAdjacentHTML('afterbegin','<svg class="nav-pin" viewBox="0 0 24 24" aria-hidden="true" stroke="#372841" stroke-width="1.05" stroke-linejoin="round" stroke-linecap="round">'+pins[i]+'</svg>');
-  });
  }
  const dial=q('.instrument-number'),work=q('#manifesto');
  if(dial&&work){
