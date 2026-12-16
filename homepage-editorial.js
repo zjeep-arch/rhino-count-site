@@ -2,21 +2,23 @@
 (function(root){
   'use strict';
   const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  function hero(d){return `<div class="tw-sky" aria-hidden="true"></div><div class="tw-shade" aria-hidden="true"></div>
+  function hero(d){return `<div class="tw-sky">
+   <div class="tw-window">
+    <button type="button" class="post-plane" aria-label="再飞一次纸飞机" title="再飞一次" disabled><svg viewBox="0 0 100 68" aria-hidden="true"><path d="M2 19 98 4 42 66 37 36Z" fill="#ff654b" stroke="#ffc2a0" stroke-width="1.25"/><path d="M2 19 98 4 37 36Z" fill="#ffac84"/><path d="M37 36 98 4 48 43 42 66Z" fill="#ac292f"/><path d="M48 43 98 4 64 55Z" fill="#fe8264"/></svg></button>
+    <a class="tw-film" href="#profile" aria-label="了解犀牛伯爵">
+     <img src="assets/gaze.webp" alt="犀牛伯爵坐在窗边的书桌前，抬头微笑" width="800" height="648" fetchpriority="high">
+     <video muted loop playsinline preload="none" aria-hidden="true" data-src="assets/gaze.mp4"></video>
+     <canvas width="528" height="432" aria-hidden="true"></canvas>
+    </a>
+    <img class="tw-desk" width="1000" height="666" src="assets/window-desk.webp" alt="" fetchpriority="high">
+   </div>
+  </div><div class="tw-shade" aria-hidden="true"></div>
   <div class="container tw-scene">
    <div class="tw-intro">
     <div class="tw-label">RHINO COUNT <i></i> 北京来信</div>
     <h1>在 AI 的噪音里，<br><em>寻找真正重要的变化。</em></h1>
     <p>AI 大厂从业者，内容与产品的实践者。<br>记录模型、Agent 与商业的变化，也把判断做成可以体验的作品。</p>
     <div class="tw-actions"><a href="#signals-reading">阅读我的观察 <span>↗</span></a><a href="#builds">探索作品 <span>→</span></a></div>
-   </div>
-   <div class="tw-window">
-    <button type="button" class="post-plane" aria-label="再飞一次纸飞机" title="再飞一次" disabled><svg viewBox="0 0 100 68" aria-hidden="true"><path d="M2 19 98 4 42 66 37 36Z" fill="#ff654b" stroke="#ffc2a0" stroke-width="1.25"/><path d="M2 19 98 4 37 36Z" fill="#ffac84"/><path d="M37 36 98 4 48 43 42 66Z" fill="#ac292f"/><path d="M48 43 98 4 64 55Z" fill="#fe8264"/></svg></button>
-    <a class="tw-film" href="#profile" aria-label="了解犀牛伯爵">
-     <img src="assets/gaze.webp" alt="犀牛伯爵抬头望向空中花园" width="800" height="648" fetchpriority="high">
-     <video muted loop playsinline preload="none" aria-hidden="true" data-src="assets/gaze.mp4"></video>
-     <canvas width="528" height="432" aria-hidden="true"></canvas>
-    </a>
    </div>
   </div>
   <div class="container tw-bottom"><a href="#profile">向下探索 <span aria-hidden="true">↓</span></a><button type="button" id="tw-play" aria-pressed="false">Ⅱ　暂停动效</button></div>`;}
