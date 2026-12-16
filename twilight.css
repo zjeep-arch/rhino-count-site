@@ -15,7 +15,11 @@ body.tw-home #siteHeader{background:#101633f5;border:0;box-shadow:none;z-index:1
 .tw-home #hero-section.hero{height:auto!important;max-height:none!important;min-height:0!important;display:block!important;isolation:isolate;overflow:hidden;position:relative;padding:0!important;background:#101633!important;border:0}
 /* The sill is at 61.5% of the painting. The figure and props share its coordinates. */
 .tw-sky,.tw-shade{position:absolute;inset:0;pointer-events:none}
-.tw-sky{background:var(--paint) right top / 100% 100% no-repeat}
+.tw-sky{background:var(--paint) right top / 100% 100% no-repeat,#353453}
+@media (scripting:enabled){.tw-sky:not(.furnished) .tw-window{visibility:hidden}}
+.tw-sky.unpainted .tw-window{background:linear-gradient(130deg,#a06a44,#ffcd83);border:6px solid #633e2b;border-radius:10px;box-shadow:0 8px #452e22}
+.tw-sky.no-desk .tw-window{border-bottom:6px solid #774329}
+.tw-sky.no-desk :is(.tw-desk,.post-plane),.tw-sky.no-desk .tw-window:after{display:none}
 .tw-shade{background:linear-gradient(180deg,#15193645,transparent 25%,transparent 76%,#111630de 100%),linear-gradient(90deg,#152035d9,#23243c93 39%,transparent 59%)}
 #hero-section .tw-scene{display:grid;grid-template-columns:minmax(0,1.36fr) minmax(0,1fr);align-items:center;position:relative;gap:3%;min-height:clamp(540px,calc(100svh - 144px),min(860px,62vw));padding-block:66px 90px;z-index:2;pointer-events:none}
 .tw-intro{pointer-events:auto;animation:tw-land 1.15s var(--tw-ease) both;position:relative}
@@ -32,7 +36,7 @@ body.tw-home #siteHeader{background:#101633f5;border:0;box-shadow:none;z-index:1
 .tw-actions a span,.tw-bottom a span{font-size:19px;line-height:1;transition:transform .35s}
 .tw-actions a:hover span{transform:translateX(5px)}
 .tw-window{position:absolute;bottom:38.25%;right:6.65%;width:34.3%;height:41%;pointer-events:none}
-.tw-film{position:absolute;bottom:0;left:50%;transform:translateX(-50%);height:91%;width:auto;aspect-ratio:800/648;max-width:96%;display:block;pointer-events:auto;filter:sepia(.1) saturate(1.05) drop-shadow(4px 1px 4px #61351f44)}
+.tw-film{position:absolute;bottom:0;left:50%;transform:translateX(-50%);height:91%;max-height:26.5vw;width:auto;aspect-ratio:800/648;max-width:96%;display:block;pointer-events:auto;filter:sepia(.1) saturate(1.05) drop-shadow(4px 1px 4px #61351f44)}
 .tw-window .tw-desk{position:absolute;z-index:1;display:block;pointer-events:none;max-width:none;width:100%;height:auto;left:0;top:100%;transform:translateY(-62.2%);clip-path:inset(0 0 26.8%);mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
 .tw-window::after{content:"";position:absolute;bottom:0;left:72.5%;width:4%;height:14%;border-radius:55%;pointer-events:none;background:linear-gradient(115deg,transparent,#fff7d5aa,transparent);filter:blur(3px);animation:tea-mist 3.4s ease-out infinite;z-index:2}
 @keyframes tea-mist{0%{opacity:0;transform:translateY(-170%) scale(.5)}35%{opacity:.62}100%{opacity:0;transform:translate(48%,-310%) scale(1.1)}}
@@ -56,6 +60,7 @@ body.tw-home #siteHeader{background:#101633f5;border:0;box-shadow:none;z-index:1
  #hero-section{--room-height:min(106vw,50svh,558px)}
  .tw-sky{height:var(--room-height);background-size:210% 100%;mask-image:linear-gradient(#000 68%,transparent 93%)}
  .tw-window{width:72.03%;right:13.965%}
+ .tw-film{max-height:none}
  .tw-shade{background:linear-gradient(transparent 0%,#181c36 85%),var(--paint) left 100% / 218% auto no-repeat;top:auto;height:175px;mask-image:linear-gradient(transparent,#000 64%)}
  .tw-intro{max-width:500px;justify-self:center}
  #hero-section .tw-intro h1{font-size:clamp(25px,8.15vw,42px);margin:14px 0 21px}
@@ -156,7 +161,7 @@ html:has(.tw-home){scroll-padding-top:72px}
 .tw-journal{--scene:url("assets/scene-valley.webp")}
 .tw-shelf{--scene:url("assets/scene-record.webp")}
 .tw-morning{--scene:url("assets/scene-coast.webp")}
-#hero-section .post-plane{height:auto;aspect-ratio:1.45;position:absolute;z-index:4;top:100%;left:21%;margin-top:-7%;margin-left:-4%;width:8%;pointer-events:auto;padding:0;cursor:pointer;outline-offset:6px;border:none;background:none;filter:drop-shadow(0 5px 6px #110e293d);transform:rotate(7deg);touch-action:manipulation}
+#hero-section .post-plane{height:auto;aspect-ratio:1.45;position:absolute;z-index:4;top:100%;left:21%;margin-top:-7.85%;margin-left:-4%;width:8%;pointer-events:auto;padding:0;cursor:pointer;outline-offset:6px;border:none;background:none;filter:drop-shadow(0 5px 6px #110e293d);transform:rotate(7deg);touch-action:manipulation}
 .post-plane svg{display:block;width:100%;height:auto;overflow:visible;transition:transform .35s}
 .post-plane:not(:disabled):hover svg{transform:translate(4px,-6px) rotate(-8deg)}
 #hero-section .post-plane:disabled{cursor:default}

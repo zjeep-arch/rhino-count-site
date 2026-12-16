@@ -12,6 +12,24 @@
  let tick=0,last=0,elapsed=0;
  // The short silent film packs the colour frame above its matte for iOS and desktop.
  // Draw only new video frames. The cut-out poster stays visible if playback is unavailable.
+ const room=q('.tw-sky');
+ let furnished=!room;
+ if(room){
+  const painting=new Image();
+  painting.fetchPriority='high';
+  painting.src='assets/letter-window.webp';
+  function ready(img,fail){
+   return new Promise(resolve=>{
+    const done=()=>{if(!img.naturalWidth)room.classList.add(fail);resolve()};
+    if(img.complete)done();
+    else{img.addEventListener('load',done,{once:true});img.addEventListener('error',done,{once:true})}
+   });
+  }
+  // Reveal all layers as a unit even on a cold connection.
+  Promise.all([ready(painting,'unpainted'),ready(q('.tw-desk'),'no-desk'),ready(q('.tw-film img'),'no-poster')]).then(()=>{
+   room.classList.add('furnished');furnished=true;sync();
+  });
+ }
  const portrait=q('.tw-film canvas');
  if(film&&portrait){
   const output=portrait.getContext('2d');
@@ -46,7 +64,7 @@
  }
  function playVideo(){
   if(!film)return;
-  if(!inView||paused||document.hidden){film.pause();return}
+  if(!furnished||!inView||paused||document.hidden){film.pause();return}
   if(!film.getAttribute('src'))film.src=film.dataset.src;
   film.muted=true;
   film.play().then(()=>{blocked=false;if(!paused)toggle.textContent='Ⅱ　暂停动效'}).catch(()=>{
@@ -73,7 +91,7 @@
   playVideo();
   film?.closest('.tw-window')?.classList.toggle('tw-sleep',!inView||document.hidden);
   if(route?.playState==='running'&&(paused||!inView||document.hidden))route.pause();
-  if(!paused&&inView&&!document.hidden){
+  if(furnished&&!paused&&inView&&!document.hidden){
    if(!flown)launch();
    else if(route?.playState==='paused')route.play();
   }
