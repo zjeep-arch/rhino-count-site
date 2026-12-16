@@ -27,6 +27,11 @@
    const rgba=source.getImageData(0,0,width,height);
    const mask=source.getImageData(0,height,width,height).data;
    for(let i=0;i<mask.length;i+=4)rgba.data[i+3]=mask[i];
+   // Soften the original camera crop just above the fringe.
+   for(let x=0;x<width;x++){
+    const edge=3+4*Math.cos(x*.076)+3*Math.sin(x*.23);
+    for(let y=0;y<14;y++)rgba.data[(y*width+x)*4+3]*=clamp((y-edge)/4);
+   }
    output.putImageData(rgba,0,0);
    portrait.parentNode.classList.add('playing');
    if(!film.paused)queue();
@@ -91,10 +96,10 @@
   if(s.name==='sky'){
    // Keep the lone island clear of the headline. On phones it sits beside the face.
    const mobile=w<=800;
-   const W=mobile?min(1260,w*1.98):min(2110,max(w,1.46*h));
+   const W=mobile?min(1260,w*1.98):min(1260,w*.89,h*1.82);
    const H=W/2;
-   const x=(mobile?.234:.587)*w-.593*W;
-   const y=mobile?q('.tw-window').offsetTop+q('.tw-window').offsetHeight*.38-.36*H:h*.31-H*.36;
+   const x=(mobile ? .24*w : .5*w+min(97,.078*w))-.593*W;
+   const y=mobile?q('.tw-window').offsetTop+q('.tw-window').offsetHeight*.38-.36*H:h*.274-H*.36;
    s.island=[x,y,W,H];
    const sky=q('.tw-sky');
    sky.style.setProperty('--scene-x',x+'px');
@@ -190,7 +195,7 @@
  // drawn in local carriage coordinates, the bogies follow the curve independently.
  function express(c,w,h,t){
   const k=min(1.22,max(.57,w/1470),h/580),step=104*k;
-  const y=x=>h-76-k*(18+22*Math.cos(PI*(x/w+.12)));
+  const y=x=>h-78-k*(9+15*Math.cos(PI*(x/w+.12)));
   const front=w-(w+step*4)*fract(.43+t/(w<600?12:19));
   c.save();c.globalAlpha=1;
   c.lineJoin='round';

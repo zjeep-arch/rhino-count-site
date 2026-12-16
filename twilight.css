@@ -14,9 +14,9 @@ body.tw-home #siteHeader{background:#101633f5;border:0;box-shadow:none;z-index:1
 #siteHeader .mobile-panel{background:#141932}
 .tw-home #hero-section.hero{height:auto!important;max-height:none!important;min-height:0!important;display:block!important;isolation:isolate;overflow:hidden;position:relative;padding:0!important;background:#101633!important;border:0}
 .tw-sky,.tw-shade{position:absolute;inset:0;pointer-events:none}
-.tw-sky{background:linear-gradient(#0f1b48 0%,#183b8c 45%,#4761ad 72%,#192d52)}
+.tw-sky{background:linear-gradient(#0c1d4a 0%,#163a96 38%,#5268bf 69%,#192d52)}
 .tw-sky::before,.tw-sky::after{content:"";position:absolute;inset:0;pointer-events:none}
-.tw-sky::before{background:var(--paint) var(--scene-x,center) var(--scene-y,top)/var(--scene-w,100%) auto no-repeat;mask-image:linear-gradient(transparent,#000 15%,#000 46%,transparent 65%)}
+.tw-sky::before{inset:var(--scene-y,0) auto auto var(--scene-x,0);width:var(--scene-w,100%);aspect-ratio:2;background:var(--paint) center/100% auto no-repeat;mask-image:radial-gradient(ellipse 36% 28% at 59% 36%,black 55%,transparent 100%)}
 .tw-sky::after{background:var(--paint) center bottom/100% 100% no-repeat;mask-image:linear-gradient(transparent 52%,#000 68%)}
 .tw-shade{background:linear-gradient(180deg,#101732b8,transparent 24%,transparent 81%,#10152e55 93%,#10152e),linear-gradient(90deg,#111735c9,#161c405e 40%,transparent 57%)}
 #hero-section .tw-scene{display:grid;grid-template-columns:minmax(0,1.36fr) minmax(0,1fr);align-items:center;position:relative;gap:3%;min-height:clamp(540px,calc(100svh - 144px),830px);padding-block:66px 90px;z-index:2}
@@ -33,7 +33,7 @@ body.tw-home #siteHeader{background:#101633f5;border:0;box-shadow:none;z-index:1
 .tw-actions a:first-child:hover{transform:translateY(-3px);background:#ffe6b6}
 .tw-actions a span,.tw-bottom a span{font-size:19px;line-height:1;transition:transform .35s}
 .tw-actions a:hover span{transform:translateX(5px)}
-.tw-window{position:relative;justify-self:end;width:min(95%,480px,64svh);aspect-ratio:800/648;min-width:0;animation:tw-appear .7s var(--tw-ease) both;top:clamp(16px,5vh,55px)}
+.tw-window{position:relative;justify-self:end;width:min(86%,425px,60svh);aspect-ratio:800/648;min-width:0;animation:tw-appear .7s var(--tw-ease) both;top:clamp(32px,7vh,76px)}
 .tw-film{position:absolute;inset:0;display:block;mask-image:linear-gradient(#000 64%,#000e 74%,transparent 100%);filter:saturate(.88) drop-shadow(-4px 0 12px #fbc29936)}
 .tw-film:focus-visible{outline:2px solid #ffe5a8;border-radius:14px}
 .tw-film img,.tw-film canvas{display:block;position:absolute;inset:0;width:100%;height:100%;max-width:none}
@@ -51,13 +51,13 @@ body.tw-home #siteHeader{background:#101633f5;border:0;box-shadow:none;z-index:1
 @media(max-width:800px){
  #siteHeader .nav{height:62px}#siteHeader .brand{font-size:20px}
  #hero-section .tw-scene{grid-template-columns:1fr;gap:15px;padding:24px 22px 100px;min-height:calc(100svh - 122px);align-content:center}
- .tw-window{order:-1;width:min(64vw,36svh,370px);top:0;margin-right:2%}
+ .tw-window{order:-1;width:min(60vw,36svh,370px);top:0;margin-right:2%}
  .tw-sky::after{background-size:auto 90%;background-position:24% bottom;mask-image:linear-gradient(transparent 57%,#000 73%)}
  .tw-intro{max-width:500px;justify-self:center}
  #hero-section .tw-intro h1{font-size:clamp(25px,8.15vw,42px);margin:14px 0 21px}
  #hero-section .tw-intro p{font-size:14px;line-height:1.72;max-width:30em}
  .tw-label{font-size:10px;gap:10px}.tw-label svg{width:36px}
- .tw-shade{background:linear-gradient(#101633c9 0%,transparent 14%,transparent 32%,#11143496 55%,#10132e69 79%,#10152e 100%)}
+ .tw-shade{background:linear-gradient(#101633c9 0%,transparent 14%,transparent 33%,#111434b5 55%,#10132e60 79%,#10152e 100%)}
  .tw-actions{margin-top:21px;gap:22px}.tw-actions a{font-size:14px;gap:10px}.tw-actions a:first-child{padding:12px 17px}
  #hero-section .tw-bottom{height:60px;padding-bottom:8px}
 }
@@ -214,9 +214,7 @@ body.tw-home #siteHeader{background:#101832f7;box-shadow:inset 0 -1px #f6d29824}
 @media(max-width:1150px){
  #siteHeader #navLinks a{padding-inline:6px;font-size:15px;gap:4px}
 }
-@media(max-width:800px){
- .tw-shade{background:linear-gradient(#0c163288,#0f1637ac 32%,#12143755 62%,#10152e 100%)}
-}
+
 /* Four picture plates, with the existing links and editorial hierarchy. */
 #builds .lab-card[href*="jelly-baby"] .lab-cover{--plate:url("assets/future-jelly.webp")}
 #builds .lab-card[href*="ziwei"] .lab-cover{--plate:url("assets/future-ziwei.webp")}
