@@ -146,9 +146,17 @@ try{
      const print=()=>run(initial=>document.querySelector('.lab-cover[data-initial="'+initial+'"] canvas').toDataURL(),initial);
      const before=await print();await delay(240);assert(move>90&&before!==await print(),initial+' animation');
     }
-    assert(await run(()=>[...document.querySelectorAll('.lab-card')].length===8&&[...document.querySelectorAll('.lab-card:not(.lab-row)')].every(e=>e.scrollWidth<=e.clientWidth+2&&e.scrollHeight<=e.clientHeight+2)));
+    const bounds=await run(()=>[...document.querySelectorAll('#builds .lab-card')].map(e=>{
+     const b=e.getBoundingClientRect(), children=[...e.querySelectorAll('.lab-cover,.lab-card-footer,h3,.lab-link')];
+     return [e.className.slice(9,17),e.clientWidth,e.scrollWidth,e.clientHeight,e.scrollHeight,children.every(a=>{
+      const r=a.getBoundingClientRect();
+      return r.width&&r.height&&r.left>=b.left-2&&r.right<=b.right+2&&r.bottom<=b.bottom+2&&r.top>=b.top-2;
+     })];
+    }));
+    console.log('Card bounds',w,JSON.stringify(bounds));assert(bounds.length===8&&bounds.slice(0,4).every(b=>b[5]));
    }
    if(id==='daily'){
+    assert(await run(()=>getComputedStyle(document.getElementById('daily')).backgroundImage.includes('future-morning.webp')));
     await run(()=>document.querySelector('#daily summary').click());assert(await run(()=>document.querySelector('#daily details').open));
     await run(()=>document.querySelector('#daily summary').click());
    }

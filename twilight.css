@@ -205,7 +205,7 @@ body.tw-home #siteHeader{
  box-shadow:0 3px 20px #09133126,inset 0 -1px #ecca824d;
 }
 #siteHeader .nav{isolation:isolate}
-#siteHeader .nav::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:url("assets/night-route.svg") center bottom/cover no-repeat}
+#siteHeader .nav::before{content:"";position:absolute;inset:0;mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);z-index:-1;pointer-events:none;background:url("assets/night-route.svg") center bottom/cover no-repeat}
 #siteHeader #navLinks{border:0;box-shadow:none;gap:clamp(2px,.75vw,14px);background:transparent}
 #siteHeader #navLinks a,#siteHeader #mobilePanel a{align-items:center;gap:7px;color:#fff5dd;font:700 16px/1.4 var(--tw-title);white-space:nowrap}
 #siteHeader #navLinks a{display:inline-flex;padding:8px 10px}
@@ -247,8 +247,10 @@ body.tw-home #siteHeader{
 @media(max-width:700px){#builds .lab-med .lab-cover{height:clamp(128px,40vw,190px)}}
 /* Daybreak at the post office. Leave the island visible above the dispatch. */
 #daily.daily-desk{background:#f8dec4;overflow:hidden;padding:0 0 clamp(58px,8vw,110px)}
-#daily.daily-desk::before{content:"";display:block;position:absolute;inset:0;pointer-events:none;opacity:1;z-index:-2;background:url("assets/future-morning.webp") center top/100% 100% no-repeat;mask:none;transform:none}
-#daily.daily-desk::after{content:"";display:block;position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 42% 71% at 26% 49%,#fff4dfff 14%,#fff3dbeb 44%,#fff6dc99 62%,transparent 91%);opacity:1}
+#daily.daily-desk{
+ background:radial-gradient(ellipse 34% 62% at 24% 48%,#fff4dffc 14%,#fff3dbef 44%,#fff6dcaa 68%,transparent 98%),url("assets/future-morning.webp") center top/100% 100% no-repeat,#f9d8ad;
+}
+#daily.daily-desk::before,#daily.daily-desk::after{display:none!important}
 #daily .daily-desk-head{padding-top:clamp(82px,10vw,170px);border:0}
 #daily .daily-desk-head p,#daily .daily-desk-intro p,#daily .daily-index-note,#daily .daily-intro-index{color:#3c3931;text-shadow:0 1px 5px #ffefd4}
 #daily .daily-kicker{background:#693725;color:#fff1c6;border-radius:5px}
@@ -262,8 +264,7 @@ body.tw-home #siteHeader{
 #daily .daily-desk-sheet{margin-top:clamp(40px,5vw,92px);border:1px solid #885436;border-radius:15px;box-shadow:inset 0 0 0 4px #283538,inset 0 0 0 5px #dbb57791,0 12px 36px #562d2359;background:#192f35f7}
 @media(max-width:820px){
  #daily.daily-desk{padding-bottom:55px}
- #daily.daily-desk::before{background-size:auto 100%;background-position:61% 0}
- #daily.daily-desk::after{background:linear-gradient(transparent 0%,transparent 13%,#ffebccad 22%,#fff3ddf5 33%,#ffedd3ee 51%,transparent 79%)}
+ #daily.daily-desk{background:linear-gradient(transparent 0%,transparent 13%,#ffebccbb 22%,#fff3ddf7 33%,#ffedd3ee 51%,transparent 79%),url("assets/future-morning.webp") 61% top/auto 100% no-repeat,#f8dec4}
  #daily .daily-desk-head{padding-top:clamp(186px,42vw,280px)}
  #daily .daily-desk-sheet{margin-top:8px}
  #daily .daily-desk-intro{padding-right:0}
