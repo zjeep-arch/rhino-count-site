@@ -6,9 +6,9 @@
    <div class="tw-window">
     <button type="button" class="post-plane" aria-label="再飞一次纸飞机" title="再飞一次" disabled><svg viewBox="0 0 100 68" aria-hidden="true"><path d="M2 19 98 4 42 66 37 36Z" fill="#ff654b" stroke="#ffc2a0" stroke-width="1.25"/><path d="M2 19 98 4 37 36Z" fill="#ffac84"/><path d="M37 36 98 4 48 43 42 66Z" fill="#ac292f"/><path d="M48 43 98 4 64 55Z" fill="#fe8264"/></svg></button>
     <a class="tw-film" href="#profile" aria-label="了解犀牛伯爵">
-     <img src="assets/gaze.webp" alt="犀牛伯爵坐在窗边的书桌前，抬头微笑" width="800" height="648" fetchpriority="high">
-     <video muted loop playsinline preload="none" aria-hidden="true" data-src="assets/gaze.mp4"></video>
-     <canvas width="528" height="432" aria-hidden="true"></canvas>
+     <img src="assets/letter-smile.webp" alt="犀牛伯爵坐在窗边的书桌前，抬头微笑" width="480" height="392" fetchpriority="high">
+     <video muted loop playsinline preload="none" aria-hidden="true" data-src="assets/letter-smile.mp4"></video>
+     <canvas width="480" height="392" aria-hidden="true"></canvas>
     </a>
     <img class="tw-desk" width="1000" height="666" src="assets/window-desk.webp" alt="" fetchpriority="high">
    </div>

@@ -45,11 +45,6 @@
    const rgba=source.getImageData(0,0,width,height);
    const mask=source.getImageData(0,height,width,height).data;
    for(let i=0;i<mask.length;i+=4)rgba.data[i+3]=mask[i];
-   // Soften the original camera crop just above the fringe.
-   for(let x=0;x<width;x++){
-    const edge=3+4*Math.cos(x*.076)+3*Math.sin(x*.23);
-    for(let y=0;y<14;y++)rgba.data[(y*width+x)*4+3]*=clamp((y-edge)/4);
-   }
    output.putImageData(rgba,0,0);
    portrait.parentNode.classList.add('playing');
    if(!film.paused)queue();
