@@ -301,3 +301,15 @@ body:is(.tw-home,.tw-journal,.tw-shelf,.tw-morning){font-family:var(--sans)}
 @media(max-width:1150px){#siteHeader #navLinks a{font-size:16px}}
 @media(max-width:650px){#siteHeader .brand{font-size:21px}}
 @media(max-width:370px){#siteHeader .brand{font-size:18px}}
+
+/* The old moving gloss was wider than the cards; illumination now lives in the painting. */
+#builds .lab-card::after{content:none!important;display:none!important}
+@media(max-width:700px){
+ #manifesto .manifesto-process-inline{display:grid;grid-template-columns:minmax(0,.84fr) minmax(0,1.16fr);gap:10px}
+ #manifesto .manifesto-process-inline .manifesto-step{min-width:0;font-size:clamp(17px,4.9vw,21px);gap:5px;padding:9px 8px}
+ #manifesto .manifesto-step[data-manifesto-step="3"]{grid-area:2/2}
+ #manifesto .manifesto-ending{pointer-events:none;grid-area:2/2;justify-self:end;align-self:center;font-size:16px;z-index:1;margin:0 6px 0 0}
+ #manifesto .manifesto-hint{display:none}
+ #manifesto .manifesto-annotation{margin-top:16px}
+ #manifesto .manifesto-instrument{margin:0 auto}
+}

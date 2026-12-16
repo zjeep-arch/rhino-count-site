@@ -122,7 +122,7 @@ try{
    if(id==='profile'){
     const loc=await run(()=>{const r=document.querySelector('.pf-root-front').getBoundingClientRect();return [Math.round(r.x+r.width*.5),Math.round(r.y+r.height*.5)]});
     const [x,y]=loc;
-    await wd('POST','/actions',{actions:[{type:'pointer',id:'finger',parameters:{pointerType:w===1440?'mouse':'touch'},actions:[
+    await wd('POST','/actions',{actions:[{type:'pointer',id:'finger'+w,parameters:{pointerType:w===1440?'mouse':'touch'},actions:[
      {type:'pointerMove',x,y,duration:0},{type:'pointerDown',button:0},{type:'pointerMove',x,y:y-72,duration:180},{type:'pointerUp',button:0}]}]});
     await delay(1000);
     const pf=await run(()=>{
@@ -153,7 +153,7 @@ try{
       return r.width&&r.height&&r.left>=b.left-2&&r.right<=b.right+2&&r.bottom<=b.bottom+2&&r.top>=b.top-2;
      })];
     }));
-    console.log('Card bounds',w,JSON.stringify(bounds));assert(bounds.length===8&&bounds.slice(0,4).every(b=>b[5]));
+    console.log('Card bounds',w,JSON.stringify(bounds));assert(bounds.length===8&&bounds.slice(0,4).every(b=>b[5]&&b[2]<=b[1]+2&&b[4]<=b[3]+2));
    }
    if(id==='daily'){
     assert(await run(()=>getComputedStyle(document.getElementById('daily')).backgroundImage.includes('future-morning.webp')));
