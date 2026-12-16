@@ -59,12 +59,46 @@
  }
  function playVideo(){
   if(!film)return;
-  if(!furnished||!inView||paused||document.hidden){film.pause();return}
+  if(!furnished||!inView||paused||document.hidden||servedAt!==null){film.pause();return}
   if(!film.getAttribute('src'))film.src=film.dataset.src;
   film.muted=true;
   film.play().then(()=>{blocked=false;if(!paused)toggle.textContent='Ⅱ　暂停动效'}).catch(()=>{
    if(inView&&!paused&&!document.hidden){blocked=true;toggle.textContent='▷　播放短片'}
   });
+ }
+ // Let the reader request coffee without interrupting the link on the portrait.
+ const cup=q('.tw-coffee'),offer=q('.tw-offer');
+ let servedAt=null,cel=-1;
+ function serveFrame(n){
+  if(n===cel)return;
+  cel=n;
+  offer.style.backgroundPosition=(n%4*100/3)+'% '+(n<4?'0':'100')+'%';
+ }
+ function serve(on){
+  if(on)serveFrame(paused?7:0);
+  servedAt=on?elapsed:null;
+  cup.setAttribute('aria-pressed',String(on));
+  cup.querySelector('span').textContent=on?'请慢用！':'来杯咖啡？';
+  offer.parentNode.classList.toggle('serving',on);
+  if(on)film.pause();
+  else playVideo();
+ }
+ function pour(t){
+  if(servedAt===null||!inView)return;
+  const age=t-servedAt;
+  if(age>=4.1){serve(false);return}
+  if(age<1.05)serveFrame(min(7,Math.floor(age/.14)));
+  else if(age<3.34)serveFrame(7);
+  else serveFrame(max(1,6-Math.floor((age-3.34)/.13)));
+ }
+ if(cup&&offer&&film){
+  const sheet=new Image();
+  sheet.onload=()=>{
+   offer.style.backgroundImage='url("assets/coffee-cels.webp")';
+   cup.disabled=false;
+  };
+  sheet.src='assets/coffee-cels.webp';
+  cup.addEventListener('click',()=>serve(servedAt===null));
  }
  function launch(){
   if(!plane||paused||!inView||!plane.animate)return;
@@ -124,7 +158,7 @@
  const sizeObserver='ResizeObserver' in window?new ResizeObserver(entries=>{
   for(const entry of entries){const s=scenes.find(a=>a.el===entry.target);if(s&&visible.has(s))resize(s)}
  }):null;
- const stages={'.lake':'lake','#hero-section':'sky','.pf-stage':'lamp','#notes':'skyline','#picks .section-head':'shelf','#builds .section-head':'clouds','#daily':'morning','#daily .daily-cover-visual':'steam','#manifesto':'draft','#contact':'sea','.tw-journal .archive-header':'maple','.tw-shelf .archive-header':'music','.tw-morning .page-header':'coast'};
+ const stages={'.lake':'lake','#hero-section':'sky','.pf-room':'lamp','#notes':'skyline','#picks .section-head':'shelf','#builds .section-head':'clouds','#daily':'morning','#daily .daily-cover-visual':'steam','#manifesto':'draft','#contact':'sea','.tw-journal .archive-header':'maple','.tw-shelf .archive-header':'music','.tw-morning .page-header':'coast'};
  const listen=(el,event,fn)=>el.addEventListener(event,fn,{passive:true});
  function addScene(el,name,card=false){
   if(!el||!name||scenes.some(s=>s.el===el))return;
@@ -188,6 +222,7 @@
   if(paused||document.hidden||!visible.size)return;
   if(!last||time-last>=39){
    elapsed+=last?min(time-last,75)*.001:0;last=time;
+   pour(elapsed);
    for(const s of visible)if(s.w&&s.h)paint(s,elapsed);
   }
   tick=requestAnimationFrame(draw);
@@ -440,13 +475,27 @@
    }
    express(c,w,h,t);
   }else if(name==='lamp'){
-   const [x,y,W,H]=cover(764/508,.5,.54);
-   const X=x+W*.337,Y=y+H*.472;
-   glow(X,Y,W*.115,'#ffbb50',.44+.34*E+.16*sin(t*2.1)+.055*sin(7*t));
-   glow(X+dx*W*.35,Y+H*.24+dy*H*.25,W*.185,'#ffb450',.24+.095*sin(t*1.8));
-   glow(x+W*.548,y+H*.585,W*.068,'#a9cfff',.16+.10*sin(t*2.6));
-   for(let i=0;i<24;i++)dot(x+W*(.64+.27*rand(i+6)),y+H*(.39+.065*rand(i)),1.2,'#ffe296',.45+.42*sin(t+i*5));
-   steam(x+W*.176,y+H*.59,min(1.65,w/650));
+   // The canvas is a child of the actual painted plate, even when the stage crops it.
+   const tall=w<h, W=tall?1024:1536, H=tall?1536:1024;
+   const x=v=>v*w/W,y=v=>v*h/H;
+   const X=x(tall?227:420),Y=y(tall?824:483);
+   glow(X,Y,x(166),'#ffbd55',.3+.19*E+.08*sin(t*2.1));
+   glow(X+x(15+50*dx),Y+y(175+36*dy),x(228),'#ffb450',.14+.045*sin(t*1.8));
+   for(let i=0;i<19;i++)dot(x(tall?620+345*rand(i+6):1050+424*rand(i+6)),y(tall?400+74*rand(i):350+59*rand(i)),max(.62,x(1.3)),'#ffdc8a',.38+.34*sin(t+i*5));
+   // Both curls start at the liquid surface. Wind only bends the higher portions.
+   const rimX=x(tall?99:312),rimY=y(tall?1062:719);
+   const mist=c.createLinearGradient(0,rimY,0,rimY-y(158));
+   mist.addColorStop(0,'#fff3d9b0');mist.addColorStop(.53,'#ffefc87a');mist.addColorStop(1,'#fff2d900');
+   c.lineCap='round';c.strokeStyle=mist;c.lineWidth=max(1.05,x(2.6));
+   for(const side of [-1,1]){
+    c.globalAlpha=.78+.16*sin(2*t+side);
+    c.beginPath();
+    for(let i=0;i<=34;i++){
+     const a=i/34,drift=side*8+a*(dx*44+sin(10*a-2*t+side*1.5)*(12+10*a));
+     c.lineTo(rimX+x(drift),rimY-y(158*a));
+    }
+    c.stroke();
+   }
   }else if(name==='skyline'){
    for(let i=0;i<64;i++){
     const a=.45+.43*sin(t*(1.1+rand(i))+i*4.2),x=rand(500+i)*w,y=rand(180+i)*h*.55;
