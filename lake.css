@@ -20,7 +20,7 @@
 .lake-label{position:absolute;inset:37.8% 11.6% 16.2%;color:#422817;text-align:left}
 .lake-label article:not([hidden]){height:100%;display:flex;flex-direction:column;align-items:start;justify-content:center;gap:1.45cqw}
 .lake-label article[hidden]{display:none!important}
-.lake-label small{color:#93451d;font:600 3.05cqw/1.15 var(--mono);letter-spacing:.08em}
+.lake-label small{color:#863f1c;font:600 max(11px,3.05cqw)/1.15 var(--mono);letter-spacing:.08em}
 #notes .lake-label h3{font:750 6.2cqw/1.18 var(--display);letter-spacing:0;margin:0;color:#392218;text-wrap:balance}
 #notes .lake-label p{font:500 3.72cqw/1.45 system-ui,sans-serif;margin:0;color:#513523}
 #notes .lake-label a{font:700 3.95cqw/1.4 system-ui,sans-serif;color:#992c12;text-decoration:underline;text-underline-offset:.22em;cursor:pointer}
@@ -53,7 +53,7 @@
 }
 @media(max-width:370px){
  .lake-slot{width:98%}
- .lake-label small{display:none}
+ #notes .lake-label p{-webkit-line-clamp:1}
 }
 /* Canvas bounds coincide with each printed cover, never the body of a card. */
 #notes .reading-card>.scene-light,#picks .pick-card>.scene-light{position:absolute;top:0;left:0;width:100%;pointer-events:none;z-index:1;border-radius:12px}

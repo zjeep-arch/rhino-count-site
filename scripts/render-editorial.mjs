@@ -16,3 +16,18 @@ if(!re.test(html))throw Error('Missing reading wrapper');
 html=html.replace(re,(_,a,b)=>a+r.reading(d)+b);
 fs.writeFileSync('index.html',html);
 console.log('Editorial sections synchronized.');
+
+// Keep the small, locally served display font in sync with the fixed heading copy.
+// Each unicode-range entry is generated from the subset's cmap.
+const css=fs.readFileSync('assets/letterpress.css','utf8');
+const range=css.match(/font-family:Beijing Brush;[^}]*unicode-range:([^}]+)/)?.[1]||'';
+const glyphs=new Set(Array.from(range.matchAll(/U\+([0-9a-f]+)/gi),m=>parseInt(m[1],16)));
+for(const page of ['index.html','picks/index.html','ai-daily/index.html','notes/index.html']){
+ const markup=fs.readFileSync(page,'utf8').replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi,'');
+ for(const [,level,attrs,body] of markup.matchAll(/<h([12])\b([^>]*)>([\s\S]*?)<\/h\1>/gi)){
+  if(page!=='index.html'&&level==='2'&&!/id="(latestTitle|naEventsTitle)"/.test(attrs))continue;
+  const missing=[...body.replace(/<[^>]*>|\s/g,'')].filter(char=>!glyphs.has(char.codePointAt(0)));
+  if(missing.length)throw Error(page+': add missing heading glyphs to the Ma Shan Zheng subset and unicode-range: '+[...new Set(missing)].join(''));
+ }
+}
+console.log('Fixed headings covered by the display font.');

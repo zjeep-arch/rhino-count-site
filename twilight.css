@@ -1,4 +1,4 @@
-@import url("assets/letterpress.css?v=night44");
+@import url("assets/letterpress.css?v=starlight46");
 /* 北京来信 — night ink, rice paper, vermilion folds */
 :root,html[data-theme]{--bg:#121932;--ink:#fff6e4;--ink-soft:#e9e1da;--muted:#bcc4dd;--accent:#ffd296;--rhino-accent:#ffd296;--rhino-paper:#fff6e4;--rhino-paper-edge:#e9d9bf;--rhino-paper-ink:#292644;--rhino-paper-muted:#69596a;--rhino-rust:#db6546;--rhino-rust-dark:#a83e25;--rhino-pine:#151936;--rhino-pine-soft:#222644;--tw-title:"Kaiti SC","STKaiti","KaiTi","Songti SC","Noto Serif CJK SC",serif;--tw-ease:cubic-bezier(.2,.72,.23,1);--paint:url("assets/letter-window.webp");--watch:url("assets/observatory-panorama.webp");--read:url("assets/books.webp");--air:url("assets/flight-sunset.webp")}
 body.tw-home{background:#10152e}
@@ -348,7 +348,7 @@ body.tw-home #siteHeader{background:#101832f7;box-shadow:inset 0 -1px #f6d29824}
 #notes .reading-heading h2{font-size:clamp(24px,2.35vw,36px);margin:0;letter-spacing:.01em}
 #notes .reading-tools{display:flex;align-items:center;gap:18px}
 #notes #desk-mode{cursor:pointer;border:1px solid #ffd69580;border-radius:24px;color:#ffe4a8;background:#15244eaa;padding:9px 16px;font-size:14px}
-#notes #desk-mode:is(:hover,:focus-visible,[aria-expanded=true]){color:#141a33;background:#ffe0a3}
+#notes #desk-mode:is(:hover,:focus-visible){color:#141a33;background:#ffe0a3}
 #notes .reading-grid{min-width:0;grid-template-columns:repeat(3,minmax(0,1fr))}
 #notes .reading-card{min-width:0;--poster:url("assets/scene-valley.webp")}
 #notes .reading-card:nth-child(2){--poster:url("assets/scene-record.webp")}

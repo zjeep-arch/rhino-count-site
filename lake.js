@@ -8,9 +8,7 @@
  if(!mode||!grid||!grid.children.length)return;
  const cards=[...grid.querySelectorAll('.reading-card')];
  const pages=[],dots=[];
- mode.hidden=false;
- mode.addEventListener('click',()=>{
-  const open=stage.hidden;
+ function showDesk(open){
   if(open&&!pages.length){
    cards.forEach((card,i)=>{
     const article=document.createElement('article'),meta=document.createElement('small');
@@ -28,7 +26,11 @@
   stage.hidden=!open;grid.hidden=open;
   mode.textContent=open?'卡片模式':'软盘模式';
   mode.setAttribute('aria-expanded',String(open));
- });
+ }
+ // Progressive enhancement: leave the pre-rendered links intact without JavaScript.
+ showDesk(true);
+ mode.hidden=false;
+ mode.addEventListener('click',()=>showDesk(stage.hidden));
  const ctx=display.querySelector('canvas').getContext('2d');
  const still=()=>document.body.classList.contains('tw-paused')||matchMedia('(prefers-reduced-motion: reduce)').matches;
  let index=0, drag, flip, suppress=0;
@@ -72,6 +74,7 @@
   const to=(i+pages.length)%pages.length;
   const focus=pages[index].contains(document.activeElement);
   const direction=i<index?-1:1;
+  if(to!==index&&!still())stage.dispatchEvent(new Event('diskchange'));
   index=to;
   pages.forEach((page,n)=>{page.hidden=n!==index;dots[n].setAttribute('aria-current',String(n===index))});
   display.querySelector('b').textContent=String(index+1).padStart(2,'0')+' / '+String(pages.length).padStart(2,'0');
