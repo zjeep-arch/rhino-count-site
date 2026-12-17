@@ -48,9 +48,9 @@
     if(n.category)return n.category;
     if(n.cat!=='观察'&&n.cat)return n.cat;
     if(n.href==='notes/what-pku-didnt-teach-me.html')return '随笔';
-    if(/房价|房地产|万科|保利|通胀|货币|美联储|降息|汇率|宏观/.test(n.title))return '宏观';
-    if(/造船|船舶|航运|电力|汽车|机器人|能源|光伏|航空|制造|电池/.test(n.title))return '产业';
-    if(/(?:^|[^a-z])ai(?:$|[^a-z])|Agent|大模型|人工智能|密码|算法|GPT|Claude|英伟达|OpenAI|CharacterAI|AI安全|模型|DeepSeek|智能体|算力|Manus|Anthropic/i.test(n.title+' '+n.href))return 'AI';
+    if(/房价|房地产|万科|保利|通胀|货币|美联储|降息|汇率|宏观|股市|楼市|纳斯达克|财富中心|停火|伊朗|中东|限制人口|民主党|停战|国债|加息/.test(n.title))return '宏观';
+    if(/造船|船舶|航运|电力|汽车|电动车|比亚迪|宇树|机器人|台积电|内存|数据中心|寒武纪|能源|光伏|航空|制造|电池/.test(n.title))return '产业';
+    if(/(?:^|[^a-z])ai(?:$|[^a-z])|Agent|大模型|人工智能|密码|算法|GPT|Claude|英伟达|OpenAI|CharacterAI|AI安全|模型|DeepSeek|智能体|算力|Manus|Anthropic|Codex|Kimi|Llama|Qwen|千问|智谱|Cursor|Cognition|Nscale/i.test(n.title+' '+n.href))return 'AI';
     return '科技商业';
   };
   function notes(d){
