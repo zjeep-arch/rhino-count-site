@@ -352,7 +352,7 @@ body.tw-home #siteHeader{background:#101832f7;box-shadow:inset 0 -1px #f6d29824}
 #notes .reading-grid{min-width:0;grid-template-columns:repeat(3,minmax(0,1fr))}
 #notes .reading-card{min-width:0;--poster:url("assets/scene-valley.webp")}
 #notes .reading-card:nth-child(2){--poster:url("assets/scene-record.webp")}
-#notes .reading-card:nth-child(3){--poster:url("assets/scene-light.webp")}
+#notes .reading-card:nth-child(3){--poster:url("assets/scene-rhino.webp")}
 #notes .reading-card[href*="中国造船"]{--poster:url("assets/scene-shipyard.webp")}
 #notes .reading-card[href*="密码保质期"]{--poster:url("assets/scene-lock.webp")}
 #notes .reading-card[href*="CharacterAI"]{--poster:url("assets/scene-auction.webp")}
@@ -360,6 +360,9 @@ body.tw-home #siteHeader{background:#101832f7;box-shadow:inset 0 -1px #f6d29824}
 #notes .reading-card .reading-meta{font-size:12px;letter-spacing:.025em;background:#101733e0;color:#ffe2ac;border-radius:6px}
 #notes .lake-label p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
 #notes .lake-label h3{font-size:5.55cqw}
+@media(min-width:701px){
+ #notes .reading-card h3{min-height:3em;margin-block:0}
+}
 .keep-number{white-space:nowrap;word-break:keep-all}
 @media(max-width:700px){
  #notes .reading-grid{grid-template-columns:1fr}

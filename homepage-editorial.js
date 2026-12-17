@@ -41,13 +41,16 @@
   }
 
   // Order by publication day, never by the manually assigned issue number.
-  const day=n=>n.href.match(/\d{4}-\d{2}-\d{2}/)?.[0]||n.date?.slice(0,10)||'';
+  // Legacy slugs without a day in the URL. Use the datePublished in their original HTML.
+  const earlyNotes=new Set(['prompt-is-the-skill','how-to-learn-new-tech','deleted-47-tools','agent-coding-three-months','agent-is-operating-system'].map(slug=>'notes/'+slug+'.html'));
+  const day=n=>n.href.match(/\d{4}-\d{2}-\d{2}/)?.[0]||n.date?.slice(0,10)||(earlyNotes.has(n.href)?'2026-06-03':'');
   const category=n=>{
     if(n.category)return n.category;
     if(n.cat!=='观察'&&n.cat)return n.cat;
+    if(n.href==='notes/what-pku-didnt-teach-me.html')return '随笔';
     if(/房价|房地产|万科|保利|通胀|货币|美联储|降息|汇率|宏观/.test(n.title))return '宏观';
     if(/造船|船舶|航运|电力|汽车|机器人|能源|光伏|航空|制造|电池/.test(n.title))return '产业';
-    if(/AI|Agent|大模型|人工智能|密码|算法|GPT|Claude|英伟达|OpenAI|模型|DeepSeek|智能体|算力|Manus|Anthropic/i.test(n.title+' '+n.href))return 'AI';
+    if(/(?:^|[^a-z])ai(?:$|[^a-z])|Agent|大模型|人工智能|密码|算法|GPT|Claude|英伟达|OpenAI|CharacterAI|AI安全|模型|DeepSeek|智能体|算力|Manus|Anthropic/i.test(n.title+' '+n.href))return 'AI';
     return '科技商业';
   };
   function notes(d){
