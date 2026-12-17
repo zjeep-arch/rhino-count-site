@@ -262,6 +262,8 @@
   }
  }
  for(const [selector,name] of Object.entries(stages))addScene(q(selector),name);
+ const night=scenes.find(s=>s.name==='skyline');
+ if(night)q('.lake')?.addEventListener('diskchange',()=>{if(!paused)night.burst=elapsed});
  for(const el of document.querySelectorAll('#builds .lab-cover')){
   addScene(el,'lab-'+el.dataset.initial);
   const plate=scenes.find(s=>s.el===el);
@@ -579,58 +581,67 @@
     c.stroke();
    }
   }else if(name==='skyline'){
-   // Draw the asterism in its own clear strip above the reading covers.
-   const narrow=w<=800,span=narrow?min(w*.55,302):min(w*.32,560);
-   const ox=(narrow?.495:.49)*w-span*.5+dx*10,oy=(narrow?30:h*.19)+dy*6;
-   const rise=min(span*.32,narrow?56:h*.47);
-   const stars=[[0,.36,1.8],[.16,.08,1.32],[.32,.18,1.7],[.48,.46,1.38],[.575,.95,1.53],[.855,.83,1.22],[1,.16,1.95]];
-   const nodes=stars.map(([x,y,r])=>[ox+span*x,oy+rise*y,r*(narrow?.82:1)]);
-   const distance=(x,y)=>Math.hypot(px-x,py-y);
-   const pulse=age<1.85?sin(age/1.85*PI):0;
-   const phase=age<1.85?age/1.85:fract(t/10);
-   const strength=.38+E*.22+pulse*.39;
-   for(let i=0;i<(narrow?35:90);i++){
-    const x=rand(412+i*7)*w,y=rand(77+i*4)*h*.84;
-    const r=.34+rand(i)*.62,a=.48+.33*sin(t*(.6+rand(i))+i*4.2);
-    dot(x,y,r,i%3?'#f8f5df':'#b6e6ff',a);
-    if(i%11===0)glow(x,y,4,'#c0daff',.32*a);
+   // Seven irregular points of light. Small flecks of pigment suggest the
+   // path through the Milky Way, with open sky between the stars.
+   const compact=w<=800, span=compact?min(w*.68,305):min(w*.303,455);
+   const size=compact?.83:min(1.12,w/1120+.12);
+   const ox=w*.5-span*.5+dx*5,oy=(compact?24:min(h*.175,55))+dy*3;
+   const rise=compact?min(63,span*.28):min(span*.233,h*.4);
+   const group=[[0,.49,1.03],[.175,.09,.72],[.34,.17,.96],[.526,.53,.73],[.636,.985,.94],[.895,.73,.7],[1,.055,1.15]];
+   const points=group.map(([x,y,k])=>[ox+x*span,oy+y*rise,k]);
+   const alive=age<2.35, trail=alive?age/2.35:fract(t/16);
+   const hot=alive?sin(PI*trail):0;
+   const color=['#ffd080','#a5ddff','#ffe096','#b1d8ff','#ffbe79','#c7e7ff','#ffdb97'];
+   // Pinpricks of light, softly tinted by the sky. No drawn outlines.
+   for(let i=0;i<(compact?23:58);i++){
+    const a=.33+.27*sin(t*(.68+rand(i))+i*4.2);
+    dot(rand(412+i*7)*w,rand(77+i*4)*h*.72,.35+.43*rand(i),i%3?'#fff4cb':'#baddff',a);
    }
-   // Handle and bowl. Each segment fades to the halo before reaching its core.
-   c.lineCap='round';
    for(let i=0;i<7;i++){
-    const [ax,ay]=nodes[i],[bx,by]=nodes[i===6?3:i+1];
-    const g=c.createLinearGradient(ax,ay,bx,by);
-    g.addColorStop(0,'#fff0bd00');g.addColorStop(.13,'#ffecbe');g.addColorStop(.6,'#d5eaff');g.addColorStop(.87,'#ffedca');g.addColorStop(1,'#ffeec100');
-    c.strokeStyle=g;c.lineWidth=narrow?.8:.94;c.globalAlpha=strength;
-    c.beginPath();c.moveTo(ax,ay);c.lineTo(bx,by);c.stroke();
-    const f=phase*7-i;
-    if(f>0&&f<1){
-     const x=ax+(bx-ax)*f,y=ay+(by-ay)*f;
-     glow(x,y,8,'#f6d18e',.52*sin(PI*f));dot(x,y,1.12,'#fff5cb',.88*sin(PI*f));
+    const [ax,ay]=points[i],[bx,by]=points[i===6?3:i+1];
+    const len=Math.hypot(bx-ax,by-ay),bend=len*(i===6?.078:-.082);
+    const count=Math.ceil(len/2.8);
+    for(let j=1;j<count;j++){
+     const seed=180*i+j,u=(j+rand(seed)*.75)/count;
+     const v=sin(u*PI),scatter=rand(seed+631)-.5;
+     const d=v*bend+scatter*(2+rand(seed+733)*9)*size;
+     const sx=ax+(bx-ax)*u+(ay-by)/len*d;
+     const sy=ay+(by-ay)*u+(bx-ax)/len*d;
+     const lit=max(0,1-Math.abs(trail*7-i-u)*1.4);
+     const a=.12+.27*rand(seed+118)+lit*(.2+.5*hot);
+     dot(sx,sy,size*(.32+.65*rand(seed+9)),j%3?'#ffe5af':'#c6deff',a*(.82+.18*sin(t+seed)));
     }
    }
-   nodes.forEach(([x,y,r],i)=>{
-    const near=E*clamp(1-distance(x,y)/max(70,span*.42));
-    const light=.77+.14*sin(t*1.9+i*3)+near*.42+pulse*.3;
-    const size=r*(1+near*.49+.09*cos(t*2+i)+.23*pulse);
-    glow(x,y,size*8,i%2?'#82b9fe':'#fbc076',light*.38);
-    glow(x,y,size*3.2,'#fff4cf',light*.7);
-    c.save();c.translate(x,y);c.rotate(.24);c.beginPath();
-    for(let j=0;j<8;j++){
-     const d=size*(j%2?.56:3.55),angle=j*PI/4;
-     c.lineTo(cos(angle)*d,sin(angle)*d*1.19);
-    }
-    c.fillStyle=i%2?'#e1f5ff':'#fff0bf';c.globalAlpha=clamp(light);c.fill();c.restore();
-    dot(x,y,size*.8,'#ffffff',1);
-    if(near>.15||pulse>.05){
-     c.beginPath();c.arc(x,y,size*(4+2*pulse),0,2*PI);
-     c.lineWidth=.75;c.strokeStyle='#fff0bd';c.globalAlpha=.48*max(near,pulse);c.stroke();
+   points.forEach(([x,y,k],i)=>{
+    const near=E*clamp(1-Math.hypot(x-px,y-py)/max(52,span*.28));
+    const flare=max(0,1-Math.abs(i-trail*7)*1.25)*(.32+hot);
+    const breath=.5+.5*sin(1.38*t+5.72*i);
+    const r=k*size*(5.6+1.55*breath+3*near+3.9*flare);
+    const tint=color[i],warm=!(i%2);
+    glow(x,y,r*4.5,tint,.09+.075*breath+.13*near);
+    glow(x,y,r*1.9,tint,.44+.16*breath+.12*flare);
+    glow(x,y,r*.68,'#fff6d4',.93);
+    c.save();c.translate(x,y);c.rotate((rand(i+115)-.5)*.64);
+    c.globalAlpha=.91;c.fillStyle=warm?'#fff6cc':'#f0faff';
+    // Taper each arm with a separate brush curve rather than a perfect cross.
+    c.beginPath();c.moveTo(-.06*r,-1.18*r);
+    c.quadraticCurveTo(.09*r,-.13*r,.89*r,-.045*r);
+    c.quadraticCurveTo(.13*r,.06*r,.035*r,1.09*r);
+    c.quadraticCurveTo(-.1*r,.19*r,-.78*r,.08*r);
+    c.quadraticCurveTo(-.12*r,-.05*r,-.06*r,-1.18*r);
+    c.fill();c.restore();
+    dot(x,y,r*.19,'#ffffef',1);
+    for(let j=0;j<11;j++){
+     const id=i*29+j,theta=rand(id+94)*PI*2;
+     const dist=(.8+rand(id+47)*2.6)*(5+near*3+flare*4)*size;
+     const a=(.46+.36*sin(id+t*1.8))*(.65+flare*.45);
+     dot(x+cos(theta)*dist,y+sin(theta)*dist,.39+.49*rand(id+72),tint,a);
     }
    });
-   const u=fract((t+2)/11)*8;
+   const u=fract((t+2)/15)*10;
    if(u<1){
     const X=w*.84-u*min(w*.26,320),Y=9+u*min(h*.47,110);
-    beam(X,Y,88,1.1,-.36,.72*sin(u*PI));glow(X,Y,5,'#ffecd5',sin(u*PI));
+    beam(X,Y,76,1.2,-.36,.62*sin(u*PI));glow(X,Y,5,'#ffdb9e',sin(u*PI));
    }
   }else if(name==='shelf'||name==='music'){
    for(let i=0;i<5;i++)beam(w*(.76+i*.039),-h*.58,h*2.45,(i%2?18:58),2.16-dx*.54+.09*sin(.68*t),.29+.08*sin(i+t));
