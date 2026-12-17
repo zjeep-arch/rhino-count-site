@@ -6,6 +6,15 @@
  --letter-text:Lora,"Songti SC","Noto Serif SC","Source Han Serif SC","STSong","SimSun",serif;
  --letter-title:Lora,"Beijing Brush","Kaiti SC",STKaiti,KaiTi,"Songti SC",serif;
 }
-body:not(.tw-home,.tw-journal,.tw-shelf,.tw-morning),body:not([class*="tw-"]) :is(h1,h2,h3,article,article p,article li,.article-header,.related-notes){font-family:var(--letter-text)!important}
+
+/* Display, text, metadata. Latin/CJK fallbacks belong to the same role. */
+:root,html[data-theme]{
+ --letter-meta:ui-monospace,"SFMono-Regular",Consolas,"Liberation Mono","PingFang SC",monospace;
+ --sans:var(--letter-text);--serif:var(--letter-text);--display:var(--letter-text);
+ --mono:var(--letter-meta);--lab-mono:var(--letter-meta);
+}
+html body,html body :is(header,main,footer,section,article,aside,div,span,strong,small,em,a,button,h3,h4,h5,h6,p,li,b,blockquote,td,th,summary,nav,input,textarea){font-family:var(--letter-text)!important}
+html body :is(h1,h2,h1 *,h2 *),body.tw-home :is(#notes,#hero-section,#profile,#picks,#daily,#builds,#contact) :is(h1,h2,h1 *,h2 *){font-family:var(--letter-title)!important}
+html body :is(code,pre,kbd,time,.label,.cat,.tag,.date,.eyebrow,.art-meta,.time-pill,.pick-type,.pick-meta,.note-item-num,.note-item-cat,.daily-kicker,.daily-latest-label,.lab-tag,.lab-no,.lab-doi,.lab-chips li,.manifesto-kicker,.manifesto-note-index,.instrument-number,.reading-meta,.tw-label,.pf-intro li,.pf-number,.lake-label small,.lake-glass b,.follows-label,.pick-reason-label,.meta,.article-meta){font-family:var(--letter-meta)!important;letter-spacing:.03em!important;font-variant-numeric:tabular-nums}
 body:not([class*="tw-"]) :is(h1,h2){line-height:1.45;letter-spacing:.01em}
 body:not([class*="tw-"]) :is(a,button):focus-visible{outline:2px solid #be662f;outline-offset:3px}

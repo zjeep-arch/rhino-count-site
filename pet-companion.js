@@ -227,7 +227,25 @@
     clickTimer = window.setTimeout(doClick, 140);
   });
 
+  // Anchor the draggable companion to the reserved navigation slot by default.
+  const seat=document.getElementById('petSeat');
+  function dock(){
+    if(!seat||userMovedPet)return;
+    const box=seat.getBoundingClientRect();
+    pet.style.setProperty('--dock-right', (document.documentElement.clientWidth-box.right)+'px');
+    pet.style.setProperty('--dock-top', box.top+'px');
+    pet.classList.add('top-dock');
+  }
+  if(seat){
+    dock();
+    if(window.ResizeObserver){
+      const observer=new ResizeObserver(dock);
+      [seat,seat.parentElement,seat.closest('header')].forEach(el=>observer.observe(el));
+    }
+    document.fonts.ready.then(dock);
+  }
   function keepOnScreen(){
+    dock();
     if(!userMovedPet)return;
     setPetPosition(parseFloat(pet.style.left),parseFloat(pet.style.top));
   }

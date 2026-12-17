@@ -7,8 +7,12 @@
   const identities = data => identityKeys.map(k => data.profile.cells.find(c => c.k === k)).filter(Boolean);
   function profile(data) {
     const items = identities(data);
-    return `<div class="pf-stage" aria-label="Profile · 犀牛伯爵的八个侧面">
+    return `<div class="pf-stage" aria-label="犀牛伯爵的八个侧面">
       <div class="pf-room" aria-hidden="true"></div>
+      <div class="pf-intro"><h2>你好，我是犀牛伯爵。</h2>
+        <p>我在 AI 行业做产品市场，也写下对模型、智能体和科技商业的观察。</p>
+        <ul><li>北大校友</li><li>AI 从业者</li><li>内容创作者</li></ul>
+      </div>
       <div class="pf-files" id="identity-files" inert>
       ${items.map((c,i)=>{
         const href=c.href;

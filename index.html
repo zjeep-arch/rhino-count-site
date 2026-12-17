@@ -52,16 +52,7 @@
   </script>
   <link rel="alternate" type="application/rss+xml" title="RHINO COUNT RSS" href="https://rhinocount.cn/rss.xml">
 
-  <!-- 字体升级：Cormorant Garamond + 思源宋 + Schibsted Grotesk（jsDelivr fontsource，国内可达；异步加载不阻塞） -->
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-  <link rel="stylesheet" media="print" onload="this.media='all'" href="https://cdn.jsdelivr.net/npm/@fontsource/cormorant-garamond@5/500.css">
-  <link rel="stylesheet" media="print" onload="this.media='all'" href="https://cdn.jsdelivr.net/npm/@fontsource/cormorant-garamond@5/500-italic.css">
-  <link rel="stylesheet" media="print" onload="this.media='all'" href="https://cdn.jsdelivr.net/npm/@fontsource/cormorant-garamond@5/600.css">
-  <link rel="stylesheet" media="print" onload="this.media='all'" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-sc@5/500.css">
-  <link rel="stylesheet" media="print" onload="this.media='all'" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-sc@5/700.css">
-  <link rel="stylesheet" media="print" onload="this.media='all'" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-sc@5/900.css">
-  <link rel="stylesheet" media="print" onload="this.media='all'" href="https://cdn.jsdelivr.net/npm/@fontsource/schibsted-grotesk@5/500.css">
-  <link rel="stylesheet" media="print" onload="this.media='all'" href="https://cdn.jsdelivr.net/npm/@fontsource/schibsted-grotesk@5/700.css">
 
   <style>
     /* =========================================================
@@ -5967,7 +5958,7 @@
 <link rel="stylesheet" href="mobile-experience.css?v=20261028b">
 <link rel="stylesheet" href="site-interactions.css?v=20261028e">
   <link rel="stylesheet" href="homepage-grid.css?v=20261029a">
-<link rel="stylesheet" href="twilight.css?v=astral43">
+<link rel="stylesheet" href="twilight.css?v=night44">
 <link rel="stylesheet" href="lake.css?v=2">
 </head>
 <body class="tw-home">
@@ -5987,12 +5978,16 @@
         <span class="badge" data-bind="badge">EST · BJ</span>
       </a>
       <nav class="nav-links" id="navLinks" aria-label="主导航">
-        <a href="#profile">ABOUT</a>
-        <a href="#signals-reading">SIGNALS</a>
-        <a href="#picks">PICKS</a>
-        <a href="#builds">BUILDS</a><a href="#daily">日报</a>
+        <a href="#profile">关于我</a>
+        <a href="#signals-reading">观察</a>
+        <a href="#picks">精选</a>
+        <a href="#builds">作品</a><a href="#daily">日报</a>
       </nav>
       <div class="nav-actions">
+        <button id="backToTop" class="back-to-top" aria-label="回到顶部">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 15l-6-6-6 6"></path></svg>
+  </button>
+        <span id="petSeat" aria-hidden="true"></span>
         <a class="btn ghost" id="headerCta" href="https://www.xiaohongshu.com/user/profile/60572004000000000101ce41" target="_blank" rel="noopener">小红书 →</a>
         <button id="menuBtn" class="icon-btn menu-btn" aria-label="菜单" aria-expanded="false">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
@@ -6000,10 +5995,10 @@
       </div>
     </div>
     <div id="mobilePanel" class="mobile-panel" aria-hidden="true">
-      <a href="#profile">ABOUT</a>
-      <a href="#signals-reading">SIGNALS</a>
-      <a href="#picks">PICKS</a>
-      <a href="#builds">BUILDS</a><a href="#daily">日报</a>
+      <a href="#profile">关于我</a>
+      <a href="#signals-reading">观察</a>
+      <a href="#picks">精选</a>
+      <a href="#builds">作品</a><a href="#daily">日报</a>
       <a href="https://www.xiaohongshu.com/user/profile/60572004000000000101ce41" target="_blank" rel="noopener">小红书 →</a>
     </div>
   </header>
@@ -6035,8 +6030,12 @@
   <div class="container tw-bottom"><a href="#profile">向下探索 <span aria-hidden="true">↓</span></a><button type="button" id="tw-play" aria-pressed="false">Ⅱ　暂停动效</button></div>
 </section>
     <section id="profile" class="gc">
-<div class="pf-stage" aria-label="Profile · 犀牛伯爵的八个侧面">
+<div class="pf-stage" aria-label="犀牛伯爵的八个侧面">
       <div class="pf-room" aria-hidden="true"></div>
+      <div class="pf-intro"><h2>你好，我是犀牛伯爵。</h2>
+        <p>我在 AI 行业做产品市场，也写下对模型、智能体和科技商业的观察。</p>
+        <ul><li>北大校友</li><li>AI 从业者</li><li>内容创作者</li></ul>
+      </div>
       <div class="pf-files" id="identity-files" inert>
       <button class="pf-file" type="button" aria-expanded="false" data-profile-file="0" style="--col:0;--row:0;--mobile-col:0;--mobile-row:0;--i:0;--tone:#4b7466;--angle:-3deg" aria-label="主理人：犀牛伯爵"><span class="pf-paper" aria-hidden="true"><span class="pf-number">01</span></span><span class="pf-front"><b>主理人</b><span>犀牛伯爵</span></span></button><button class="pf-file" type="button" aria-expanded="false" data-profile-file="1" style="--col:1;--row:0;--mobile-col:1;--mobile-row:0;--i:1;--tone:#66776f;--angle:2deg" aria-label="学历：北京大学 · 本科"><span class="pf-paper" aria-hidden="true"><span class="pf-number">02</span></span><span class="pf-front"><b>学历</b><span>北京大学 · 本科</span></span></button><button class="pf-file" type="button" aria-expanded="false" data-profile-file="2" style="--col:2;--row:0;--mobile-col:0;--mobile-row:1;--i:2;--tone:#a98754;--angle:-2deg" aria-label="勋章：高考数学 · 满分"><span class="pf-paper" aria-hidden="true"><span class="pf-number">03</span></span><span class="pf-front"><b>勋章</b><span>高考数学 · 满分</span></span></button><button class="pf-file" type="button" aria-expanded="false" data-profile-file="3" style="--col:3;--row:0;--mobile-col:1;--mobile-row:1;--i:3;--tone:#9b5f4c;--angle:3deg" aria-label="履历：AI 大厂从业者"><span class="pf-paper" aria-hidden="true"><span class="pf-number">04</span></span><span class="pf-front"><b>履历</b><span>AI 大厂从业者</span></span></button><button class="pf-file" type="button" aria-expanded="false" data-profile-file="4" style="--col:0;--row:1;--mobile-col:0;--mobile-row:2;--i:4;--tone:#647d76;--angle:2deg" aria-label="关注：AI / Models / Agents / Business"><span class="pf-paper" aria-hidden="true"><span class="pf-number">05</span></span><span class="pf-front"><b>关注</b><span>AI / Models / Agents / Business</span></span></button><button class="pf-file" type="button" aria-expanded="false" data-profile-file="5" style="--col:1;--row:1;--mobile-col:1;--mobile-row:2;--i:5;--tone:#866d5a;--angle:-3deg" aria-label="能力：Content × Product × Marketing"><span class="pf-paper" aria-hidden="true"><span class="pf-number">06</span></span><span class="pf-front"><b>能力</b><span>Content × Product × Marketing</span></span></button><a class="pf-file" href="notes/why-rhino-count.html" data-profile-file="6" style="--col:2;--row:1;--mobile-col:0;--mobile-row:3;--i:6;--tone:#737665;--angle:3deg" aria-label="坐标：一头恋爱的犀牛，一位远征的伯爵"><span class="pf-paper" aria-hidden="true"><span class="pf-number">07</span></span><span class="pf-front"><b>坐标</b><span>一头恋爱的犀牛，一位远征的伯爵</span></span></a><a class="pf-file" href="https://www.xiaohongshu.com/user/profile/60572004000000000101ce41" data-profile-file="7" style="--col:3;--row:1;--mobile-col:1;--mobile-row:3;--i:7;--tone:#aa7055;--angle:-2deg" aria-label="频道：小红书 · 1147661654"><span class="pf-paper" aria-hidden="true"><span class="pf-number">08</span></span><span class="pf-front"><b>频道</b><span>小红书 · 1147661654 ↗</span></span></a>
       </div>
@@ -6047,159 +6046,108 @@
     </div>
 </section>
     <section id="notes" class="jin">
-<section class="works-section" id="works"><header class="section-heading"><div><p class="section-code">FILE 02 · SIGNALS · 犀牛观察</p><h2>在喧嚣里，慢慢记。</h2></div><p>每一篇笔记都是一次小型田野调查：关于模型、关于人、关于我们如何被这个时代重新塑形。</p></header><aside class="workbench-index" aria-label="观察主题索引"><div class="workbench-index-heading"><span>SIGNALS INDEX</span><p>长期跟踪的主题清单</p></div><div class="workbench-tool-list"><span><i>01</i>AI / Models</span><span><i>02</i>Agents 与工作流</span><span><i>03</i>Token Economics</span><span><i>04</i>机器人与具身</span><span><i>05</i>能源与算力</span><span><i>06</i>产品与商业</span><span><i>07</i>创作者经济</span><span><i>08</i>人的重新塑形</span><span><i>09</i>长期主义</span><span><i>10</i>反脆弱</span><span><i>11</i>独立思考</span></div><small>TOPICS CHANGE. THE CURIOSITY STAYS.</small></aside><div class="project-console" id="project-console"><div class="console-top" aria-hidden="true"><span>SIGNALS ARCHIVE CONSOLE</span></div><div class="project-grid">
-            <a class="project-card" href="notes/why-rhino-count.html">
-              <div class="project-plate"><span class="project-light"></span><strong>01</strong></div>
-              <div class="project-image"><img src="assets/ref/jin_works_gallery.jpg" alt="为什么是犀牛伯爵 页面预览" loading="lazy" decoding="async"></div>
-              <div class="project-copy"><h3 title="为什么是犀牛伯爵">为什么是犀牛伯爵</h3><span class="project-label">MANIFESTO</span><p>名字来自两部作品：恋爱的犀牛教我不计成败地热爱，基督山伯爵教我不动声色地等待。</p><div class="project-status"><span class="access-light access-open" aria-hidden="true"></span><strong>OPEN</strong></div><small>宣言 · N°∞ · 阅读 5 分钟</small><span class="project-launch">READ <span aria-hidden="true">↗</span></span></div>
-            </a>
-            <a class="project-card" href="notes/2026-10-25-musk-watt-currency.html">
-              <div class="project-plate"><span class="project-light"></span><strong>02</strong></div>
-              <div class="project-image"><img src="assets/bitcoin-miner-to-ai.jpg" alt="马斯克说，以后的钱要按瓦特算 页面预览" loading="lazy" decoding="async"></div>
-              <div class="project-copy"><h3 title="马斯克说，以后的钱要按瓦特算">马斯克说，以后的钱要按瓦特算</h3><span class="project-label">ESSAY</span><p>货币将按瓦特、吨位等物理量计价。判断：信用印得出钞票，印不出瓦特。</p><div class="project-status"><span class="access-light access-open" aria-hidden="true"></span><strong>OPEN</strong></div><small>观察 · N°141 · 阅读 5 分钟</small><span class="project-launch">READ <span aria-hidden="true">↗</span></span></div>
-            </a>
-            <a class="project-card" href="notes/2026-10-24-zhiyuan-jiangtan.html">
-              <div class="project-plate"><span class="project-light"></span><strong>03</strong></div>
-              <div class="project-image"><img src="assets/img-talent-flow.jpg" alt="智元的机器人，已经在武汉夜市上班了 页面预览" loading="lazy" decoding="async"></div>
-              <div class="project-copy"><h3>智元的机器人，已经在武汉夜市上班了</h3><span class="project-label">ESSAY</span><p>夜市连续卖零食 18 天，827 单。判断：出货量是入场券，工时才是验真器。</p><div class="project-status"><span class="access-light access-open" aria-hidden="true"></span><strong>OPEN</strong></div><small>观察 · N°140 · 阅读 5 分钟</small><span class="project-launch">READ <span aria-hidden="true">↗</span></span></div>
-            </a></div><div class="console-footer" aria-label="作品档案统计"><strong>PROJECT ARCHIVE</strong><span>07<!-- --> RECORDS</span><span>05<!-- --> OPEN</span><span>02<!-- --> PRIVATE</span><span>BUILT WITH AI CODING</span></div></div></section>
-<div class="container">
-  <div id="reading-desk" class="lake" role="group" aria-roledescription="轮播" aria-label="观察档案，左右滑动或用方向键换盘" tabindex="0">
+<div id="signals-reading"><div class="container editorial-reading">
+      <div class="reading-heading"><h2>最新观察 · AI 与产业</h2>
+        <div class="reading-tools"><button id="desk-mode" type="button" aria-controls="reading-desk" aria-expanded="false" hidden>软盘模式</button>
+          <a class="editorial-textlink" href="notes/">全部观察 ↗</a></div></div>
+      <div class="reading-grid"><a class="reading-card" href="notes/2026-12-16-中国造船.html">
+        <span class="reading-meta">产业 · <time datetime="2026-12-16">2026-12-16</time></span>
+        <h3>中国造船赢了韩国，真正的对手是<span class="keep-number">2028年</span></h3><p>中国拿走全球八成新船订单，日本新接订单份额降至1.57%，韩国退守大型液化天然气船。订单排到2030年，2028年交付高峰会检验这轮造船繁荣的成色。判断：全球造船的产能和定价权已经集中到中国，蛛网周期的交付高峰正在推向2028年。</p><span class="reading-link">阅读全文 ↗</span>
+      </a><a class="reading-card" href="notes/2026-12-04-密码保质期.html">
+        <span class="reading-meta">AI · <time datetime="2026-12-04">2026-12-04</time></span>
+        <h3>AI 没有破解密码，它把密码的保质期改短了</h3><p>12月2日，美国国家安全局要求国家安全系统立即加速换密码，八家科技巨头联名背书。Cloudflare 的 CEO 半夜在 X 上说，默认所有用 RSA 或椭圆曲线加密的东西都受影响。比特币一天跌近 9%，网络安全股一天涨出 1000 多亿美元市值。判断：AI 没有破解密码，它把密码的保质期改短了，今天收走的密文，明天可能就被解开。</p><span class="reading-link">阅读全文 ↗</span>
+      </a><a class="reading-card" href="notes/2026-12-01-CharacterAI拍卖.html">
+        <span class="reading-meta">AI · <time datetime="2026-12-01">2026-12-01</time></span>
+        <h3><span class="keep-number">2100</span> 万人的对话，法庭上只值 <span class="keep-number">5</span> 毛钱</h3><p>Character.AI 今晚 11 点开拍，2100 万美国用户的聊天记录连同网站和模型一起上拍，唯一公开出价 1000 万美元。两年前，谷歌花 27 亿美元买走了这家公司的创始人和技术，迪士尼出 2000 万美元只买授权不要数据，今晚要卖的对话底价只有 1000 万美元。判断：你跟 AI 说过的话，今天在法庭上只值 5 毛钱。</p><span class="reading-link">阅读全文 ↗</span>
+      </a></div>
+  <div id="reading-desk" class="lake" hidden role="group" aria-roledescription="轮播" aria-label="最新观察，左右滑动或用方向键换盘" tabindex="0">
     <div class="lake-pc" aria-hidden="true">
       <img src="assets/lake-computer.webp" width="925" height="887" loading="lazy" draggable="false" alt="">
       <div class="lake-glass">
         <canvas width="144" height="88"></canvas>
-        <span>RHINO · <b>01 / 08</b></span>
+        <span><b>01 / 03</b></span>
       </div>
     </div>
     <div class="lake-slot">
       <div class="lake-disk">
         <img src="assets/lake-disk.webp" width="842" height="836" alt="" loading="lazy" draggable="false">
         <div class="lake-label" aria-live="polite" aria-atomic="true">
-          <article data-file="宣言 · N°∞">
-            <small>宣言 · N°∞</small><h3>为什么是犀牛伯爵</h3><p>名字来自两部作品：恋爱的犀牛教我不计成败地热爱，基督山伯爵教我不动声色地等待。</p>
-            <a href="notes/why-rhino-count.html">阅读全文 <span aria-hidden="true">↗</span></a>
-          </article>
-          <article data-file="观察 · N°141" hidden>
-            <small>观察 · N°141</small><h3>马斯克说，以后的钱要按瓦特算</h3><p>货币将按瓦特、吨位等物理量计价。判断：信用印得出钞票，印不出瓦特。</p>
-            <a href="notes/2026-10-25-musk-watt-currency.html">阅读全文 <span aria-hidden="true">↗</span></a>
-          </article>
-          <article data-file="观察 · N°140" hidden>
-            <small>观察 · N°140</small><h3>智元的机器人，已经在武汉夜市上班了</h3><p>远征 A3 Ultra 夜市卖零食 18 天，827 单。出货量是入场券，工时才是验真器。</p>
-            <a href="notes/2026-10-24-zhiyuan-jiangtan.html">阅读全文 <span aria-hidden="true">↗</span></a>
-          </article>
-          <article data-file="观察 · N°139" hidden>
-            <small>观察 · N°139</small><h3>黄仁勋说，AI 卡在了水管工手里</h3><p>AI 的瓶颈不是芯片，是水管工和电工。算力基建的最后一公里决定落地速度。</p>
-            <a href="notes/2026-10-23-huangrenxun-shuigong.html">阅读全文 <span aria-hidden="true">↗</span></a>
-          </article>
-          <article data-file="观察 · N°138" hidden>
-            <small>观察 · N°138</small><h3>AI 一周挖出藏了 14 年的漏洞</h3><p>藏在 PHP 核心十几年的两个 9.2 分漏洞被 AI 一周挖出。安全攻防进入 AI 节奏。</p>
-            <a href="notes/2026-10-22-php2shell-ai.html">阅读全文 <span aria-hidden="true">↗</span></a>
-          </article>
-          <article data-file="观察 · N°137" hidden>
-            <small>观察 · N°137</small><h3>万科还在水里，保利已经上岸了</h3><p>9 月 70 城房价发布，一线二手连涨 7 个月。分化时代，判断比数据更重要。</p>
-            <a href="notes/2026-10-21-fangjia-fenceng.html">阅读全文 <span aria-hidden="true">↗</span></a>
-          </article>
-          <article data-file="观察 · N°136" hidden>
-            <small>观察 · N°136</small><h3>27 亿美元的技术只卖 2,000 万</h3><p>Character.AI 破产清算，迪士尼只付 2,000 万。技术估值回到现金流。</p>
-            <a href="notes/2026-10-20-disney-character-ai.html">阅读全文 <span aria-hidden="true">↗</span></a>
-          </article>
-          <article data-file="观察 · N°135" hidden>
-            <small>观察 · N°135</small><h3>DeepSeek 出了个"小更新"</h3><p>V4.1-Flash 编程任务表现跳涨。性价比路线继续碾压参数崇拜。</p>
-            <a href="notes/2026-10-19-deepseek-v41-flash.html">阅读全文 <span aria-hidden="true">↗</span></a>
-          </article>
-        </div>
-      </div>
-    </div>
-    <div class="lake-nav">
+          </div></div></div><div class="lake-nav">
       <button type="button" aria-label="上一张观察软盘" data-step="-1">←</button>
-      <button type="button" aria-label="查看 为什么是犀牛伯爵" data-page="0" aria-current="true"></button>
-      <button type="button" aria-label="查看 马斯克说，以后的钱要按瓦特算" data-page="1" aria-current="false"></button>
-      <button type="button" aria-label="查看 智元的机器人，已经在武汉夜市上班了" data-page="2" aria-current="false"></button>
-      <button type="button" aria-label="查看 黄仁勋说，AI 卡在了水管工手里" data-page="3" aria-current="false"></button>
-      <button type="button" aria-label="查看 AI 一周挖出藏了 14 年的漏洞" data-page="4" aria-current="false"></button>
-      <button type="button" aria-label="查看 万科还在水里，保利已经上岸了" data-page="5" aria-current="false"></button>
-      <button type="button" aria-label="查看 27 亿美元的技术只卖 2,000 万" data-page="6" aria-current="false"></button>
-      <button type="button" aria-label="查看 DeepSeek 出了个&quot;小更新&quot;" data-page="7" aria-current="false"></button>
       <button type="button" aria-label="下一张观察软盘" data-step="1">→</button>
     </div>
   </div>
-</div>
-
-<div id="signals-reading"><div class="container editorial-reading"><div class="reading-heading"><div><span class="label">SIGNALS · 观察</span><h2>从一篇文章开始。</h2></div><a class="editorial-textlink" href="notes/">全部观察 ↗</a></div><div class="reading-grid"><a class="reading-card" href="notes/why-rhino-count.html"><span class="reading-meta">START HERE · 关于这个名字</span><h3>为什么是犀牛伯爵</h3><p>名字来自两部作品：恋爱的犀牛教我不计成败地热爱，基督山伯爵教我不动声色地等待。2022年底ChatGPT像一头灰犀牛从地平线走来，Count就是把它的轨迹从噪音里算出来——然后与各位同行者一起远征。</p><span class="reading-link">阅读全文 ↗</span></a><a class="reading-card" href="notes/2026-12-04-密码保质期.html"><span class="reading-meta">观察 / N° 182</span><h3>AI 没有破解密码，它把密码的保质期改短了</h3><p>12月2日，美国国家安全局要求国家安全系统立即加速换密码，八家科技巨头联名背书。Cloudflare 的 CEO 半夜在 X 上说，默认所有用 RSA 或椭圆曲线加密的东西都受影响。比特币一天跌近 9%，网络安全股一天涨出 1000 多亿美元市值。判断：AI 没有破解密码，它把密码的保质期改短了，今天收走的密文，明天可能就被解开。</p><span class="reading-link">阅读全文 ↗</span></a><a class="reading-card" href="notes/2026-12-01-CharacterAI拍卖.html"><span class="reading-meta">观察 / N° 179</span><h3>2100 万人的对话，法庭上只值 5 毛钱</h3><p>Character.AI 今晚 11 点开拍，2100 万美国用户的聊天记录连同网站和模型一起上拍，唯一公开出价 1000 万美元。两年前，谷歌花 27 亿美元买走了这家公司的创始人和技术，迪士尼出 2000 万美元只买授权不要数据，今晚要卖的对话底价只有 1000 万美元。判断：你跟 AI 说过的话，今天在法庭上只值 5 毛钱。</p><span class="reading-link">阅读全文 ↗</span></a></div></div></div>
+    </div></div>
 </section>
     <section id="picks">
           <div class="container">
             <div class="section-head fade-in visible">
               <div>
-                <div class="label">RHINO PICKS · 犀牛精选</div>
-                <h2>值得反复，<br>回看的内容。</h2>
+                <div class="label">犀牛精选</div>
+                <h2>AI 课程与访谈精选</h2>
               </div>
               <p class="blurb">我每天看很多关于 AI、产品和商业的内容。这里留下的，是我真正看完、并且觉得值得你花时间的东西。</p>
             </div>
-            <div class="picks-issuebar fade-in">
-              <span class="picks-issue" id="picksIssue">READING SHELF</span>
-              <span class="picks-updated">UPDATED · 2026.08.23</span>
-            </div>
+            
             <div class="picks-filters fade-in visible" role="tablist" aria-label="精选内容筛选">
               
-                <button class="pick-filter active" data-filter="ALL" role="tab" aria-selected="true">ALL</button>
+                <button class="pick-filter active" data-filter="ALL" role="tab" aria-selected="true">全部</button>
               
-                <button class="pick-filter" data-filter="YOUTUBE" role="tab" aria-selected="false">YOUTUBE</button>
+                <button class="pick-filter" data-filter="YOUTUBE" role="tab" aria-selected="false">YouTube</button>
               
                 <button class="pick-filter" data-filter="X" role="tab" aria-selected="false">X</button>
               
-                <button class="pick-filter" data-filter="ARTICLE" role="tab" aria-selected="false">ARTICLE</button>
+                <button class="pick-filter" data-filter="ARTICLE" role="tab" aria-selected="false">文章</button>
               
             </div>
             <div class="picks-grid" id="picksGrid">
             <a class="pick-card fade-in fade-in-delay-0 visible" href="https://www.youtube.com/watch?v=Ub3GoFaUcds" target="_blank" rel="noopener">
               <div class="pick-top">
-                <span class="pick-type pick-type-youtube">YOUTUBE</span>
-                <span class="pick-tag">LLM Course</span>
+                <span class="pick-type pick-type-youtube">YouTube</span>
+                
               </div>
               <h3>Stanford CME295 Transformers &amp; LLMs | Lecture 1 - Transformer</h3>
               <div class="pick-author">Stanford Online</div>
-              <p class="pick-reason"><span class="pick-reason-label">WHY I PICKED IT · 为什么值得看</span>斯坦福官方的 Transformers 与 LLM 课程第一讲，从注意力机制讲起，体系比零散视频完整得多，适合想系统补课的人。</p>
+              <p class="pick-reason"><span class="pick-reason-label">推荐理由</span>斯坦福官方的 Transformers 与 LLM 课程第一讲，从注意力机制讲起，体系比零散视频完整得多，适合想系统补课的人。</p>
               <span class="pick-meta">1h 42min · YouTube ↗</span>
             </a>
           
             <a class="pick-card fade-in fade-in-delay-1 visible" href="https://www.youtube.com/watch?v=7xTGNNLPyMI" target="_blank" rel="noopener">
               <div class="pick-top">
-                <span class="pick-type pick-type-youtube">YOUTUBE</span>
-                <span class="pick-tag">LLM Fundamentals</span>
+                <span class="pick-type pick-type-youtube">YouTube</span>
+                
               </div>
               <h3>Deep Dive into LLMs like ChatGPT</h3>
               <div class="pick-author">Andrej Karpathy</div>
-              <p class="pick-reason"><span class="pick-reason-label">WHY I PICKED IT · 为什么值得看</span>如果只看一个视频理解 LLM 是什么，我依然会推荐这一期。</p>
+              <p class="pick-reason"><span class="pick-reason-label">推荐理由</span>如果只看一个视频理解 LLM 是什么，我依然会推荐这一期。</p>
               <span class="pick-meta">2h 14min · YouTube ↗</span>
             </a>
           
             <a class="pick-card fade-in fade-in-delay-2 visible" href="https://x.com/karpathy" target="_blank" rel="noopener">
               <div class="pick-top">
                 <span class="pick-type pick-type-x">X</span>
-                <span class="pick-tag">Agent Software</span>
+                
               </div>
               <h3>Andrej Karpathy 的公开分享</h3>
               <div class="pick-author">Andrej Karpathy</div>
-              <p class="pick-reason"><span class="pick-reason-label">WHY I PICKED IT · 为什么值得看</span>持续关注他对模型能力、软件开发与 AI 教育的解释。此链接前往个人主页。</p>
+              <p class="pick-reason"><span class="pick-reason-label">推荐理由</span>持续关注他对模型能力、软件开发与 AI 教育的解释。此链接前往个人主页。</p>
               <span class="pick-meta">作者主页 · X ↗</span>
             </a>
           
             <a class="pick-card fade-in fade-in-delay-3 visible" href="https://www.dwarkesh.com" target="_blank" rel="noopener">
               <div class="pick-top">
-                <span class="pick-type pick-type-article">ARTICLE</span>
-                <span class="pick-tag">Models Scaling</span>
+                <span class="pick-type pick-type-article">文章</span>
+                
               </div>
               <h3>Dwarkesh Podcast</h3>
               <div class="pick-author">Dwarkesh Patel</div>
-              <p class="pick-reason"><span class="pick-reason-label">WHY I PICKED IT · 为什么值得看</span>通过长访谈理解模型、算力与社会变化。此链接前往播客主页。</p>
+              <p class="pick-reason"><span class="pick-reason-label">推荐理由</span>通过长访谈理解模型、算力与社会变化。此链接前往播客主页。</p>
               <span class="pick-meta">播客主页 · Website ↗</span>
             </a>
           </div>
             
           <div class="follows-wrap fade-in">
-            <div class="follows-label">PEOPLE I FOLLOW · 我的信息源</div>
+            <div class="follows-label">我的信息源</div>
             <div class="follows-grid">
               
                 <a class="follow-item" href="https://x.com/karpathy" target="_blank" rel="noopener">
@@ -6234,19 +6182,19 @@
           <div class="container">
             <div class="section-head fade-in">
               <div>
-                <div class="label">CREATION MATRIX · 创作矩阵</div>
-                <h2>把想法，<br/>做成作品。</h2>
+                <div class="label">创作矩阵</div>
+                <h2>游戏与交互作品</h2>
               </div>
-              <p class="blurb">这里不放想法，放做出来的东西——网站、游戏、H5、交互实验。</p>
+              <p class="blurb">从一个想法开始，做成你可以亲手试试的网站、游戏和工具。</p>
             </div>
             <div class="lab-spread">
               <a class="lab-card lab-hero fade-in" href="builds/jelly-baby/" data-tag="PLAY">
                 <div class="lab-cover" data-initial="J">
-                  <span class="lab-no">N°01</span>
-                  <span class="lab-word">Jelly Lab</span>
+                  <span class="lab-no">01</span>
+                  
                 </div>
                 <div class="lab-hero-body">
-                  <p class="lab-kicker"><span class="lab-tag">PLAY</span><span class="lab-kicker-note">COVER STORY · 本期特稿</span></p>
+                  <p class="lab-kicker"><span class="lab-tag">体验</span><span class="lab-kicker-note">本期特稿</span></p>
                   <h3>果冻实验室 · 捏捏与冒险</h3>
                   <p>自由揉捏与吹风、45 秒快递挑战、低重力月球跳高。轻量加载，保留软体物理手感；需支持 WebGPU。</p>
                   <ul class="lab-chips"><li>WEBGPU</li><li>软体物理</li><li>3 种玩法</li></ul>
@@ -6256,11 +6204,11 @@
               <div class="lab-grid">
                 <a class="lab-card lab-med fade-in fade-in-delay-1" href="builds/ziwei/" data-tag="TOOL">
                   <div class="lab-cover" data-initial="Z">
-                    <span class="lab-no">N°02</span>
-                    <span class="lab-word">Ziwei</span>
+                    <span class="lab-no">02</span>
+                    
                   </div>
                   <div class="lab-med-body">
-                    <span class="lab-tag">TOOL</span>
+                    <span class="lab-tag">工具</span>
                     <h3>问星 · 紫微斗数在线排盘</h3>
                     <p>输入生日时辰，本地排出紫微命盘：十二宫现代语解读、四化格局、大限流年，数据只存手机不上传。</p>
                     <div class="lab-card-footer"><span class="lab-link">开始排盘</span></div>
@@ -6268,11 +6216,11 @@
                 </a>
                 <a class="lab-card lab-med fade-in fade-in-delay-2" href="whiteboard-recorder.html" data-tag="TOOL">
                   <div class="lab-cover" data-initial="W">
-                    <span class="lab-no">N°03</span>
-                    <span class="lab-word">Whiteboard</span>
+                    <span class="lab-no">03</span>
+                    
                   </div>
                   <div class="lab-med-body">
-                    <span class="lab-tag">TOOL</span>
+                    <span class="lab-tag">工具</span>
                     <h3>犀牛白板 · 录屏创作器</h3>
                     <p>边画边讲的浏览器创作工具：白板、幻灯片、提词器、摄像头画中画与一键录屏，作品只保存在本地。</p>
                     <div class="lab-card-footer"><span class="lab-link">开始创作</span></div>
@@ -6280,11 +6228,11 @@
                 </a>
                 <a class="lab-card lab-med fade-in fade-in-delay-3" href="games/duck-scare-war.html" data-tag="GAME">
                   <div class="lab-cover" data-initial="D">
-                    <span class="lab-no">N°04</span>
-                    <span class="lab-word">Duck War</span>
+                    <span class="lab-no">04</span>
+                    
                   </div>
                   <div class="lab-med-body">
-                    <span class="lab-tag">GAME</span>
+                    <span class="lab-tag">游戏</span>
                     <h3>鸭骗战争：真鸭假鹅</h3>
                     <p>扮演鹅腿阿姨，用鸭腿冒充鹅腿。荒诞答题小游戏，测试轻量游戏化表达。</p>
                     <div class="lab-card-footer"><span class="lab-link">玩游戏</span></div>
@@ -6292,40 +6240,40 @@
                 </a>
               </div>
               <div class="lab-index fade-in fade-in-delay-2">
-                <p class="lab-index-head">MORE EXPERIMENTS <span>更多实验 · 04</span></p>
+                <p class="lab-index-head"><span>更多实验 · 04</span></p>
                 <div class="lab-index-list">
                   <a class="lab-card lab-row" href="ai-studio-3d.html" data-tag="PLAY">
-                    <span class="lab-no">N°05</span>
+                    <span class="lab-no">05</span>
                     <span class="lab-row-main">
                       <strong>3D AI 工作室</strong>
                       <em>Iron Man 风格的 3D AI 工作室——方舟反应堆、全息屏幕、贾维斯 HUD、全球数据流。可拖拽旋转、点击交互。</em>
                       
                     </span>
-                    <span class="lab-tag">PLAY</span>
+                    <span class="lab-tag">体验</span>
                     <span class="lab-row-arrow" aria-hidden="true">→</span>
                   </a>
                   <a class="lab-card lab-row" href="ai-lab-3d.html" data-tag="LAB">
-                    <span class="lab-no">N°06</span>
+                    <span class="lab-no">06</span>
                     <span class="lab-row-main">
                       <strong>AI 创作实验室</strong>
                       <em>沉浸式 3D 交互页面——悬浮水晶体、滚动驱动的相机运动、作品矩阵、能力图谱、实时数据面板。</em>
                       
                     </span>
-                    <span class="lab-tag">LAB</span>
+                    <span class="lab-tag">实验</span>
                     <span class="lab-row-arrow" aria-hidden="true">→</span>
                   </a>
                   <a class="lab-card lab-row" href="anti-gravity-text.html" data-tag="EXPERIMENT">
-                    <span class="lab-no">N°07</span>
+                    <span class="lab-no">07</span>
                     <span class="lab-row-main">
                       <strong>反重力文字 · 北京地标</strong>
                       <em>每个字符在零重力中漂浮上升--用反重力排版讲述故宫、鸟巢、国贸等北京地标的建筑故事。鼠标悬停时字母被推开，松手后弹回原位。</em>
                       <span class="lab-doi" title="Zenodo DOI">DOI 10.5281/zenodo.22065955</span>
                     </span>
-                    <span class="lab-tag">EXPERIMENT</span>
+                    <span class="lab-tag">实验</span>
                     <span class="lab-row-arrow" aria-hidden="true">→</span>
                   </a>
                   <a class="lab-card lab-row" href="stadium-3d.html" data-tag="3D">
-                    <span class="lab-no">N°08</span>
+                    <span class="lab-no">08</span>
                     <span class="lab-row-main">
                       <strong>AI 竞技场 3D · 多球场体验</strong>
                       <em>程序化 3D 体育场--Three.js 构建的沉浸式球场，支持伯纳乌/工体/马拉卡纳三座经典球场切换、日夜模式、雨天天气系统、球迷人浪应援和实时弹幕。点击座位查看视野评分，进入第一人称观赛视角。</em>
@@ -6341,7 +6289,7 @@
         </section>
 
     <section id="daily" class="daily-desk">
-<div class="container"><header class="daily-desk-head"><div><span class="daily-kicker"><i aria-hidden="true"></i> AI MORNING BRIEF · 日报</span><p>一页读完昨夜的变化，也看看接下来行业将在哪里相遇。</p></div><span class="daily-desk-index">FIELD NOTES&nbsp; / &nbsp;NORTH AMERICA</span></header><div class="daily-desk-grid"><div class="daily-desk-intro"><span class="daily-intro-index">THE DAILY EDITION&nbsp; · &nbsp;08:00</span><h2><span class="daily-headline-line">给信息做减法，</span><span class="daily-headline-line daily-headline-accent">给判断留时间。</span></h2><p>从模型、产品到资本与产业，把昨夜最值得关注的变化压缩成一份早间速览。少一点追逐，多一点理解。</p><a class="daily-all-link" href="ai-daily/">进入日报档案 <span aria-hidden="true">↗</span></a><div class="daily-index-note"><span>01</span><span>NEWS → CONTEXT → JUDGMENT</span><span class="daily-index-rule"></span></div></div><div class="daily-desk-sheet"><div class="daily-sheet-masthead"><span>RHINO COUNT&nbsp; / &nbsp;DISPATCH</span><span>VOL. 01&nbsp; — &nbsp;AI &amp; INDUSTRY</span></div><div id="dailyLatestBox"><a class="daily-latest" href="ai-daily/2026-12-15-ai-daily.html"><span class="daily-cover-visual" aria-hidden="true"><span class="daily-cover-title">DAILY<br>SIGNALS</span><svg viewBox="0 0 240 150" focusable="false"><path d="M0 112 38 84 73 101 112 45 145 68 190 30 240 49"/><path d="M0 129 38 101 73 118 112 62 145 85 190 47 240 66"/><path d="M0 145 38 117 73 134 112 78 145 101 190 63 240 82"/><circle cx="190" cy="30" r="14"/><circle cx="190" cy="30" r="3"/></svg><span class="daily-cover-number">FIELD NOTE&nbsp; / &nbsp;08:00</span></span><span class="daily-latest-copy"><span class="daily-latest-label"><i aria-hidden="true"></i> LATEST · 2026年12月15日（星期二）</span><strong>AI 大模型与安全动态</strong><span class="daily-latest-summary">Cloudflare 与美国 AI 公司签七年 86 亿美元协议；Perplexity 估值 350 亿美元；NemesIIS 波及 80 余台美国政府服务器；DeepSeek V4.1 Flash 1214 上线。</span><span class="daily-latest-cta">阅读本期 <b aria-hidden="true">↗</b></span></span></a></div><details class="daily-events"><summary class="daily-events-toggle"><span class="daily-events-heading"><span>UP NEXT&nbsp; / &nbsp;UNITED STATES &amp; CANADA</span><strong><span class="daily-events-closed">查看北美 AI 活动</span><span class="daily-events-open">收起活动</span></strong></span><span class="daily-event-count" data-daily-event-count aria-label="即将举行的活动数量">03</span><span class="daily-events-toggle-icon" aria-hidden="true">+</span></summary><div class="daily-events-panel"><ol class="daily-event-list" aria-label="北美即将举行的 AI 与科技活动"><li class="daily-event" data-end="2026-11-13"><a href="https://www.nvidia.com/en-us/events/sglang-summit/" target="_blank" rel="noopener"><span class="daily-event-date"><small>NOV</small><strong>12—13</strong></span><span class="daily-event-copy"><strong>SGLang Summit</strong><span>Fort Mason · San Francisco</span></span><span class="daily-event-arrow" aria-hidden="true">↗</span></a></li><li class="daily-event" data-end="2026-12-04"><a href="https://aws.amazon.com/events/reinvent/" target="_blank" rel="noopener"><span class="daily-event-date"><small>NOV—DEC</small><strong>30—04</strong></span><span class="daily-event-copy"><strong>AWS re:Invent</strong><span>Las Vegas · Cloud &amp; AI</span></span><span class="daily-event-arrow" aria-hidden="true">↗</span></a></li><li class="daily-event" data-end="2027-01-09"><a href="https://www.ces.tech/attend/registration-notification" target="_blank" rel="noopener"><span class="daily-event-date"><small>JAN 2027</small><strong>06—09</strong></span><span class="daily-event-copy"><strong>CES 2027</strong><span>Las Vegas · AI, robotics &amp; more</span></span><span class="daily-event-arrow" aria-hidden="true">↗</span></a></li></ol><p class="daily-event-footnote">日期按活动当地日历显示 · 点击查看官方信息</p></div></details></div></div></div>
+<div class="container"><header class="daily-desk-head"><div><span class="daily-kicker"><i aria-hidden="true"></i> 每日早报 · 08:00</span><p>一页读完昨夜的变化，也看看接下来行业将在哪里相遇。</p></div></header><div class="daily-desk-grid"><div class="daily-desk-intro"><h2><span class="daily-headline-line">AI 产业日报，</span><span class="daily-headline-line daily-headline-accent">给判断留时间。</span></h2><p>从模型、产品到资本与产业，把昨夜最值得关注的变化压缩成一份早间速览。少一点追逐，多一点理解。</p><a class="daily-all-link" href="ai-daily/">进入日报档案 <span aria-hidden="true">↗</span></a></div><div class="daily-desk-sheet"><div id="dailyLatestBox"><a class="daily-latest" href="ai-daily/2026-12-17-ai-daily.html"><span class="daily-cover-visual" aria-hidden="true"><svg viewBox="0 0 240 150" focusable="false"><path d="M0 112 38 84 73 101 112 45 145 68 190 30 240 49"/><path d="M0 129 38 101 73 118 112 62 145 85 190 47 240 66"/><path d="M0 145 38 117 73 134 112 78 145 101 190 63 240 82"/><circle cx="190" cy="30" r="14"/><circle cx="190" cy="30" r="3"/></svg></span><span class="daily-latest-copy"><time class="daily-latest-label" datetime="2026-12-17">2026-12-17</time><strong>AI 大模型与安全动态</strong><span class="daily-latest-summary">Cyera 融资 10 亿美元、估值 200 亿美元；豆包日均 Token 调用破 400 万亿；Irregular 获 2 亿美元 B 轮；Anthropic 内部约 4.3 万个智能体同时运行。</span><span class="daily-latest-cta">阅读本期 <b aria-hidden="true">↗</b></span></span></a></div><details class="daily-events"><summary class="daily-events-toggle"><span class="daily-events-heading"><strong><span class="daily-events-closed">查看北美 AI 活动</span><span class="daily-events-open">收起活动</span></strong></span><span class="daily-event-count" data-daily-event-count aria-label="即将举行的活动数量">03</span><span class="daily-events-toggle-icon" aria-hidden="true">+</span></summary><div class="daily-events-panel"><ol class="daily-event-list" aria-label="北美即将举行的 AI 与科技活动"><li class="daily-event" data-end="2026-11-13"><a href="https://www.nvidia.com/en-us/events/sglang-summit/" target="_blank" rel="noopener"><span class="daily-event-date"><small>NOV</small><strong>12—13</strong></span><span class="daily-event-copy"><strong>SGLang Summit</strong><span>Fort Mason · San Francisco</span></span><span class="daily-event-arrow" aria-hidden="true">↗</span></a></li><li class="daily-event" data-end="2026-12-04"><a href="https://aws.amazon.com/events/reinvent/" target="_blank" rel="noopener"><span class="daily-event-date"><small>NOV—DEC</small><strong>30—04</strong></span><span class="daily-event-copy"><strong>AWS re:Invent</strong><span>Las Vegas · Cloud &amp; AI</span></span><span class="daily-event-arrow" aria-hidden="true">↗</span></a></li><li class="daily-event" data-end="2027-01-09"><a href="https://www.ces.tech/attend/registration-notification" target="_blank" rel="noopener"><span class="daily-event-date"><small>JAN 2027</small><strong>06—09</strong></span><span class="daily-event-copy"><strong>CES 2027</strong><span>Las Vegas · AI, robotics &amp; more</span></span><span class="daily-event-arrow" aria-hidden="true">↗</span></a></li></ol><p class="daily-event-footnote">日期按活动当地日历显示 · 点击查看官方信息</p></div></details></div></div></div>
 </section>
 <script>
 (function(){
@@ -6357,7 +6305,7 @@
 })();
 </script>
     <section id="manifesto" class="quote-section assembled"><div class="container manifesto-container">
-      <div class="manifesto-topline"><div class="manifesto-kicker">A WORKING PRINCIPLE <span>工作方式</span></div><span class="manifesto-edition">FIELD GUIDE&nbsp; / &nbsp;001</span></div>
+      <div class="manifesto-topline"><div class="manifesto-kicker"><span>工作方式</span></div></div>
       <div class="manifesto-spread">
         <div class="manifesto-copy">
           <blockquote class="pull" aria-label="输出不是作品的全部。真正的工作，发生在观察、判断、拆解和反复迭代里。"><span class="manifesto-thesis">输出不是作品的全部。</span><span class="manifesto-bridge">真正的工作，发生在</span><span class="manifesto-process-inline"><button class="manifesto-step" type="button" data-manifesto-step="0" aria-pressed="true"><small>01</small><span>观察</span></button><span class="manifesto-separator" aria-hidden="true">、</span><button class="manifesto-step" type="button" data-manifesto-step="1" aria-pressed="false"><small>02</small><span>判断</span></button><span class="manifesto-separator" aria-hidden="true">、</span><button class="manifesto-step" type="button" data-manifesto-step="2" aria-pressed="false"><small>03</small><span>拆解</span></button><span class="manifesto-conjunction" aria-hidden="true">和</span><button class="manifesto-step" type="button" data-manifesto-step="3" aria-pressed="false"><small>04</small><span>反复迭代</span></button><span class="manifesto-ending">里。</span></span></blockquote>
@@ -6371,14 +6319,14 @@
         <div class="container">
           <div class="section-head fade-in">
             <div>
-              <div class="label">REACH · 联络</div>
+              <div class="label">联络</div>
               <h2>关于 AI 与创作，<br>继续聊聊。</h2>
             </div>
             <p class="blurb">欢迎交流 AI 产品、内容创作与商业观察。如果你也在把想法变成作品，可以在小红书找到我。</p>
           </div>
           <div class="contact-card fade-in fade-in-delay-1">
             <div>
-              <h3>小红书 · XIAOHONGSHU</h3>
+              <h3>小红书</h3>
               <p>@犀牛伯爵 · 小红书号 1147661654</p>
             </div>
             <a class="contact-channel" href="https://www.xiaohongshu.com/user/profile/60572004000000000101ce41" target="_blank" rel="noopener">
@@ -6393,10 +6341,8 @@
       </section>
   </main>
 
-  <!-- Back to top -->
-  <button id="backToTop" class="back-to-top" aria-label="回到顶部">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 15l-6-6-6 6"></path></svg>
-  </button>
+  
+  
 
   <!-- Floating rhino pet -->
   <div class="rhino-pet" id="rhinoPet" aria-live="polite">
@@ -6409,8 +6355,8 @@
 
   <footer class="site-footer" id="siteFooter">
     <div class="container foot">
-      <div data-bind="footerLeft">© 2026 犀牛伯爵 · AI Creation Lab</div>
-      <div data-bind="footerRight">Build · Write · Think · Ship</div>
+      <div data-bind="footerLeft">© 2026 犀牛伯爵</div>
+      <div data-bind="footerRight">北京来信</div>
     </div>
   </footer>
 
@@ -6429,13 +6375,13 @@
       if (numEl) numEl.textContent = 'ISSUE ' + issueNum;
     })();
   </script>
-  <script src="data.js?v=sc2"></script>
-  <script src="profile-folders.js?v=coffee42"></script>
-<script src="homepage-editorial.js?v=coffee42"></script>
+  <script src="data.js?v=night44"></script>
+  <script src="profile-folders.js?v=night44"></script>
+<script src="homepage-editorial.js?v=night44"></script>
   <script defer src="daily-events.js?v=20261028a"></script>
 <script defer src="homepage-motion.js?v=sc2"></script>
-<script defer src="text-hover.js?v=20261028e"></script>
-<script defer src="pet-companion.js?v=sc2"></script>
+
+<script defer src="pet-companion.js?v=night44"></script>
 <script defer src="editorial-gestures.js?v=20261028a"></script>
   <script src="builds-catalog.js?v=20260908"></script>
   <script>
@@ -6551,18 +6497,15 @@
           <div class="container">
             <div class="section-head fade-in">
               <div>
-                <div class="label">${esc(pk.label)}</div>
-                <h2>${esc(pk.headingLine1)}<br/>${esc(pk.headingLine2)}</h2>
+                <div class="label">犀牛精选</div>
+                <h2>AI 课程与访谈精选</h2>
               </div>
               <p class="blurb">${esc(pk.blurb)}</p>
             </div>
-            <div class="picks-issuebar fade-in">
-              <span class="picks-issue" id="picksIssue"></span>
-              <span class="picks-updated">UPDATED · ${esc(pk.updated || '')}</span>
-            </div>
+            
             <div class="picks-filters fade-in" role="tablist" aria-label="精选内容筛选">
               ${['ALL','YOUTUBE','X','ARTICLE'].map(f => `
-                <button class="pick-filter${f === 'ALL' ? ' active' : ''}" data-filter="${f}" role="tab" aria-selected="${f === 'ALL'}">${f}</button>
+                <button class="pick-filter${f === 'ALL' ? ' active' : ''}" data-filter="${f}" role="tab" aria-selected="${f === 'ALL'}">${({ALL:'全部',YOUTUBE:'YouTube',ARTICLE:'文章'})[f]||f}</button>
               `).join('')}
             </div>
             <div class="picks-grid" id="picksGrid"></div>
@@ -6573,19 +6516,18 @@
           </div>
         `;
         const grid = document.getElementById('picksGrid');
-        const issueEl = document.getElementById('picksIssue');
-        if (issueEl) issueEl.textContent = 'READING SHELF';
+
         const renderPicks = (filter) => {
           const source = filter === 'ALL' ? homeItems : homeItems.filter(it => it.type.toUpperCase() === filter);
           grid.innerHTML = source.length ? source.map((it, i) => `
             <a class="pick-card fade-in fade-in-delay-${Math.min(i, 3)}" href="${esc(it.href)}" target="_blank" rel="noopener">
               <div class="pick-top">
-                <span class="pick-type pick-type-${it.type.toLowerCase()}">${esc(it.type)}</span>
-                <span class="pick-tag">${esc(it.tag)}</span>
+                <span class="pick-type pick-type-${it.type.toLowerCase()}">${esc(({YOUTUBE:'YouTube',ARTICLE:'文章'})[it.type]||it.type)}</span>
+                
               </div>
             <h3>${esc(it.title).replace(/Transformer$/, '<span class="pick-title-nowrap">Transformer</span>')}</h3>
               <div class="pick-author">${esc(it.author)}</div>
-              <p class="pick-reason"><span class="pick-reason-label">${esc(pk.reasonLabel || 'WHY I PICKED IT')}</span>${esc(it.reason)}</p>
+              <p class="pick-reason"><span class="pick-reason-label">推荐理由</span>${esc(it.reason)}</p>
               <span class="pick-meta">${esc(it.meta)} ↗</span>
             </a>
           `).join('') : '<p class="picks-empty">这个分类下暂时没有收藏。</p>';
@@ -6606,7 +6548,7 @@
           const bar = document.createElement('div');
           bar.className = 'follows-wrap fade-in';
           bar.innerHTML = `
-            <div class="follows-label">${esc(pk.followsLabel || 'PEOPLE I FOLLOW')}</div>
+            <div class="follows-label">我的信息源</div>
             <div class="follows-grid">
               ${pk.follows.map(fl => `
                 <a class="follow-item" href="${esc(fl.href)}" target="_blank" rel="noopener">
@@ -6630,37 +6572,38 @@
 
       /* Creation matrix */
       const lab = D.lab;
+      const typeName = tag => ({PLAY:'体验',TOOL:'工具',GAME:'游戏',LAB:'实验',EXPERIMENT:'实验',PAPER:'论文',RESEARCH:'研究',WEB:'网站'}[tag]||tag);
       const buildTracks = window.BUILDS_CATALOG || lab?.tracks || [];
       if (lab && buildTracks.length) {
         // Magazine spread: catalog[0] is the cover story, next 3 are medium
         // cards, the rest become hairline index rows. Numbers derive from
-        // catalog order (N°01…), so no hand-maintained field is needed.
+        // catalog order (01…), so no hand-maintained field is needed.
         const hero = buildTracks[0];
         const meds = buildTracks.slice(1, 4);
         const rows = buildTracks.slice(4);
         const pad2 = n => String(n).padStart(2, '0');
-        const labNo = i => 'N°' + pad2(i + 1);
+        const labNo = i => pad2(i + 1);
         // 封面底纹取英文 word 首字母（斜体衬线）：跨平台渲染一致，比汉字底纹更利落
         const initialOf = item => String(item.word || item.tag || '?').trim().charAt(0).toUpperCase();
         const cover = (item, i) => `
                   <div class="lab-cover" data-initial="${esc(initialOf(item))}">
                     <span class="lab-no">${labNo(i)}</span>
-                    <span class="lab-word">${esc(item.word || item.tag)}</span>
+                    
                   </div>`;
         document.getElementById('builds').innerHTML = `
           <div class="container">
             <div class="section-head fade-in">
               <div>
-                <div class="label">${esc(lab.label)}</div>
-                <h2>${esc(lab.headingLine1)}<br/>${esc(lab.headingLine2)}</h2>
+                <div class="label">创作矩阵</div>
+                <h2>游戏与交互作品</h2>
               </div>
-              <p class="blurb">${esc(lab.blurb)}</p>
+              <p class="blurb">从一个想法开始，做成你可以亲手试试的网站、游戏和工具。</p>
             </div>
             <div class="lab-spread">
               <a class="lab-card lab-hero fade-in" href="${esc(hero.href)}" data-tag="${esc(hero.tag)}">
                 ${cover(hero, 0)}
                 <div class="lab-hero-body">
-                  <p class="lab-kicker"><span class="lab-tag">${esc(hero.tag)}</span><span class="lab-kicker-note">COVER STORY · 本期特稿</span></p>
+                  <p class="lab-kicker"><span class="lab-tag">${esc(typeName(hero.tag))}</span><span class="lab-kicker-note">本期特稿</span></p>
                   <h3>${esc(hero.title)}</h3>
                   <p>${esc(hero.desc)}</p>
                   ${hero.chips ? `<ul class="lab-chips">${hero.chips.map(c => `<li>${esc(c)}</li>`).join('')}</ul>` : ''}
@@ -6673,7 +6616,7 @@
                 <a class="lab-card lab-med fade-in fade-in-delay-${Math.min(i + 1, 3)}" href="${esc(item.href)}" data-tag="${esc(item.tag)}">
                   ${cover(item, i + 1)}
                   <div class="lab-med-body">
-                    <span class="lab-tag">${esc(item.tag)}</span>
+                    <span class="lab-tag">${esc(typeName(item.tag))}</span>
                     <h3>${esc(item.title)}</h3>
                     <p>${esc(item.desc)}</p>
                     <div class="lab-card-footer"><span class="lab-link">${esc(item.linkLabel)}</span></div>
@@ -6682,7 +6625,7 @@
               </div>` : ''}
               ${rows.length ? `
               <div class="lab-index fade-in fade-in-delay-2">
-                <p class="lab-index-head">MORE EXPERIMENTS <span>更多实验 · ${pad2(rows.length)}</span></p>
+                <p class="lab-index-head"><span>更多实验 · ${pad2(rows.length)}</span></p>
                 <div class="lab-index-list">
                 ${rows.map((item, i) => `
                   <a class="lab-card lab-row" href="${esc(item.href)}" data-tag="${esc(item.tag)}">
@@ -6692,7 +6635,7 @@
                       <em>${esc(item.desc)}</em>
                       ${item.doi ? `<span class="lab-doi" title="Zenodo DOI">DOI ${esc(item.doi)}</span>` : ''}
                     </span>
-                    <span class="lab-tag">${esc(item.tag)}</span>
+                    <span class="lab-tag">${esc(typeName(item.tag))}</span>
                     <span class="lab-row-arrow" aria-hidden="true">→</span>
                   </a>`).join('')}
                 </div>
@@ -6703,7 +6646,7 @@
       }
 
       /* AI daily brief */
-      document.getElementById('daily').innerHTML = window.RhinoEditorial.daily(D);
+      // Keep the published issue in place until the feed refresh succeeds.
       document.getElementById('signals-reading').innerHTML = window.RhinoEditorial.reading(D);
 
       /* Daily latest — refresh the cover content without replacing its artwork or layout. */
@@ -6726,7 +6669,8 @@
             arts.sort(function (a, b) { return (b.url || b.href).split('/').pop().localeCompare((a.url || a.href).split('/').pop()); });
             var top = arts[0];
             card.href = 'ai-daily/' + (top.url || top.href).split('/').pop();
-            label.innerHTML = '<i aria-hidden="true"></i> LATEST · ' + esc((top.date || '').slice(5));
+            label.dateTime = card.href.match(/\d{4}-\d\d-\d\d/)?.[0] || '';
+            label.textContent = label.dateTime || top.date;
             var dailyTitle = String(top.title || '').replace(/\s*[|｜]\s*20\d{2}年.*$/, '').trim();
             title.textContent = dailyTitle === 'AI大模型及安全动态日报' ? 'AI 大模型与安全动态' : dailyTitle;
             summary.textContent = top.excerpt || '';
@@ -6747,7 +6691,7 @@
       const quoteText = esc(q.text);
       document.getElementById('manifesto').innerHTML = `
         <div class="container manifesto-container">
-          <div class="manifesto-topline"><div class="manifesto-kicker">A WORKING PRINCIPLE <span>工作方式</span></div><span class="manifesto-edition">FIELD GUIDE&nbsp; / &nbsp;001</span></div>
+          <div class="manifesto-topline"><div class="manifesto-kicker"><span>工作方式</span></div></div>
           <div class="manifesto-spread">
             <div class="manifesto-copy">
               <blockquote class="pull" aria-label="${quoteText}">${quoteMatch ? `<span class="manifesto-thesis">${esc(quoteMatch[1])}</span><span class="manifesto-bridge">${esc(quoteMatch[2])}</span><span class="manifesto-process-inline">${quoteSteps.map((step, index) => `${index ? `<span class="manifesto-separator" aria-hidden="true">${index === 3 ? '和' : '、'}</span>` : ''}<button class="manifesto-step" type="button" data-manifesto-step="${index}" aria-pressed="${index === 0}"><small>0${index + 1}</small><span>${esc(step.word)}</span></button>`).join('')}<span class="manifesto-ending">${esc(quoteMatch[7])}</span></span>` : quoteText}</blockquote>
@@ -6765,14 +6709,14 @@
         <div class="container">
           <div class="section-head fade-in">
             <div>
-              <div class="label">${esc(co.label)}</div>
+              <div class="label">联络</div>
               <h2>${esc(co.headingLine1)}<br/>${esc(co.headingLine2)}</h2>
             </div>
             <p class="blurb">${esc(co.blurb)}</p>
           </div>
           <div class="contact-card fade-in fade-in-delay-1">
             <div>
-              <h3>${esc(co.channel.title)}</h3>
+              <h3>小红书</h3>
               <p>${esc(co.channel.handle)}</p>
             </div>
             <a class="contact-channel" href="${esc(co.channel.url)}" target="_blank" rel="noopener">
@@ -6785,14 +6729,6 @@
           </div>
         </div>
       `;
-
-      /* Footer */
-      if (D.footer) {
-        const fl = document.querySelector('[data-bind="footerLeft"]');
-        const fr = document.querySelector('[data-bind="footerRight"]');
-        if (fl && D.footer.left)  fl.textContent = D.footer.left;
-        if (fr && D.footer.right) fr.textContent = D.footer.right;
-      }
 
       /* Meta */
       if (D.meta && D.meta.title) document.title = D.meta.title;
@@ -6977,5 +6913,5 @@
 
 
 
-<script defer src="lake.js?v=1"></script>
-<script defer src="twilight.js?v=astral43"></script></body></html>
+<script defer src="lake.js?v=night44"></script>
+<script defer src="twilight.js?v=night44"></script></body></html>

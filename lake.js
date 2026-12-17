@@ -4,7 +4,31 @@
  const stage=document.querySelector('.lake');
  if(!stage)return;
  const disk=stage.querySelector('.lake-disk'), display=stage.querySelector('.lake-glass');
- const pages=[...stage.querySelectorAll('article')],dots=[...stage.querySelectorAll('[data-page]')];
+ const grid=document.querySelector('.reading-grid'),mode=document.getElementById('desk-mode');
+ if(!mode||!grid||!grid.children.length)return;
+ const cards=[...grid.querySelectorAll('.reading-card')];
+ const pages=[],dots=[];
+ mode.hidden=false;
+ mode.addEventListener('click',()=>{
+  const open=stage.hidden;
+  if(open&&!pages.length){
+   cards.forEach((card,i)=>{
+    const article=document.createElement('article'),meta=document.createElement('small');
+    meta.textContent=card.querySelector('.reading-meta').textContent;
+    const title=card.querySelector('h3').cloneNode(true),summary=card.querySelector('p').cloneNode(true);
+    const link=document.createElement('a');link.href=card.href;link.textContent='阅读全文 ↗';
+    article.append(meta,title,summary,link);
+    article.hidden=i!==0;pages.push(article);stage.querySelector('.lake-label').append(article);
+    const dot=document.createElement('button');dot.type='button';dot.dataset.page=i;
+    dot.setAttribute('aria-label','查看 '+title.textContent);dot.setAttribute('aria-current',String(i===0));
+    stage.querySelector('[data-step="1"]').before(dot);dots.push(dot);
+   });
+   display.querySelector('b').textContent='01 / '+String(cards.length).padStart(2,'0');
+  }
+  stage.hidden=!open;grid.hidden=open;
+  mode.textContent=open?'卡片模式':'软盘模式';
+  mode.setAttribute('aria-expanded',String(open));
+ });
  const ctx=display.querySelector('canvas').getContext('2d');
  const still=()=>document.body.classList.contains('tw-paused')||matchMedia('(prefers-reduced-motion: reduce)').matches;
  let index=0, drag, flip, suppress=0;
