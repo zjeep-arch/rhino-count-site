@@ -455,3 +455,10 @@ body.tw-home #rhinoPet.top-dock .rhino-bubble{bottom:auto;top:110%}
 @media(max-width:360px){#tw-issue header{gap:4px}#tw-issue header b{font-size:14px}}
 .tw-paused #tw-issue{animation:none}
 @media(prefers-reduced-motion:reduce){#tw-issue{animation:none}.tw-paper span{transition:none}}
+/* Leave the masthead readable below the unfolded sheet in portrait layouts. */
+@media(max-width:800px){
+ #hero-section #tw-issue:not([hidden]) ~ .tw-scene{padding-top:calc(var(--room-height)*.61 + 250px);align-content:start}
+}
+@media(max-width:420px){
+ #hero-section .tw-paper{left:48%;width:64px}
+}
