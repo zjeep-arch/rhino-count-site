@@ -413,8 +413,15 @@
     glow(x,y,9,'#ffb436',.7*a);dot(x,y,1.7,'#fff8b0',a);
    }
   }else if(state.card){
-   const [x,y,W,H]=cover(1.51,.5,.53);
-   if(name==='rhino'){
+   const [x,y,W,H]=cover(name==='shipyard'?1100/616:1.51,.5,.53);
+   if(name==='shipyard'){
+    for(const [a,b] of [[.231,.622],[.392,.556],[.133,.766]]){
+     const flash=.32+.42*E+.26*sin(16*t+8*a);
+     glow(x+a*W,y+b*H,10+6*E,'#a1eaff',flash);
+     star(x+a*W,y+b*H,2+3*E,flash);
+    }
+    glints(w*.63,h*.94,w*.59,h*.09);
+   }else if(name==='rhino'){
     glow(x+W*.70,y+H*.25,W*.24,'#ffc252',.19+.24*E);
     birds(fract(t/17+.61)*(w+118),h*(.23+dy*.26+.07*sin(t)),.50+.23*E);
    }else if(name==='lock'){
@@ -557,14 +564,19 @@
     dot(w*(.38+rand(i*4)*.49)+19*sin(t*.9+i)+dx*110,h*(1-f),.65+rand(i+8)*1.05,'#fff3b2',.86*sin(PI*f));
    }
   }else if(name==='clouds'||name==='coast'){
-   const [x,y,W,H]=cover(764/508);
    if(name==='clouds'){
-    glow(x+.575*W,y+.575*H,.09*W,'#ffb340',.32+.37*E+.18*sin(t*2.9));
-    c.save();c.translate(x+.81*W,y+.53*H);c.rotate(t*8+state.phase);c.globalAlpha=.46;c.fillStyle='#5d3725';
-    c.beginPath();c.ellipse(0,0,W*.008,W*.033,0,0,2*PI);c.fill();c.restore();
+    const [x,y,W,H]=cover(3);
+    glow(x+.357*W,y+.523*H,.024*W,'#ffc667',.35+.29*E+.14*sin(t*2.9));
+    glow(x+.441*W,y+.495*H,.038*W,'#ffb340',.17+.13*E+.05*sin(t*2));
+    c.save();c.translate(x+.625*W,y+.534*H);c.scale(.34,1);c.rotate(t*7+state.phase);
+    for(let blade=0;blade<3;blade++){
+     c.rotate(2*PI/3);c.globalAlpha=.78;c.fillStyle='#583428';c.strokeStyle='#ebb369';
+     c.beginPath();c.ellipse(0,-W*.022,W*.008,W*.021,0,0,2*PI);c.fill();c.stroke();
+    }
+    c.restore();dot(x+.625*W,y+.534*H,W*.0035,'#ffc678',1);
    }else glints(w*.28,h*.6,w*.48,h*.24);
    birds(fract(t/19+.16)*(w+160),h*(.24+dy*.42+.055*sin(.72*t)),.82);
-   for(let i=0;i<4;i++)glow((fract(rand(i)+t*.028)*1.4-.2)*w,h*(.3+i*.18),w*.21,'#fff0cd',.16);
+   if(name==='coast')for(let i=0;i<4;i++)glow((fract(rand(i)+t*.028)*1.4-.2)*w,h*(.3+i*.18),w*.21,'#fff0cd',.16);
   }else if(name==='morning'){
    const W=w<=820?h*1254/625:w,x=(w-W)*.61;
    const X=x+W*.612,Y=h*.14;

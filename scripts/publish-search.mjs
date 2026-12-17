@@ -11,7 +11,10 @@ const ld=obj=>'<script type="application/ld+json">'+JSON.stringify({'@context':'
 const author={'@type':'Person',name:'犀牛伯爵',url:origin};
 const sandbox={window:{}};
 vm.runInNewContext(read('data.js'),sandbox);
-const {journal,picks}=sandbox.window.SITE_DATA;
+vm.runInNewContext(read('homepage-editorial.js'),sandbox);
+const {picks}=sandbox.window.SITE_DATA;
+const editorial=sandbox.window.RhinoEditorial;
+const journal={notes:editorial.notes(sandbox.window.SITE_DATA)};
 const reports=JSON.parse(read('ai-daily/feed.json')).articles.map(a=>({...a,file:(a.url||a.href).split('/').pop()})).sort((a,b)=>b.file.localeCompare(a.file));
 const info=new Map([...journal.notes.map(n=>[n.href,n]),...reports.map(a=>['ai-daily/'+a.file,a])]);
 const edit=(s,pattern,fn)=>{
@@ -20,6 +23,17 @@ const edit=(s,pattern,fn)=>{
 };
 const meta=(s,key)=>s.match(/<meta\b[^>]*>/gi)?.find(t=>t.includes('"'+key+'"')||t.includes("'"+key+"'"))?.match(/\bcontent=(["'])(.*?)\1/i)?.[2];
 function decorate(path,html,article=false){
+ const issue=article&&path.startsWith('ai-daily/');
+ // Replace legacy top-level BlogPosting/Article entries, preserving unrelated JSON-LD.
+ let prior={};
+ if(issue)html=html.replace(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>\s*/gi,(tag,json)=>{
+   if(!/"@type"\s*:\s*"(?:Article|NewsArticle|BlogPosting|TechArticle)"/.test(json))return tag;
+   const node=JSON.parse(json);
+   if(!['Article','NewsArticle','BlogPosting','TechArticle'].includes(node['@type']))return tag;
+   prior=node;
+   return '';
+ });
+ html=html.replace(/assets\/letterpress\.css\?v=[\w-]+/g,'assets/letterpress.css?v=night44');
  let seenCanonical=false;
  html=html.replace(/<link\b[^>]*rel=["']canonical["'][^>]*>/gi,()=>{
   if(seenCanonical)return '';
@@ -32,9 +46,9 @@ function decorate(path,html,article=false){
  const desc=plain(meta(head,'description'))||info.get(path)?.excerpt||
   [...html.matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/gi)].map(m=>plain(m[1])).find(t=>t.length>32)?.slice(0,150)||title;
  const image=meta(head,'og:image')||url('og-image.jpg');
- const date=path.match(/\/(\d{4}-\d\d-\d\d)/)?.[1];
+ const date=path.match(/\/(\d{4}-\d\d-\d\d)/)?.[1]||head.match(/"datePublished"\s*:\s*"(\d{4}-\d\d-\d\d)/)?.[1];
  const tags=[];
- if(article&&!head.includes('assets/letterpress.css'))tags.push('<link rel="stylesheet" href="../assets/letterpress.css?v=38">');
+ if(article&&!head.includes('assets/letterpress.css'))tags.push('<link rel="stylesheet" href="../assets/letterpress.css?v=night44">');
  if(!/rel=["']canonical["']/i.test(head))tags.push('<link rel="canonical" href="'+link+'">');
  if(!article&&!head.includes('application/rss+xml'))tags.push('<link rel="alternate" type="application/rss+xml" href="'+url('rss.xml')+'" title="犀牛伯爵 RSS">');
  for(const [key,value] of Object.entries({viewport:'width=device-width,initial-scale=1',description:desc,
@@ -42,7 +56,10 @@ function decorate(path,html,article=false){
   'twitter:card':'summary_large_image','twitter:title':title,'twitter:description':desc,'twitter:image':image})){
   if(!meta(head,key))tags.push('<meta '+(key.startsWith('og:')?'property':'name')+'="'+key+'" content="'+esc(value)+'">');
  }
- if(article&&!/"@type"\s*:\s*"(?:Article|NewsArticle|BlogPosting|TechArticle)"/.test(head)){
+ if(issue){
+  if(!date)throw Error('Missing issue date '+path);
+  tags.push(ld({...prior,'@type':'NewsArticle',url:link,headline:info.get(path)?.title||title,description:desc,author,image:url(image),datePublished:prior.datePublished?.startsWith(date)?prior.datePublished:date,mainEntityOfPage:link,inLanguage:'zh-CN'}));
+ }else if(article&&!/"@type"\s*:\s*"(?:Article|NewsArticle|BlogPosting|TechArticle)"/.test(head)){
   tags.push(ld({'@type':'Article',headline:title,description:desc,author,image,datePublished:date,mainEntityOfPage:link,inLanguage:'zh-CN'}));
  }
  if(!article&&!head.includes('application/ld+json'))tags.push(ld({'@type':'CollectionPage',url:link,name:title,description:desc,author,inLanguage:'zh-CN'}));
@@ -94,12 +111,16 @@ for(const dir of ['notes','ai-daily']){
  html=edit(html,/<p class="count">[\s\S]*?<\/ul>\s*(?=<\/div>\s*<footer)/,()=>'<p class="count">共 '+rows.length+' 篇，按日期倒序</p>\n'+body+'\n');
  write(file,html);
 }
-const noteCards=journal.notes.map(n=>'<a class="note-item" href="../'+esc(n.href)+'"><span class="note-item-num">'+esc(n.num)+'</span><div class="note-item-main"><div class="note-item-cat">'+esc(n.cat)+'</div><h3 class="note-item-title">'+esc(n.title)+'</h3><p class="note-item-excerpt">'+esc(n.excerpt)+'</p></div><span class="note-item-arrow" aria-hidden="true">&rarr;</span></a>').join('');
+const noteCards=journal.notes.map(n=>'<a class="note-item" href="../'+esc(n.href)+'"><span class="note-item-num">'+esc(n.num)+'</span><div class="note-item-main"><div class="note-item-cat">'+esc(n.topic)+(n.date?' · <time datetime="'+n.date+'">'+n.date+'</time>':'')+'</div><h3 class="note-item-title">'+editorial.title(n.title)+'</h3><p class="note-item-excerpt">'+esc(n.excerpt)+'</p></div><span class="note-item-arrow" aria-hidden="true">&rarr;</span></a>').join('');
 const dailyCards=reports.slice(0,8).map((a,i)=>'<a class="article-card'+(i?'':' is-featured')+'" href="'+esc(a.file)+'"><div class="art-meta"><span class="cat">'+esc(a.cat||'AI早报')+'</span><span class="date">'+esc(a.date)+'</span></div><h2>'+esc(a.title)+'</h2><p>'+esc(a.excerpt)+'</p><span class="art-arrow" aria-hidden="true"></span></a>').join('');
-const pickCards=picks.items.map(it=>'<a class="pick-card" href="'+esc(it.href)+'" target="_blank" rel="noopener"><div class="pick-top"><span class="pick-type pick-type-'+esc(it.type.toLowerCase())+'">'+esc(it.type)+'</span><span class="pick-tag">'+esc(it.tag)+'</span></div><h3>'+esc(it.title)+'</h3><div class="pick-author">'+esc(it.author)+'</div><p class="pick-reason"><span class="pick-reason-label">'+esc(picks.reasonLabel)+'</span>'+esc(it.reason)+'</p><span class="pick-meta">'+esc(it.meta)+' ↗</span></a>').join('');
+const pickCards=picks.items.map(it=>'<a class="pick-card" href="'+esc(it.href)+'" target="_blank" rel="noopener"><div class="pick-top"><span class="pick-type pick-type-'+esc(it.type.toLowerCase())+'">'+esc(({YOUTUBE:'YouTube',ARTICLE:'文章'})[it.type]||it.type)+'</span></div><h3>'+esc(it.title)+'</h3><div class="pick-author">'+esc(it.author)+'</div><p class="pick-reason"><span class="pick-reason-label">'+'推荐理由'+'</span>'+esc(it.reason)+'</p><span class="pick-meta">'+esc(it.meta)+' ↗</span></a>').join('');
 write('notes/index.html',edit(read('notes/index.html'),/(id="note-list">)[\s\S]*?(<\/div>\s*<footer)/,(_,a,b)=>a+noteCards+b).replace(/共 \d+ 篇观察/,'共 '+journal.notes.length+' 篇观察'));
 write('ai-daily/index.html',edit(read('ai-daily/index.html'),/(id="articleList" class="article-list">)[\s\S]*?(<\/div>\s*<div id="loadMoreWrap")/,(_,a,b)=>a+dailyCards+b).replace(/已显示 8 \/ \d+ 篇/,'已显示 8 / '+reports.length+' 篇'));
 write('picks/index.html',edit(read('picks/index.html'),/(id="picksGrid" class="picks-grid">)[\s\S]*?<\/main>/,(_,a)=>a+pickCards+'</main>'));
+// The main list and the archive each describe their own collection.
+const indexFile='ai-daily/index.html';
+const issueList=reports.map((row,i)=>({'@type':'ListItem',position:i+1,name:row.title,url:url('ai-daily/'+row.file)}));
+write(indexFile,edit(read(indexFile),/<script type="application\/ld\+json">([\s\S]*?)<\/script>/,(_,json)=>ld({...JSON.parse(json),mainEntity:{'@type':'ItemList',numberOfItems:issueList.length,itemListOrder:'https://schema.org/ItemListOrderDescending',itemListElement:issueList}})));
 const pages=['','notes/','notes/archive/','articles/','ai-daily/','ai-daily/archive/','picks/','ai-daily/na-events.html'];
 for(const p of pages){
  const file=p.endsWith('html')?p:p+'index.html';
