@@ -412,3 +412,53 @@ body.tw-home #rhinoPet.top-dock .rhino-bubble{bottom:auto;top:110%}
  body.tw-home #rhinoPet:not([style*="left:"]){--cap:40px}
  #siteHeader .brand{font-size:18px;gap:5px}
 }
+
+/* Folded edition at the envelope's coordinates on the painted desk. */
+#hero-section .tw-paper{
+ position:absolute;top:100%;left:53%;margin-top:2.25%;transform:translate(-50%,-50%);
+ width:max(21%,68px);height:44px;display:grid;place-items:center;z-index:5;
+ color:#7a3022;cursor:pointer;pointer-events:auto;touch-action:manipulation;
+ border:0;padding:0;background:none;box-shadow:none;outline-offset:0
+}
+#hero-section .tw-paper[hidden],#tw-issue[hidden]{display:none}
+.tw-paper span{
+ position:relative;display:block;background:linear-gradient(117deg,#f3d396,#fff1c8 54%,#e8bb79);
+ border:1px solid #925332;border-radius:2px;box-shadow:1px 2px #efcd97,1px 3px #733720,2px 5px 5px #39161566;
+ font:700 clamp(12px,1vw,15px)/1.35 var(--letter-text);padding:3px 7px;white-space:nowrap;
+ transform:rotate(-5deg);transition:transform .35s var(--tw-ease)
+}
+.tw-paper span::after{content:"";display:block;border-bottom:1px solid #ae5236;margin-top:1px}
+.tw-paper:is(:hover,:focus-visible) span{transform:translateY(-5px) rotate(-2deg)}
+.tw-paper:focus-visible span{outline:2px solid #fff3be;outline-offset:2px}
+#tw-issue{
+ position:absolute;z-index:8;right:23.8%;bottom:68px;transform:translateX(50%);
+ width:clamp(310px,30vw,425px);max-width:calc(100% - 32px);text-align:left;
+ padding:9px 20px 15px;background:linear-gradient(109deg,#f6dda9,#fff5d8 42%,#f8e8c1);
+ border:1px solid #f4c480;border-radius:3px 6px 4px 3px;color:#372717;
+ box-shadow:0 3px #ad8052,1px 5px #f0daaa,0 15px 32px #120d26a3;
+ transform-origin:50% 22%;animation:unfold-edition .48s cubic-bezier(.2,.72,.25,1) both
+}
+#tw-issue header{display:flex;align-items:center;gap:9px;color:#8a3a23;border-bottom:3px double #ae764d;padding:0;position:static;background:none}
+#tw-issue header b{font-size:15px;white-space:nowrap}
+#tw-issue time{margin-left:auto;font-size:12px;white-space:nowrap}
+#tw-issue button{width:44px;height:44px;margin:-3px -12px -3px -5px;border:none;background:none;cursor:pointer;color:#6c3424;font-size:24px;padding:0}
+#tw-issue a{display:block;text-decoration:none;color:inherit}
+#tw-issue strong{display:block;font-size:clamp(19px,1.5vw,24px);line-height:1.42;margin:9px 0 6px}
+#tw-issue .issue-deck{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;font-size:14px;line-height:1.68;color:#53412d}
+#tw-issue .issue-read{display:inline-block;margin-top:9px;color:#983d24;font-weight:700;font-size:14px}
+#tw-issue a:hover .issue-read{text-decoration:underline}
+#tw-issue :focus-visible{outline:2px solid #89412b;outline-offset:2px}
+@keyframes unfold-edition{from{opacity:0;transform:translate(50%,-25%) rotate(-5deg) scale(.48)}to{opacity:1;transform:translateX(50%)}}
+@media(max-width:800px){
+ #tw-issue{right:50%;top:calc(var(--room-height)*.61);bottom:auto;width:min(90%,370px);padding-inline:15px}
+}
+@media(max-width:360px){#tw-issue header{gap:4px}#tw-issue header b{font-size:14px}}
+.tw-paused #tw-issue{animation:none}
+@media(prefers-reduced-motion:reduce){#tw-issue{animation:none}.tw-paper span{transition:none}}
+/* Leave the masthead readable below the unfolded sheet in portrait layouts. */
+@media(max-width:800px){
+ #hero-section #tw-issue:not([hidden]) ~ .tw-scene{padding-top:calc(var(--room-height)*.61 + 250px);align-content:start}
+}
+@media(max-width:420px){
+ #hero-section .tw-paper{left:48%;width:64px}
+}
