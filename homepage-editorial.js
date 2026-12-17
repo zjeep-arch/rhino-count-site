@@ -7,15 +7,20 @@
     <button type="button" class="post-plane" aria-label="再飞一次纸飞机" title="再飞一次" disabled><svg viewBox="0 0 100 68" aria-hidden="true"><path d="M2 19 98 4 42 66 37 36Z" fill="#ff654b" stroke="#ffc2a0" stroke-width="1.25"/><path d="M2 19 98 4 37 36Z" fill="#ffac84"/><path d="M37 36 98 4 48 43 42 66Z" fill="#ac292f"/><path d="M48 43 98 4 64 55Z" fill="#fe8264"/></svg></button>
     <a class="tw-film" href="#profile" aria-label="了解犀牛伯爵">
      <img src="assets/letter-smile.webp" alt="犀牛伯爵坐在窗边的书桌前，抬头微笑" width="480" height="392" fetchpriority="high">
-     <video muted loop playsinline preload="none" aria-hidden="true" data-src="assets/letter-daydream.mp4"></video>
+     <video muted loop playsinline preload="none" aria-hidden="true" data-src="assets/window-morning.mp4"></video>
      <canvas width="480" height="392" aria-hidden="true"></canvas>
      <span class="tw-offer" aria-hidden="true"></span>
     </a>
     <img class="tw-desk" width="1000" height="666" src="assets/window-desk.webp" alt="" fetchpriority="high">
     <svg class="cup-vapor" aria-hidden="true" viewBox="0 0 48 90" fill="none"><defs><linearGradient id="steam-light" x1="0" y1="1" x2="0" y2="0"><stop stop-color="#fff5cf" stop-opacity=".78"/><stop offset="1" stop-color="#fff5cf" stop-opacity="0"/></linearGradient></defs><g stroke="url(#steam-light)" stroke-width="2.5" stroke-linecap="round"><path d="M20 89C35 64 3 57 20 33S26 13 17 2"/><path d="M28 89C17 66 44 49 30 32S29 14 35 6"/></g></svg>
     <button class="tw-coffee" type="button" aria-label="请我喝咖啡" aria-pressed="false" disabled><span aria-live="polite">来杯咖啡？</span></button>
+    <button type="button" class="tw-paper" aria-expanded="false" aria-controls="tw-issue" hidden><span>AI 日报</span></button>
    </div>
-  </div><div class="tw-shade" aria-hidden="true"></div>
+  </div>
+  <aside id="tw-issue" aria-label="犀牛伯爵 AI 日报" hidden>
+   <header><b>犀牛伯爵 · AI 日报</b><time></time><button type="button" aria-label="收起报纸">×</button></header>
+   <a href="ai-daily/"><strong></strong><span class="issue-deck"></span><span class="issue-read">阅读本期 ↗</span></a>
+  </aside><div class="tw-shade" aria-hidden="true"></div>
   <div class="container tw-scene">
    <div class="tw-intro">
     <div class="tw-label">RHINO COUNT <i></i> 北京来信</div>

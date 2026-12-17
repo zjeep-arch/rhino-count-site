@@ -63,42 +63,114 @@
   if(!film.getAttribute('src'))film.src=film.dataset.src;
   film.muted=true;
   film.play().then(()=>{blocked=false;if(!paused)toggle.textContent='Ⅱ　暂停动效'}).catch(()=>{
-   if(inView&&!paused&&!document.hidden){blocked=true;toggle.textContent='▷　播放短片'}
+   if(inView&&!paused&&!document.hidden&&!action){blocked=true;toggle.textContent='▷　播放短片'}
   });
  }
- // Let the reader request coffee without interrupting the link on the portrait.
- const cup=q('.tw-coffee'),offer=q('.tw-offer');
- let servedAt=null,cel=-1;
- function serveFrame(n){
+ // Only one character is visible. Return to the exact frame we interrupted.
+ const cup=q('.tw-coffee'),paper=q('.tw-paper'),offer=q('.tw-offer'),issue=q('#tw-issue');
+ const dailyLink=q('#dailyLatestBox .daily-latest');
+ let servedAt=null,action='',cel=-1,readyCels=false,keyboard=false,lastWave=-20;
+ const gestures={
+  coffee:[0,1,2,3,4,5,6,7],
+  paper:[0,1,2,3,4,5,6,7],
+  wave:[8,9,10,11,12,13,12,14,13,12,11,15,10,9,8]
+ };
+ function showCel(n){
   if(n===cel)return;
   cel=n;
-  offer.style.backgroundPosition=(n%4*100/3)+'% '+(n<4?'0':'100')+'%';
+  const rows=action==='coffee'?2:4;
+  offer.style.backgroundPosition=(n%4*100/3)+'% '+(Math.floor(n/4)*100/(rows-1))+'%';
  }
- function serve(on){
-  if(on)serveFrame(paused?7:0);
-  servedAt=on?elapsed:null;
-  cup.setAttribute('aria-pressed',String(on));
-  cup.querySelector('span').textContent=on?'请慢用！':'来杯咖啡？';
-  offer.parentNode.classList.toggle('serving',on);
-  if(on)film.pause();
-  else playVideo();
+ function updateIssue(){
+  const day=dailyLink?.querySelector('time')?.dateTime||'';
+  const today=new Date(Date.now()+8*3600000).toISOString().slice(0,10);
+  const caption=day===today?'今日报纸':day?'最新一期':'日报档案';
+  paper.firstElementChild.textContent=caption;
+  paper.setAttribute('aria-label','接过'+caption+'，查看 AI 日报');
+  const date=issue.querySelector('time'),link=issue.querySelector('a');
+  date.dateTime=day;date.textContent=day;
+  link.href=day?dailyLink.href:'ai-daily/';
+  link.querySelector('strong').textContent=day?dailyLink.querySelector('strong').textContent:'AI 产业日报';
+  link.querySelector('.issue-deck').textContent=day?dailyLink.querySelector('.daily-latest-summary').textContent:'浏览往期的 AI 动态与产业观察。';
+  link.querySelector('.issue-read').textContent=day?'阅读本期 ↗':'打开档案 ↗';
  }
- function pour(t){
-  if(servedAt===null||!inView)return;
+ function openIssue(){
+  if(!issue.hidden)return;
+  updateIssue();
+  issue.hidden=false;
+  paper.setAttribute('aria-expanded','true');
+  if(keyboard)issue.querySelector('a').focus({preventScroll:true});
+ }
+ function finishDesk(resume=true){
+  if(!action)return;
+  if(action==='paper'){
+   issue.hidden=true;
+   paper.setAttribute('aria-expanded','false');
+  }
+  if(action==='coffee'){
+   cup.setAttribute('aria-pressed','false');
+   cup.firstElementChild.textContent='来杯咖啡？';
+  }
+  action='';servedAt=null;cel=-1;
+  offer.parentNode.classList.remove('serving');
+  if(resume)playVideo();
+ }
+ function startDesk(kind,viaKey=false){
+  if(action===kind){finishDesk();return}
+  finishDesk(false);
+  keyboard=viaKey;
+  action=kind;servedAt=elapsed;film.pause();
+  if(kind==='coffee'){
+   cup.setAttribute('aria-pressed','true');
+   cup.firstElementChild.textContent='请慢用！';
+  }
+  if(kind!=='coffee'&&!readyCels){openIssue();return}
+  offer.style.backgroundImage=kind==='coffee'?'url("assets/coffee-cels.webp")':'url("assets/morning-cels.webp")';
+  offer.style.backgroundSize=kind==='coffee'?'400% 200%':'400% 400%';
+  showCel(paused?7:gestures[kind][0]);
+  offer.parentNode.classList.add('serving');
+  if(kind==='paper'&&paused)openIssue();
+ }
+ function animateDesk(t){
+  if(!action||!inView)return;
   const age=t-servedAt;
-  if(age>=4.1){serve(false);return}
-  if(age<1.05)serveFrame(min(7,Math.floor(age/.14)));
-  else if(age<3.34)serveFrame(7);
-  else serveFrame(max(1,6-Math.floor((age-3.34)/.13)));
+  if(action==='wave'){
+   const n=gestures.wave[Math.floor(age/.125)];
+   if(n===undefined)finishDesk();else showCel(n);
+  }else if(action==='paper'){
+   if(!issue.hidden)return;
+   showCel(min(7,Math.floor(age/.136)));
+   if(age>=1.45)openIssue();
+  }else if(age>=4.1)finishDesk();
+  else if(age<1.05)showCel(min(7,Math.floor(age/.14)));
+  else if(age<3.34)showCel(7);
+  else showCel(max(1,6-Math.floor((age-3.34)/.13)));
  }
- if(cup&&offer&&film){
-  const sheet=new Image();
-  sheet.onload=()=>{
-   offer.style.backgroundImage='url("assets/coffee-cels.webp")';
-   cup.disabled=false;
+ if(cup&&paper&&offer&&film&&issue){
+  const coffee=new Image(),morning=new Image();
+  coffee.onload=()=>{cup.disabled=false};
+  coffee.src='assets/coffee-cels.webp';
+  morning.onload=()=>{readyCels=true};
+  morning.src='assets/morning-cels.webp';
+  cup.addEventListener('click',()=>startDesk('coffee'));
+  updateIssue();paper.hidden=false;
+  if(dailyLink)new MutationObserver(updateIssue).observe(dailyLink,{subtree:true,childList:true,attributes:true,attributeFilter:['href','datetime']});
+  paper.addEventListener('click',e=>startDesk('paper',!e.detail));
+  issue.querySelector('button').addEventListener('click',()=>{finishDesk();paper.focus({preventScroll:true})});
+  document.addEventListener('keydown',e=>{
+   if(e.key==='Escape'&&action==='paper'){
+    finishDesk();paper.focus({preventScroll:true});
+   }
+  });
+  const outside=e=>{
+   if(action==='paper'&&!issue.contains(e.target)&&!paper.contains(e.target)&&!cup.contains(e.target))finishDesk();
   };
-  sheet.src='assets/coffee-cels.webp';
-  cup.addEventListener('click',()=>serve(servedAt===null));
+  document.addEventListener('pointerdown',outside,{passive:true});
+  document.addEventListener('focusin',outside);
+  offer.parentNode.addEventListener('pointerenter',e=>{
+   if(e.pointerType!=='mouse'||paused||!inView||action||!readyCels||elapsed-lastWave<7)return;
+   lastWave=elapsed;startDesk('wave');
+  });
  }
  function launch(){
   if(!plane||paused||!inView||!plane.animate)return;
@@ -117,6 +189,9 @@
  plane?.addEventListener('click',launch);
  function sync(){
   if(paused||document.hidden)stopInk();
+  if(!inView&&action)finishDesk(false);
+  if(paused&&action==='paper'){showCel(7);openIssue()}
+  if(paused&&action==='wave')finishDesk(false);
   playVideo();
   film?.closest('.tw-window')?.classList.toggle('tw-sleep',!inView||document.hidden);
   if(route?.playState==='running'&&(paused||!inView||document.hidden))route.pause();
@@ -222,7 +297,7 @@
   if(paused||document.hidden||!visible.size)return;
   if(!last||time-last>=39){
    elapsed+=last?min(time-last,75)*.001:0;last=time;
-   pour(elapsed);
+   animateDesk(elapsed);
    for(const s of visible)if(s.w&&s.h)paint(s,elapsed);
   }
   tick=requestAnimationFrame(draw);
