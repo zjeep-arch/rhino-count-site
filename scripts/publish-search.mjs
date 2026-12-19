@@ -133,6 +133,6 @@ const latest=stories.filter(x=>x.date).slice(0,30);
 const rssDate=x=>new Date(x.date+'T00:00:00+08:00').toUTCString();
 write('rss.xml',xml+'<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>\n<title>RHINO COUNT · 犀牛伯爵</title><link>'+origin+'</link><description>AI 大模型、Agent 与科技商业观察</description><language>zh-CN</language>\n<atom:link href="'+url('rss.xml')+'" rel="self" type="application/rss+xml"/>\n'+latest.map(x=>'<item><title>'+esc(x.title)+'</title><link>'+esc(x.link)+'</link><guid isPermaLink="true">'+esc(x.link)+'</guid><pubDate>'+rssDate(x)+'</pubDate><description>'+esc(x.desc)+'</description></item>').join('\n')+'\n</channel></rss>\n');
 const lines=(dir,count)=>group(dir).slice(0,count).map(x=>'- ['+x.title+']('+x.link+')').join('\n')+'\n\n';
-write('llms.txt',read('llms.txt').replace(/全部 \d+ 篇笔记/,'全部 '+group('notes').length+' 篇笔记').replace(/全部 \d+ 期日报/,'全部 '+group('ai-daily').length+' 期日报')
+write('llms.txt',read('llms.txt').replace(/^> .+$/m,()=>'> '+sandbox.window.SITE_DATA.meta.description).replace(/全部 \d+ 篇笔记/,'全部 '+group('notes').length+' 篇笔记').replace(/全部 \d+ 期日报/,'全部 '+group('ai-daily').length+' 期日报')
  .replace(/## 最新观察笔记[\s\S]*?(?=## 常读笔记)/,()=>'## 最新观察笔记\n\n'+lines('notes',20)).replace(/## 最新 AI 日报[\s\S]*?(?=## 关于主理人)/,()=>'## 最新 AI 日报\n\n'+lines('ai-daily',8)));
 console.log('Search build:',links.length,'URLs,',stories.length,'stories,',latest.length,'RSS items');
