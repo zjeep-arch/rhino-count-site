@@ -25,7 +25,7 @@
    <div class="tw-intro">
     <div class="tw-label">RHINO COUNT <i></i> 北京来信</div>
     <h1>在 AI 的噪音里，<br><em>寻找真正重要的变化。</em></h1>
-    <p>AI 大厂从业者，内容与产品的实践者。<br>记录模型、Agent 与商业的变化，也把判断做成可以体验的作品。</p>
+    <p>我是犀牛伯爵，写 AI 日报和产业观察。<br>我关心大模型和智能体怎样改变我们的工作与生意。</p>
     <div class="tw-actions"><a href="#signals-reading">阅读我的观察 <span>↗</span></a><a href="#builds">探索作品 <span>→</span></a></div>
    </div>
   </div>

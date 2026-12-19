@@ -6,6 +6,31 @@ const {SITE_DATA:d,RhinoEditorial:r}=context.window;
 const newest=JSON.parse(fs.readFileSync('ai-daily/feed.json','utf8')).articles.sort((a,b)=>(b.url||b.href).split('/').pop().localeCompare((a.url||a.href).split('/').pop()))[0];
 if(newest)d.daily.latest=[{tag:'LATEST · '+newest.date,title:newest.title,desc:newest.excerpt,href:'ai-daily/'+(newest.url||newest.href).split('/').pop()}];
 let html=fs.readFileSync('index.html','utf8');
+// Use the same homepage copy in the HTML response, browser tab and share cards.
+const {title,description,keywords}=d.meta;
+const escapeHtml=value=>value.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+let head=html.slice(0,html.indexOf('</head>'));
+const body=html.slice(head.length);
+function setField(pattern,value){
+ if(!value?.trim()||[...head.matchAll(pattern)].length!==1)throw Error('Expected one nonempty homepage field: '+pattern);
+ head=head.replace(pattern,(_,start,end)=>start+value+end);
+}
+setField(/(<title>)[^<]*(<\/title>)/g,escapeHtml(title));
+for(const [key,value] of Object.entries({description,keywords,'og:title':title,'og:description':description,'twitter:title':title,'twitter:description':description})){
+ const pattern=new RegExp('(<meta (?:name|property)="'+key+'" content=")[^"]*(")','g');
+ setField(pattern,escapeHtml(value));
+}
+let sites=0;
+head=head.replace(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g,(tag,json)=>{
+ const schema=JSON.parse(json);
+ if(schema['@type']!=='WebSite')return tag;
+ sites++;
+ schema.description=description;
+ return '<script type="application/ld+json">\n'+JSON.stringify(schema,null,2).replaceAll('<','\\u003c')+'\n  </script>';
+});
+if(sites!==1)throw Error('Expected one homepage WebSite schema');
+html=head+body;
+
 for(const [id,render] of [['hero-section',r.hero],['daily',r.daily]]){
  const re=new RegExp('(<section[^>]*id="'+id+'"[^>]*>)[\\s\\S]*?(</section>)');
  if(!re.test(html))throw Error('Missing '+id);

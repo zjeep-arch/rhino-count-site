@@ -21,12 +21,12 @@ window.SITE_DATA = {
 
   /* ---------- 浏览器标签 + SEO ---------- */
   meta: {
-    title: "犀牛伯爵 RHINO COUNT｜AI 模型、Agent 与科技商业观察",
-    description: "犀牛伯爵（RHINO COUNT）是 AI 内容与产品实践者的个人创作站，持续观察 AI 模型、Agent、科技商业与工作方式，并将判断做成交互作品。",
-    keywords: "犀牛伯爵, RHINO COUNT, AI模型, AI Agent, 大模型, 科技商业, AI产品观察",
+    title: "犀牛伯爵｜AI 日报、大模型与智能体观察",
+    description: "犀牛伯爵（RHINO COUNT）的 AI 日报梳理新模型、产品更新与科技投融资。原创产业观察从大模型价格战、编程智能体（AI Agent）等案例入手，分析企业使用 AI 的成本、效率与安全风险。",
+    keywords: "犀牛伯爵, RHINO COUNT, AI 日报, 大模型, AI 智能体, AI Agent, 产业观察",
     author: "犀牛伯爵",
     siteUrl: "https://rhinocount.cn/",
-    ogImage: "assets/og-card.svg"
+    ogImage: "https://rhinocount.cn/og-image.jpg"
   },
 
   /* ---------- 顶栏 ---------- */
