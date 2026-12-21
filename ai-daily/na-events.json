@@ -1,28 +1,6 @@
 {
   "events": [
     {
-      "city": "Jersey City",
-      "date_end": "2026-12-16",
-      "date_start": "2026-12-15",
-      "fit": {
-        "free": false,
-        "networking": true,
-        "note": "双日票早鸟 $1,705（11 月 10 日后涨至 $1,790）；赞助条款已发布",
-        "speak": true,
-        "sponsor": true
-      },
-      "highlights": "InfoQ 旗下生产级 AI 工程大会（QCon AI 系列东海岸站）；2026 议程含 Agent 身份与授权主旨（1Password CTO Nancy Wang）、服务端护栏等 AI 安全工程议题，工程师浓度高。",
-      "name": "QCon AI New York 2026",
-      "organizer": "C4Media (InfoQ/QCon)",
-      "scale": "30+ 议程",
-      "tags": [
-        "AI安全",
-        "开发者生态"
-      ],
-      "url": "https://newyork.qcon.ai",
-      "venue": "The Westin Jersey City Newport"
-    },
-    {
       "city": "Las Vegas",
       "date_end": "2027-01-09",
       "date_start": "2027-01-06",
@@ -128,6 +106,27 @@
       "venue": "Convene 100 Stockton"
     },
     {
+      "city": "Los Angeles",
+      "date_end": "2027-02-25",
+      "date_start": "2027-02-25",
+      "fit": {
+        "free": false,
+        "networking": true,
+        "note": "邀约制、限厂商，官网申请邀请参会",
+        "speak": false,
+        "sponsor": true
+      },
+      "highlights": "邀约制 App 增长专场（限厂商），35+ 位头部 App 增长负责人分享 UA、创意、ASO/AEO、留存、变现与 AI 议题；AI 陪伴与社交类 App 增长团队触点集中。",
+      "name": "App Growth Summit Los Angeles 2027",
+      "organizer": "App Growth Summit",
+      "scale": "250+ 参会 / 35+ 演讲者",
+      "tags": [
+        "移动应用增长"
+      ],
+      "url": "https://appgrowthsummit.com/events/app-growth-summit-los-angeles-2027/",
+      "venue": "Playa Studios"
+    },
+    {
       "city": "San Francisco",
       "date_end": "2027-03-05",
       "date_start": "2027-03-01",
@@ -147,6 +146,27 @@
       ],
       "url": "https://gdconf.com/",
       "venue": "Moscone Center"
+    },
+    {
+      "city": "Las Vegas",
+      "date_end": "2027-03-03",
+      "date_start": "2027-03-01",
+      "fit": {
+        "free": false,
+        "networking": true,
+        "note": "设远程参与通道；赞助/演讲通道待核实",
+        "speak": false,
+        "sponsor": false
+      },
+      "highlights": "美国全国广告主协会创作者营销大会，品牌、创作者、代理商与平台同场；议程含 AI 发现（AEO/GEO）、社交电商与 AI 微短剧等新兴格式，内容安全与营销素材审核场景触点多。",
+      "name": "ANA Creator Marketing Conference 2027",
+      "organizer": "ANA",
+      "scale": "",
+      "tags": [
+        "创作者经济"
+      ],
+      "url": "https://www.ana.net/content/show/id/ms-infl-mar27",
+      "venue": "Waldorf Astoria Las Vegas"
     },
     {
       "city": "Las Vegas",
@@ -554,6 +574,27 @@
       "venue": "New York Hilton Midtown"
     },
     {
+      "city": "Los Angeles",
+      "date_end": "2027-05-20",
+      "date_start": "2027-05-19",
+      "fit": {
+        "free": true,
+        "networking": true,
+        "note": "Standard 票免费（限量），VIP $499，展位 $3,500",
+        "speak": true,
+        "sponsor": true
+      },
+      "highlights": "创作者经济交易型大会+展区，品牌营销高管、创作者经济创始人、平台负责人、代理商与投资人同场，设结构化商务撮合；平台与内容安全工具厂商展位可达。",
+      "name": "IMCX 2027 (Influencer Marketing Conference & Expo)",
+      "organizer": "TheCreatorEconomy.com",
+      "scale": "300+ 免费票已申领",
+      "tags": [
+        "创作者经济"
+      ],
+      "url": "https://influencermarketingexpo.com/about/",
+      "venue": "Broadway Civic Center"
+    },
+    {
       "city": "Washington, D.C.",
       "date_end": "2027-05-25",
       "date_start": "2027-05-24",
@@ -638,6 +679,27 @@
       ],
       "url": "https://www.snowflake.com/en/events/summit/call-for-papers/",
       "venue": "Moscone Center"
+    },
+    {
+      "city": "Los Angeles",
+      "date_end": "2027-06-09",
+      "date_start": "2027-06-08",
+      "fit": {
+        "free": false,
+        "networking": true,
+        "note": "早鸟预注册开放，2027 年 1 月公开售票；场地待公布",
+        "speak": false,
+        "sponsor": false
+      },
+      "highlights": "竖屏视频产业年度峰会，平台、片厂、代理商、服务商与资本同场讨论竖屏经济；音视频社交与 AI 短剧内容安全场景直接相关，2026 首届在 W Hollywood 举办。",
+      "name": "Vertical Media Summit 2027",
+      "organizer": "",
+      "scale": "",
+      "tags": [
+        "创作者经济"
+      ],
+      "url": "https://verticalmediasummit.com/",
+      "venue": "场地待公布"
     },
     {
       "city": "San Francisco",
@@ -916,6 +978,27 @@
       "venue": "全城去中心化场地"
     },
     {
+      "city": "New York",
+      "date_end": "2027-09-16",
+      "date_start": "2027-09-16",
+      "fit": {
+        "free": false,
+        "networking": true,
+        "note": "App/Brand 票 $400 起（Launch 档），PRO 票 $1,500 起",
+        "speak": false,
+        "sponsor": true
+      },
+      "highlights": "单日 App 增长大会（原 App Promotion Summit），App 营销、增长、产品、CRM 与收入负责人同场，覆盖订阅、金融科技、媒体、电商与游戏类 App，AI 陪伴/社交客户触点集中。",
+      "name": "Business of Apps New York 2027",
+      "organizer": "Business of Apps",
+      "scale": "500+ 参会（预计）",
+      "tags": [
+        "移动应用增长"
+      ],
+      "url": "https://www.tickettailor.com/events/businessofapps/2437393",
+      "venue": "Convene 117 West 46th Street"
+    },
+    {
       "city": "San Francisco",
       "date_end": "2027-09-23",
       "date_start": "2027-09-21",
@@ -1127,5 +1210,5 @@
     }
   ],
   "update_cycle": "weekly",
-  "updated_at": "2026-12-14"
+  "updated_at": "2026-12-21"
 }
