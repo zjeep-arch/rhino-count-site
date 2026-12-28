@@ -127,27 +127,6 @@
       "venue": "Playa Studios"
     },
     {
-      "city": "San Francisco",
-      "date_end": "2027-03-05",
-      "date_start": "2027-03-01",
-      "fit": {
-        "free": false,
-        "networking": true,
-        "note": "AI 陪伴客户行业场；票价与展台信息以官网为准",
-        "speak": true,
-        "sponsor": true
-      },
-      "highlights": "游戏开发者大会（AI 陪伴 / NPC 与游戏风控场景）；Festival Pass 超早鸟 $499（2026 年 10 月 9 日截止），2 万+ 参会。",
-      "name": "GDC Festival of Gaming 2027",
-      "organizer": "Informa",
-      "scale": "2万+ 参会（2026）",
-      "tags": [
-        "游戏与AI陪伴"
-      ],
-      "url": "https://gdconf.com/",
-      "venue": "Moscone Center"
-    },
-    {
       "city": "Las Vegas",
       "date_end": "2027-03-03",
       "date_start": "2027-03-01",
@@ -167,6 +146,27 @@
       ],
       "url": "https://www.ana.net/content/show/id/ms-infl-mar27",
       "venue": "Waldorf Astoria Las Vegas"
+    },
+    {
+      "city": "San Francisco",
+      "date_end": "2027-03-05",
+      "date_start": "2027-03-01",
+      "fit": {
+        "free": false,
+        "networking": true,
+        "note": "AI 陪伴客户行业场；票价与展台信息以官网为准",
+        "speak": true,
+        "sponsor": true
+      },
+      "highlights": "游戏开发者大会（AI 陪伴 / NPC 与游戏风控场景）；Festival Pass 超早鸟 $499（2026 年 10 月 9 日截止），2 万+ 参会。",
+      "name": "GDC Festival of Gaming 2027",
+      "organizer": "Informa",
+      "scale": "2万+ 参会（2026）",
+      "tags": [
+        "游戏与AI陪伴"
+      ],
+      "url": "https://gdconf.com/",
+      "venue": "Moscone Center"
     },
     {
       "city": "Las Vegas",
@@ -318,6 +318,27 @@
       ],
       "url": "https://www.googlecloudevents.com/next-vegas",
       "venue": "Mandalay Bay Convention Center"
+    },
+    {
+      "city": "New York",
+      "date_end": "2027-04-14",
+      "date_start": "2027-04-14",
+      "fit": {
+        "free": false,
+        "networking": true,
+        "note": "邀约制、限厂商，官网申请邀请参会",
+        "speak": false,
+        "sponsor": true
+      },
+      "highlights": "邀约制 App 增长专场纽约站，35+ 位增长负责人、20+ 场议程覆盖 UA、创意、ASO/AEO、留存、变现与 AI 自动化；AI 陪伴与社交类 App 增长团队触点集中。",
+      "name": "App Growth Summit New York City 2027",
+      "organizer": "App Growth Summit",
+      "scale": "275+ 品牌 / 35+ 演讲者",
+      "tags": [
+        "移动应用增长"
+      ],
+      "url": "https://appgrowthsummit.com/events/app-growth-summit-new-york-city-2027/",
+      "venue": "待公布"
     },
     {
       "city": "Raleigh",
@@ -637,6 +658,28 @@
       ],
       "url": "https://world.aiacceleratorinstitute.com/location/cisonewyork/agenda1",
       "venue": "Convene 360 Madison Avenue"
+    },
+    {
+      "city": "Orlando",
+      "date_end": "2027-06-04",
+      "date_start": "2027-06-03",
+      "fit": {
+        "free": false,
+        "networking": true,
+        "note": "早鸟票 $299；演讲征集开放中",
+        "speak": true,
+        "sponsor": true
+      },
+      "highlights": "AI Agent 时代的移动应用大会，10 场同地联办会议一张票通票，含 app growthCon（获客、付费墙、AI 发现）与 agentic codingCon；移动端 AI 应用团队与增长负责人集中。",
+      "name": "nextapp USA 2027",
+      "organizer": "nextapp",
+      "scale": "200+ 议程 / 10 场联办会议",
+      "tags": [
+        "移动应用增长",
+        "开发者生态"
+      ],
+      "url": "https://usa.nextappcon.com/",
+      "venue": "Orange County Convention Center"
     },
     {
       "city": "New York",
@@ -1146,6 +1189,27 @@
       "venue": "Hyatt Regency San Francisco Airport"
     },
     {
+      "city": "Nashville",
+      "date_end": "2027-11-04",
+      "date_start": "2027-11-02",
+      "fit": {
+        "free": false,
+        "networking": true,
+        "note": "场馆与票价待公布，以官网为准",
+        "speak": false,
+        "sponsor": true
+      },
+      "highlights": "VidCon 2027 年迁出 Anaheim、更名 VidCon x LIONS Creators 落地 Nashville，嵌入 LIONS 新北美活动 Insight to Impact；创作者、品牌与视频平台方集中，内容安全与营销素材审核场景触点多。",
+      "name": "VidCon x LIONS Creators 2027",
+      "organizer": "Informa / LIONS",
+      "scale": "",
+      "tags": [
+        "创作者经济"
+      ],
+      "url": "https://www.vidcon.com/",
+      "venue": "待公布"
+    },
+    {
       "city": "New York",
       "date_end": "2027-11-11",
       "date_start": "2027-11-11",
@@ -1207,8 +1271,29 @@
       ],
       "url": "https://aws.amazon.com/events/",
       "venue": "场地待公布"
+    },
+    {
+      "city": "San Francisco",
+      "date_end": "2027-12-08",
+      "date_start": "2027-12-06",
+      "fit": {
+        "free": false,
+        "networking": true,
+        "note": "目前仅 waitlist 开放，场馆与票价待公布",
+        "speak": true,
+        "sponsor": true
+      },
+      "highlights": "TechCrunch 旗舰创业大会，数千位创始人、投资人与创业团队，含 Startup Battlefield；AI 创业公司与投资人密度高，适合品牌露出与客户线索挖掘。",
+      "name": "TechCrunch Disrupt 2027",
+      "organizer": "TechCrunch",
+      "scale": "",
+      "tags": [
+        "创业与投资"
+      ],
+      "url": "https://techcrunch.com/events/techcrunch-disrupt/tickets/",
+      "venue": "待公布"
     }
   ],
   "update_cycle": "weekly",
-  "updated_at": "2026-12-21"
+  "updated_at": "2026-12-28"
 }
