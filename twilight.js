@@ -226,6 +226,10 @@
    if(!s)continue;
    if(e.isIntersecting){
     visible.add(s);resize(s);
+    // Prime the alternate gallery only near the observation section.
+    if(s.name==='skyline'&&!navigator.connection?.saveData){
+     for(const shot of scenes)if(shot.card&&['phone','lock','shipyard'].includes(shot.name))imageFor('scene-'+shot.name);
+    }
     if(!paused&&(s.card||s.name==='lab-D')){
      s.burst=elapsed;
      if(matchMedia('(any-pointer:coarse)').matches)s.until=elapsed+2.6;
@@ -384,7 +388,7 @@
   const art=imageFor('future-market'), street=imageFor('market-backdrop');
   if(!art||!street)return;
   const {energy:e}=s,px=(s.x-.5)*e,py=(s.y-.5)*e;
-  const age=t-s.burst, beat=age<3.3?age:(t+1.2)%6.8;
+  const age=t-s.burst, beat=age%6.8;
   const laugh=bell(beat-.55,.48)+.68*bell(beat-1.25,.32);
   const retort=bell(beat-1.58,.27)+.45*bell(beat-2.02,.23);
   const nod=sin(beat*15)*laugh, look=bell(beat-1.3,.77);
@@ -453,6 +457,10 @@
   const {x:xp,y:yp,energy:E}=state;
   state.phase+=E*.38;
   c.clearRect(0,0,w,h);
+  if(state.card&&['phone','shipyard','lock','rails'].includes(name)&&!imageFor('scene-'+name)){
+   state.burst=t;
+   return;
+  }
   c.save();
   function glow(x,y,r,color,a){
    if(a<=0||x<-r||y<-r||x>w+r||y>h+r)return;
