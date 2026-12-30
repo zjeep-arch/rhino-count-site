@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gemini被0元购，护城河能整份带走 | 犀牛伯爵</title>
+<meta name="description" content="圣诞两天，攻击者借员工凭证进入Google测试环境，取走Gemini 4 Carbon与Hydrogen的代码副本。最强的网安模型先给防守方，失守的却是凭证。护城河能整份带走，防线还守着凭证。">
+<meta name="keywords" content="Gemini被偷, 模型权重, AI安全, Gemini 4 Carbon, 员工凭证">
+</head>
+<body style="margin:0;padding:0;background:#ffffff;font-family:-apple-system,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;color:#1a1a1a;">
+<section style="max-width:680px;margin:0 auto;padding:36px 22px 60px 22px;">
+<p style="font-size:12px;letter-spacing:0.28em;color:#999999;text-align:center;line-height:1.6;margin:0 0 18px 0;">N°210 · 犀牛伯爵 · 深观察</p>
+<h1 style="font-size:28px;line-height:1.5;text-align:center;color:#1a1a1a;margin:0 0 14px 0;font-weight:bold;">Gemini被0元购，护城河能整份带走</h1>
+<p style="font-size:13px;color:#999999;text-align:center;line-height:1.8;margin:0 0 6px 0;">2026年12月30日 · 约3400字 · 信源，Google官方博客、Alphabet Form 8-K、路透社、CNBC、FT</p>
+<p style="font-size:14px;color:#666666;text-align:center;line-height:1.8;margin:0;">撰文｜犀牛伯爵</p>
+<p style="text-align:center;color:#dddddd;line-height:1.6;margin:26px 0;font-size:14px;letter-spacing:0.5em;">···</p>
+<section style="background:#fbf4f5;border:1px solid #ececec;border-left:3px solid #8b2635;padding:20px 22px;margin:0 0 8px 0;">
+<p style="margin:0 0 12px 0;line-height:1.6;"><span style="display:inline-block;background:#8b2635;color:#ffffff;font-size:12px;padding:3px 14px;border-radius:20px;line-height:1.6;">核心判断</span></p>
+<p style="font-size:15px;line-height:1.9;color:#333333;margin:0;">护城河能整份带走，防线还守着凭证。</p>
+</section>
+<p style="font-size:16px;line-height:1.9;color:#333333;margin:0 0 16px 0;text-align:justify;margin-top:24px;"><span style="float:left;font-family:宋体,SimSun,serif;font-size:54px;line-height:1;color:#8b2635;padding:6px 10px 0 0;font-weight:bold;">2</span>024年6月，前 OpenAI 研究员 Leopold Aschenbrenner 发表了长文《Situational Awareness》。他在里面专门留了一章讲 AI 实验室的安全。他提醒同行，一家公司花巨资训练出来的模型，最后可以保存成服务器上的一份数字文件。文件能复制，复制出去的那一份和原件一样能用。他还说，模型越强，这份文件越值钱，训练方法本身同样值得保护。当时读到这一章的人很多，真正把话听进去的公司有多少，这周有了答案。</p>
+<p style="font-size:16px;line-height:1.9;color:#333333;margin:0 0 16px 0;text-align:justify;">2026年12月29日，Google 官方博客披露了一起入侵。12月24日和25日，攻击者进入了托管 Gemini 模型的一个独立云端测试环境。攻击者利用的是与员工身份凭证有关的漏洞。Gemini 4 Hydrogen 和 Gemini 4 Carbon 两个模型相关版本的代码副本，被人取走了。安全团队已经阻断访问，产品运营正常。圣诞节这两天，全球最强的模型之一被人整份带走，入口是一份员工凭证。</p>
+<p style="font-size:16px;line-height:1.9;color:#333333;margin:0 0 16px 0;text-align:justify;"><span style="color:#8b2635;font-weight:700;">我个人很确定的是，这件事的分量不在代码本身。</span>AI 公司过去讲护城河，讲的是算力、数据和人才，听起来样样都搬不走。这次被证明能搬走的，恰恰是护城河的成品。模型安全从这一周起多了一道题。过去防的是有人拿模型干坏事，现在还要防模型本身被人偷走。</p>
+<h2 style="font-size:20px;line-height:1.6;color:#1a1a1a;margin:40px 0 16px 0;padding-left:12px;border-left:4px solid #8b2635;">一、圣诞两天，攻击者从员工凭证进了测试环境</h2>
+<p style="font-size:16px;line-height:1.9;color:#333333;margin:0 0 16px 0;text-align:justify;">Google 公告把边界划得很清楚。没有模型被篡改的迹象。没有内部人员参与。客户、用户和训练数据没有被未授权访问。其他模型没有被触及，未发布的下一代模型也在其中。公司已经与执法机构合作。公告还说，近期发现多起针对 Google 和其他 AI 公司的尝试，目标都是访问、蒸馏或窃取模型代码。Google 的应对包括自动化检测、反蒸馏采样、快速封号和 SAIF 分层控制，最后呼吁行业集体防御。</p>
+<p style="font-size:16px;line-height:1.9;color:#333333;margin:0 0 16px 0;text-align:justify;">同一天，Alphabet 向美国证券交易委员会提交了 Form 8-K，条目是 Item 1.05 重大网络安全事件。签署人是公司秘书 Kent Walker。文件里最早的事件日期写的是12月24日。财务影响没有披露。被复制了多少文件，文件里没有写。失窃代码含不含模型权重，同样没有写。攻击者是谁，公告和文件都没有说。Alphabet 股价当天跌了约1.6%，这是 CNBC 和路透的口径。路透引专家的话说，这是头部 AI 公司第一次公开已知的模型代码失窃。FT 报道 FBI 已经介入，FBI 对此不予置评，这一条只能按出处写，不能写成已经确认的结论。</p>
+<p style="font-size:16px;line-height:1.9;color:#333333;margin:0 0 16px 0;text-align:justify;">把时间排开看，这次入侵的手法一点都不新。员工凭证出问题，是企业安全里几十年的老问题。Google 的防线按最强规格在造，最后被打开的门，门锁还是最普通的那一把。我举个本土的例子大家就明白了。一家饭店后厨管得很严，食材进出都要登记，保险柜放在经理办公室。哪天夜里有人拿着服务员的工牌从后门进来，把招牌菜的配方本整本复印带走。饭店第二天照常营业，客人吃不出区别。老板真正睡不着的是另一件事。配方已经不在自己手里独有了，对面哪天开一家同样的店，他拦不住。</p>
+<h2 style="font-size:20px;line-height:1.6;color:#1a1a1a;margin:40px 0 16px 0;padding-left:12px;border-left:4px solid #8b2635;">二、最强的网安模型先给防守方，八天后凭证先失守</h2>
+<p style="font-size:16px;line-height:1.9;color:#333333;margin:0 0 16px 0;text-align:justify;">被取走代码的两个模型，地位完全不同。Gemini 4 Carbon 在2026年10月28日发布，是旗舰模型，主打复杂编程、科学推理和网络安全能力。正因为网安能力太强，Google 最初只把它开放给部分网络安全防御人员。一直到11月10日，Carbon 才向开发者、企业和消费者开放。价格也摆在那里。12月1日起，Carbon 每百万 token 输入4美元、输出20美元。首发价是输入2美元、输出10美元，优惠到11月30日结束。Gemini 4 Hydrogen 在11月12日发布，走快速档。它每百万 token 输入1.5美元、输出7.5美元，还留了免费层。</p>
+<p style="font-size:16px;line-height:1.9;color:#333333;margin:0 0 16px 0;text-align:justify;">入侵发生前八天，Google 刚发布面向网络安全防御的 Gemini Titanium，并部署到部分内部团队。Google 公布的数据说，Titanium 在 Chromium 代码库里发现了140个此前未知的漏洞。拿到早期权限的三名研究人员和两个团队，48小时内报告了超过100个零日漏洞。这些数字是厂商自有口径，要收着看。方向没有疑问。Google 手里握着全行业最强的找漏洞工具之一，找漏洞的速度已经按小时算。</p>
+<p style="font-size:16px;line-height:1.9;color:#333333;margin:0 0 16px 0;text-align:justify;">问题就出在这里。找漏洞的能力涨得飞快，管凭证的功夫还是老样子。Carbon 发布时，Google 怕的是能力太强被坏人拿去用，所以先给防守方，晚了近两周才全面开放。Titanium 部署到内部团队，防的是自家代码里的洞。两道防线都很认真，防的全是模型这一侧。攻击者绕开的恰恰是模型，摸的是员工凭证。<span style="color:#8b2635;font-weight:700;">最强的盾造出来了，城门钥匙还挂在老地方。</span></p>
+<h2 style="font-size:20px;line-height:1.6;color:#1a1a1a;margin:40px 0 16px 0;padding-left:12px;border-left:4px solid #8b2635;">三、偷走代码和偷走权重，价钱完全是两回事</h2>
+<p style="font-size:16px;line-height:1.9;color:#333333;margin:0 0 16px 0;text-align:justify;">整件事最关键的问题，Google 到现在没有回答。被取走的代码里，到底有没有模型权重。公告没有说，8-K 也没有说。iCOUNTER 负责人、前 Mandiant 总裁 John Watters 受访时把话说得很直白。失窃的如果只是基础设施和模型运行方式的代码，损失相对有限。权重要是也被人拿走了，严重程度完全不同。</p>
+<section style="border:1px solid #ececec;padding:20px 22px;margin:24px 0;">
+<p style="font-size:12px;letter-spacing:0.28em;color:#999999;line-height:1.6;margin:0 0 14px 0;">对照</p>
+<table style="width:100%;border-collapse:collapse;">
+<tr><td style="width:22%;font-size:13px;color:#999999;line-height:1.7;padding:10px 8px 10px 0;border-top:2px solid #1a1a1a;">偷走的是什么</td><td style="width:39%;font-size:15px;color:#333333;line-height:1.7;padding:10px 8px;border-top:2px solid #1a1a1a;">基础设施与模型运行方式的代码</td><td style="width:39%;font-size:15px;color:#8b2635;font-weight:700;line-height:1.7;padding:10px 0 10px 8px;border-top:2px solid #1a1a1a;">模型权重</td></tr>
+<tr><td style="font-size:13px;color:#999999;line-height:1.7;padding:10px 8px 10px 0;border-top:1px solid #ececec;">损失有多大</td><td style="font-size:15px;color:#333333;line-height:1.7;padding:10px 8px;border-top:1px solid #ececec;">相对有限</td><td style="font-size:15px;color:#333333;line-height:1.7;padding:10px 0 10px 8px;border-top:1px solid #ececec;">严重程度完全不同</td></tr>
+<tr><td style="font-size:13px;color:#999999;line-height:1.7;padding:10px 8px 10px 0;border-top:1px solid #ececec;border-bottom:2px solid #1a1a1a;">拿到之后能做什么</td><td style="font-size:15px;color:#333333;line-height:1.7;padding:10px 8px;border-top:1px solid #ececec;border-bottom:2px solid #1a1a1a;">了解模型如何运行</td><td style="font-size:15px;color:#333333;line-height:1.7;padding:10px 0 10px 8px;border-top:1px solid #ececec;border-bottom:2px solid #1a1a1a;">独立部署，尝试移除安全限制</td></tr>
+</table>
+</section>
+<p style="font-size:16px;line-height:1.9;color:#333333;margin:0 0 16px 0;text-align:justify;">权重为什么值钱，一句话能说清。权重决定模型如何处理信息、如何生成回答，它就是模型的大脑本身。拿到完整权重的人，只要具备运行条件，就能脱离 Google 的服务独立部署这个模型。部署在自己手里，安全限制也可以尝试移除。正常客户用 Carbon，每输出一百万 token 要付20美元，用的还是 Google 划好边界的版本。偷走权重的人一次复制到手，之后调用多少次都不用再付钱，边界还能自己改。<span style="color:#8b2635;font-weight:700;">0元购这个说法，放在权重失窃的情形下，一点都不夸张。</span></p>
+<p style="font-size:16px;line-height:1.9;color:#333333;margin:0 0 16px 0;text-align:justify;">所以现在所有判断都要留一格。代码失窃已经坐实，权重失窃没有坐实。谁把这件事写成 Gemini 已经被完整偷走，谁就把证据写过头了。谁把它写成一次普通的代码泄露，同样在装糊涂。Google 选择在12月29日主动披露，还按重大网络安全事件向监管提交文件，这个动作本身就是信号。公司要是觉得事情不大，用不着走这一步。</p>
+<h2 style="font-size:20px;line-height:1.6;color:#1a1a1a;margin:40px 0 16px 0;padding-left:12px;border-left:4px solid #8b2635;">四、护城河能整份复制，训练的钱就只花一次了</h2>
+<p style="font-size:16px;line-height:1.9;color:#333333;margin:0 0 16px 0;text-align:justify;">安全行业有个老说法，叫皇冠明珠。意思是一家公司最值钱的东西要先认出来，再把最好的防护压上去。银行的皇冠明珠是资金系统，药厂的是化合物数据。AI 公司的皇冠明珠过去被当成算力集群和训练数据，因为这两样搬不走。模型权重和代码才是成品，成品能复制，复制的成本接近于零。<span style="color:#8b2635;font-weight:700;">皇冠明珠认错了地方，防护的力气就会压错地方。</span>Carbon 先给防守方、Titanium 进内部团队，压的都是能力这一侧。凭证这一侧的防护，显然没有跟上同样的规格。</p>
+<p style="font-size:16px;line-height:1.9;color:#333333;margin:0 0 16px 0;text-align:justify;">最小权限是另一个老原则。一个人只拿到完成工作必需的那部分权限，多一分都不给。测试环境里放着两个已广泛可用模型的代码副本，员工凭证能摸到这一层，权限的口子开得不小。单点失效说的也是这件事。一份凭证出问题，整份模型代码就跟着走，中间没有第二道门。三个原则都是几十年前就写进教科书的东西。这次失守的没有一条是新技术，条条都是基本功。</p>
+<p style="font-size:16px;line-height:1.9;color:#333333;margin:0 0 16px 0;text-align:justify;">钱的流向接下来会变。AI 公司要为模型资产单独花钱了。权重和代码的存放环境要隔离，访问要留痕，凭证要分级，离职和转岗的权限回收要跟上。安全厂商会接到新订单，卖的正是模型资产防护。保险公司也会重新给 AI 公司定价，保的范围从数据泄露扩到模型失窃。过去这些钱花在防滥用上，防的是用户拿模型干坏事。现在还要再花一份，防模型本身被人带走。</p>
+<h2 style="font-size:20px;line-height:1.6;color:#1a1a1a;margin:40px 0 16px 0;padding-left:12px;border-left:4px solid #8b2635;">五、普通公司先把凭证和权限管起来</h2>
+<p style="font-size:16px;line-height:1.9;color:#333333;margin:0 0 16px 0;text-align:justify;">大公司的问题，普通公司身上一样有。很多企业的核心资产也已经变成能整份复制的文件。客户名单、报价表、源代码、配方、设计图，复制出去只要几秒钟。带得走的东西其实就四件。第一，把公司最值钱的文件列一张清单，写清存在哪里、谁能打开，清单本身也要管好。第二，每个人的登录权限只开到工作必需的那一档，离职和转岗当天就回收，不要拖到月底。第三，重要系统全部打开双重验证，密码之外再加一道手机确认。第四，重要文件的下载和外发要留记录，每周有人看一遍异常记录。每一步都不花大钱，花的是管理上的认真。</p>
+<p style="font-size:16px;line-height:1.9;color:#333333;margin:0 0 16px 0;text-align:justify;">我判断，2027年 AI 公司采购安全服务时，<span style="color:#8b2635;font-weight:700;">模型资产防护会从附赠项变成单独报价项</span>。权重存放、凭证分级和访问留痕会写进大客户的采购清单。谁先把这道防线做成产品，谁就先收到这笔钱。模型安全过去防的是滥用，从这一周起，防失窃和防滥用要平起平坐了。</p>
+<p style="font-size:16px;line-height:1.9;color:#333333;margin:0 0 16px 0;text-align:justify;">12月29日，Google 的公告挂在官网上，Carbon 照常按每百万 token 输出20美元收费。被带走的那份代码现在在哪里，公告没有说。护城河还在，只是从这一周起，所有人都知道它能整份复制了。</p>
+<p style="border-top:1px solid #e5e5e5;margin:40px 0 0 0;padding:20px 0 0 0;font-size:13px;line-height:1.9;color:#999999;">数据来源，Google官方博客2026年12月29日披露，Alphabet同日向美国证券交易委员会提交的Form 8-K，路透社与CNBC同日报道，FT关于FBI介入的报道及FBI不予置评的说明，iCOUNTER负责人、前Mandiant总裁John Watters受访表述，Leopold Aschenbrenner 2024年6月长文《Situational Awareness》。Titanium发现140个漏洞与48小时报告超过100个零日漏洞为Google公布的厂商自有口径。引用请注明出处，犀牛伯爵 rhinocount.cn。本文不构成投资建议。</p>
+<p style="font-size:13px;line-height:1.9;color:#999999;margin:12px 0 0 0;">如需引用，请注明出处，犀牛伯爵 rhinocount.cn</p>
+</section>
+</body>
+</html>

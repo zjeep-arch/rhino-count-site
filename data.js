@@ -127,6 +127,12 @@ window.SITE_DATA = {
     featured: [
       {
         type: "Essay",
+        title: "Gemini被0元购，护城河能整份带走",
+        desc: "圣诞两天，攻击者借员工凭证进入Google测试环境，取走Gemini 4 Carbon与Hydrogen的代码副本。最强的网安模型先给防守方，失守的却是凭证。判断：护城河能整份带走，防线还守着凭证，模型安全从防滥用升级为防失窃。",
+        href: "notes/2026-12-30-Gemini被0元购.html"
+      },
+      {
+        type: "Essay",
         title: "银行拔网线，CEO印电话簿",
         desc: "138名客户的钱被转走后，马来亚银行限制网银并把限额降到800新元。中国企业关闭银企直连改人工复核，高管打印电话簿，施乐五天涨127%。判断：连接变负债，摩擦重新定价，离线运转能力涨价。",
         href: "notes/2026-12-28-银行拔网线.html"
@@ -772,6 +778,13 @@ window.SITE_DATA = {
         excerpt: "名字来自两部作品：恋爱的犀牛教我不计成败地热爱，基督山伯爵教我不动声色地等待。2022年底ChatGPT像一头灰犀牛从地平线走来，Count就是把它的轨迹从噪音里算出来——然后与各位同行者一起远征。",
         img: "assets/note-05.svg",
         href: "notes/why-rhino-count.html"
+      },
+      {
+        cat: "观察", num: "N° 210",
+        title: "Gemini被0元购，护城河能整份带走",
+        excerpt: "圣诞两天，攻击者借员工凭证进入Google测试环境，取走Gemini 4 Carbon与Hydrogen的代码副本。最强的网安模型先给防守方，失守的却是凭证。判断：护城河能整份带走，防线还守着凭证，模型安全从防滥用升级为防失窃。",
+        img: "assets/note-05.svg",
+        href: "notes/2026-12-30-Gemini被0元购.html"
       },
       {
         cat: "观察", num: "N° 207",
