@@ -127,6 +127,12 @@ window.SITE_DATA = {
     featured: [
       {
         type: "Essay",
+        title: "老师每月交31亿美元房租，学生拿答案训练Grok",
+        desc: "马斯克没有否认Claude示例进过Grok，只说微不足道。Anthropic每月向SpaceX付约31亿美元租算力。判断：护城河从条款变成审查权，老师的位置换成了租客。",
+        href: "notes/2026-12-31-Grok5老师是租客.html"
+      },
+      {
+        type: "Essay",
         title: "Gemini被0元购，护城河能整份带走",
         desc: "圣诞两天，攻击者借员工凭证进入Google测试环境，取走Gemini 4 Carbon与Hydrogen的代码副本。最强的网安模型先给防守方，失守的却是凭证。判断：护城河能整份带走，防线还守着凭证，模型安全从防滥用升级为防失窃。",
         href: "notes/2026-12-30-Gemini被0元购.html"
@@ -778,6 +784,13 @@ window.SITE_DATA = {
         excerpt: "名字来自两部作品：恋爱的犀牛教我不计成败地热爱，基督山伯爵教我不动声色地等待。2022年底ChatGPT像一头灰犀牛从地平线走来，Count就是把它的轨迹从噪音里算出来——然后与各位同行者一起远征。",
         img: "assets/note-05.svg",
         href: "notes/why-rhino-count.html"
+      },
+      {
+        cat: "观察", num: "N° 212",
+        title: "老师每月交31亿美元房租，学生拿答案训练Grok",
+        excerpt: "马斯克没有否认Claude示例进过Grok，只说微不足道。Anthropic每月向SpaceX付约31亿美元租算力，合同最高1205亿美元。判断：护城河从条款变成审查权，老师的位置换成了租客。",
+        img: "assets/note-05.svg",
+        href: "notes/2026-12-31-Grok5老师是租客.html"
       },
       {
         cat: "观察", num: "N° 210",
