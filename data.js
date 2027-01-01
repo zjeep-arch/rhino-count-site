@@ -127,6 +127,12 @@ window.SITE_DATA = {
     featured: [
       {
         type: "Essay",
+        title: "AI办公拼到最后，拼的是谁的生态更全",
+        desc: "腾讯自家模型日均调用超100万亿，同一天把DeepSeek和智谱免费请进WorkBuddy。判断：能力都会补齐，差异在生态。",
+        href: "notes/2027-01-01-WorkBuddy货架.html"
+      },
+      {
+        type: "Essay",
         title: "老师每月交31亿美元房租，学生拿答案训练Grok",
         desc: "马斯克没有否认Claude示例进过Grok，只说微不足道。Anthropic每月向SpaceX付约31亿美元租算力。判断：护城河从条款变成审查权，老师的位置换成了租客。",
         href: "notes/2026-12-31-Grok5老师是租客.html"
@@ -784,6 +790,13 @@ window.SITE_DATA = {
         excerpt: "名字来自两部作品：恋爱的犀牛教我不计成败地热爱，基督山伯爵教我不动声色地等待。2022年底ChatGPT像一头灰犀牛从地平线走来，Count就是把它的轨迹从噪音里算出来——然后与各位同行者一起远征。",
         img: "assets/note-05.svg",
         href: "notes/why-rhino-count.html"
+      },
+      {
+        cat: "观察", num: "N° 213",
+        title: "AI办公拼到最后，拼的是谁的生态更全",
+        excerpt: "腾讯自家模型日均调用超100万亿，同一天把DeepSeek和智谱免费请进WorkBuddy。判断：AI办公能力都会补齐，差异在生态，商业化靠生态收钱。",
+        img: "assets/note-05.svg",
+        href: "notes/2027-01-01-WorkBuddy货架.html"
       },
       {
         cat: "观察", num: "N° 212",
