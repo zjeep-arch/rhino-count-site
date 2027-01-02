@@ -127,6 +127,12 @@ window.SITE_DATA = {
     featured: [
       {
         type: "Essay",
+        title: "元旦掉线，掉的是科沃斯的运营能力",
+        desc: "客服排队超700人，实体按键也失灵。判断：掉线核心看运营能力，运营状况最后反映到体验上。",
+        href: "notes/2027-01-02-科沃斯运营.html"
+      },
+      {
+        type: "Essay",
         title: "AI办公拼到最后，拼的是谁的生态更全",
         desc: "腾讯自家模型日均调用超100万亿，同一天把DeepSeek和智谱免费请进WorkBuddy。判断：能力都会补齐，差异在生态。",
         href: "notes/2027-01-01-WorkBuddy货架.html"
@@ -790,6 +796,13 @@ window.SITE_DATA = {
         excerpt: "名字来自两部作品：恋爱的犀牛教我不计成败地热爱，基督山伯爵教我不动声色地等待。2022年底ChatGPT像一头灰犀牛从地平线走来，Count就是把它的轨迹从噪音里算出来——然后与各位同行者一起远征。",
         img: "assets/note-05.svg",
         href: "notes/why-rhino-count.html"
+      },
+      {
+        cat: "观察", num: "N° 214",
+        title: "元旦掉线，掉的是科沃斯的运营能力",
+        excerpt: "元旦科沃斯扫地机器人大面积离线，客服排队超700人，实体按键也失灵。判断：这次掉线核心看运营能力，公司运营状况最后都会反映到产品体验上。",
+        img: "assets/note-05.svg",
+        href: "notes/2027-01-02-科沃斯运营.html"
       },
       {
         cat: "观察", num: "N° 213",
